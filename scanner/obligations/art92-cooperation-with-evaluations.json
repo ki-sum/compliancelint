@@ -16,7 +16,7 @@
     {
       "id": "ART92-OBL-5",
       "source": "Art. 92(5)",
-      "source_quote": "The providers of the general-purpose AI model concerned or its representative shall supply the information requested.",
+      "source_quote": "The providers of the general-purpose AI model concerned or its representative shall supply the information requested. In the case of legal persons, companies or firms, or where the provider has no legal personality, the persons authorised to represent them by law or by their statutes, shall provide the access requested on behalf of the provider of the general-purpose AI model concerned.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "provider",
@@ -26,6 +26,15 @@
           "atom": "supply_evaluation_information",
           "description": "Provider must supply information requested during AI Office evaluations",
           "requirement": "The provider SHALL supply the information requested during evaluations"
+        },
+        {
+          "atom": "provide_access_requested",
+          "description": "Representatives provide the access requested",
+          "requirement": "In the case of legal persons, companies or firms, or where the provider has no legal personality, the persons authorised to represent them by law or by their statutes SHALL provide the access requested on behalf of the provider of the general-purpose AI model concerned",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
         }
       ],
       "automation_assessment": {
@@ -35,7 +44,15 @@
       "context_skip_field": "is_gpai_provider",
       "cross_references": [
         "Art. 101"
-      ]
+      ],
+      "_source_quote_history": [
+        {
+          "source_quote": "The providers of the general-purpose AI model concerned or its representative shall supply the information requested.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the second sentence of Art. 92(5): the duty to provide the access requested."
     }
   ],
   "summary": {

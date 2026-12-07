@@ -64,7 +64,7 @@
     {
       "id": "ART54-OBL-3",
       "source": "Art. 54(3)",
-      "source_quote": "The authorised representative shall perform the tasks specified in the mandate received from the provider. It shall provide a copy of the mandate to the AI Office upon request, in one of the official languages of the institutions of the Union.",
+      "source_quote": "The authorised representative shall perform the tasks specified in the mandate received from the provider. It shall provide a copy of the mandate to the AI Office upon request, in one of the official languages of the institutions of the Union. For the purposes of this Regulation, the mandate shall empower the authorised representative to carry out the following tasks: (a) verify that the technical documentation specified in Annex XI has been drawn up and all obligations referred to in Article 53 and, where applicable, Article 55 have been fulfilled by the provider; (b) keep a copy of the technical documentation specified in Annex XI at the disposal of the AI Office and national competent authorities, for a period of 10 years after the general-purpose AI model has been placed on the market, and the contact details of the provider that appointed the authorised representative; (c) provide the AI Office, upon a reasoned request, with all the information and documentation, including that referred to in point (b), necessary to demonstrate compliance with the obligations in this Chapter; (d) cooperate with the AI Office and competent authorities, upon a reasoned request, in any action they take in relation to the general-purpose AI model, including when the model is integrated into AI systems placed on the market or put into service in the Union.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "authorised_representative",
@@ -84,18 +84,34 @@
         },
         {
           "atom": "mandate_tasks_include_verification",
-          "description": "Mandate must empower representative to verify documentation and compliance",
-          "requirement": "Mandate SHALL empower representative to: (a) verify Annex XI documentation, (b) keep documentation 10 years, (c) provide information to AI Office, (d) cooperate with authorities"
+          "description": "The tasks (a)-(d) the authorised representative carries out",
+          "requirement": "The authorised representative SHALL carry out the tasks the mandate empowers it to: (a) verify that the Annex XI technical documentation has been drawn up and all obligations referred to in Article 53 and, where applicable, Article 55 have been fulfilled by the provider; (b) keep a copy of the Annex XI technical documentation at the disposal of the AI Office and national competent authorities for 10 years after the model has been placed on the market, and the contact details of the provider that appointed it; (c) provide the AI Office, upon a reasoned request, with all the information and documentation necessary to demonstrate compliance with the obligations in Chapter V; (d) cooperate with the AI Office and competent authorities, upon a reasoned request, in any action they take in relation to the model",
+          "_history": [
+            {
+              "requirement": "Mandate SHALL empower representative to: (a) verify Annex XI documentation, (b) keep documentation 10 years, (c) provide information to AI Office, (d) cooperate with authorities",
+              "description": "Mandate must empower representative to verify documentation and compliance",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
         }
       ],
       "automation_assessment": {
         "level": "manual"
-      }
+      },
+      "_source_quote_history": [
+        {
+          "source_quote": "The authorised representative shall perform the tasks specified in the mandate received from the provider. It shall provide a copy of the mandate to the AI Office upon request, in one of the official languages of the institutions of the Union.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the whole of Art. 54(3): the tasks (a)-(d) were an atom without a quote."
     },
     {
       "id": "ART54-OBL-4",
-      "source": "Art. 54(4)",
-      "source_quote": "The mandate shall empower the authorised representative to be addressed, in addition to or instead of the provider, by the AI Office or the competent authorities, on all issues related to ensuring compliance with this Regulation.",
+      "source": "Art. 54(4), (3)",
+      "source_quote": "For the purposes of this Regulation, the mandate shall empower the authorised representative to carry out the following tasks: (a) verify that the technical documentation specified in Annex XI has been drawn up and all obligations referred to in Article 53 and, where applicable, Article 55 have been fulfilled by the provider; (b) keep a copy of the technical documentation specified in Annex XI at the disposal of the AI Office and national competent authorities, for a period of 10 years after the general-purpose AI model has been placed on the market, and the contact details of the provider that appointed the authorised representative; (c) provide the AI Office, upon a reasoned request, with all the information and documentation, including that referred to in point (b), necessary to demonstrate compliance with the obligations in this Chapter; (d) cooperate with the AI Office and competent authorities, upon a reasoned request, in any action they take in relation to the general-purpose AI model, including when the model is integrated into AI systems placed on the market or put into service in the Union. 4. The mandate shall empower the authorised representative to be addressed, in addition to or instead of the provider, by the AI Office or the competent authorities, on all issues related to ensuring compliance with this Regulation.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "provider",
@@ -107,11 +123,28 @@
           "atom": "mandate_empowers_addressability",
           "description": "Mandate must empower representative to be addressed by authorities on compliance matters",
           "requirement": "SHALL empower the authorised representative to be addressed by the AI Office or competent authorities on all compliance issues"
+        },
+        {
+          "atom": "mandate_empowers_listed_tasks",
+          "description": "The provider's mandate covers the tasks (a)-(d)",
+          "requirement": "The mandate SHALL empower the authorised representative to carry out the tasks in points (a) to (d) of Article 54(3)",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
         }
       ],
       "automation_assessment": {
         "level": "manual"
-      }
+      },
+      "_source_quote_history": [
+        {
+          "source_quote": "The mandate shall empower the authorised representative to be addressed, in addition to or instead of the provider, by the AI Office or the competent authorities, on all issues related to ensuring compliance with this Regulation.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended back to the third sentence of Art. 54(3): the provider's mandate covers the tasks (a)-(d). Source was 'Art. 54(4)'; now 'Art. 54(4), (3)' (paragraph 4 first: the ID follows paragraph 4)."
     },
     {
       "id": "ART54-OBL-5",

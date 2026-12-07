@@ -42,13 +42,29 @@
         },
         {
           "atom": "authority_approval_obtained",
-          "description": "Market surveillance authority must approve the testing plan",
-          "requirement": "The market surveillance authority SHALL have approved the testing in real world conditions and the real-world testing plan"
+          "description": "Point (b): approval by the market surveillance authority (tacit after 30 days unless national law excludes it)",
+          "requirement": "The market surveillance authority SHALL have approved the testing in real world conditions and the real-world testing plan; where it has not provided an answer within 30 days, they shall be understood to have been approved; where national law does not provide for a tacit approval, the testing SHALL remain subject to an authorisation",
+          "_history": [
+            {
+              "requirement": "The market surveillance authority SHALL have approved the testing in real world conditions and the real-world testing plan",
+              "description": "Market surveillance authority must approve the testing plan",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "testing_registered",
-          "description": "Testing must be registered in EU database with unique ID",
-          "requirement": "The provider SHALL register the testing in real world conditions with a Union-wide unique single identification number"
+          "description": "Point (c): registration of the testing, by system category",
+          "requirement": "The provider SHALL have registered the testing in real world conditions: in accordance with Article 71(4) with a Union-wide unique single identification number and the information specified in Annex IX; for high-risk AI systems referred to in points 1, 6 and 7 of Annex III in the areas of law enforcement, migration, asylum and border control management, in the secure non-public section of the EU database according to Article 49(4), point (d); for high-risk AI systems referred to in point 2 of Annex III, in accordance with Article 49(5)",
+          "_history": [
+            {
+              "requirement": "The provider SHALL register the testing in real world conditions with a Union-wide unique single identification number",
+              "description": "Testing must be registered in EU database with unique ID",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
         },
         {
           "atom": "provider_established_in_union",
@@ -72,13 +88,46 @@
         },
         {
           "atom": "deployers_informed",
-          "description": "Deployers participating in testing must be informed and given instructions",
-          "requirement": "Deployers or prospective deployers SHALL be informed of all relevant aspects and given relevant instructions for use per Art. 13"
+          "description": "Point (h): where testing is organised with deployers, they are informed and instructed",
+          "requirement": "Where the provider organises the testing in cooperation with one or more deployers or prospective deployers, the latter SHALL have been informed of all aspects of the testing that are relevant to their decision to participate, and given the relevant instructions for use referred to in Article 13",
+          "_history": [
+            {
+              "requirement": "Deployers or prospective deployers SHALL be informed of all relevant aspects and given relevant instructions for use per Art. 13",
+              "description": "Deployers participating in testing must be informed and given instructions",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
+        },
+        {
+          "atom": "provider_deployer_agreement",
+          "description": "Point (h): where testing is organised with deployers, agreement on roles and responsibilities",
+          "requirement": "Where the provider organises the testing in cooperation with one or more deployers or prospective deployers, the provider or prospective provider and the deployer or prospective deployer SHALL conclude an agreement specifying their roles and responsibilities with a view to ensuring compliance with the provisions for testing in real world conditions under this Regulation and under other applicable Union and national law",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          },
+          "_history": [
+            {
+              "requirement": "The provider or prospective provider and the deployer or prospective deployer SHALL conclude an agreement specifying their roles and responsibilities with a view to ensuring compliance with the provisions for testing in real world conditions under this Regulation and under other applicable Union and national law",
+              "description": "Point (h): agreement on roles and responsibilities",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "informed_consent_obtained",
-          "description": "Test subjects must give informed consent per Art. 61",
-          "requirement": "Subjects SHALL have given informed consent in accordance with Art. 61"
+          "description": "Point (i): informed consent, or the law-enforcement alternative",
+          "requirement": "Subjects SHALL have given informed consent in accordance with Article 61, or, in the case of law enforcement, where the seeking of informed consent would prevent the AI system from being tested, the testing itself and the outcome of the testing SHALL NOT have any negative effect on the subjects, and their personal data SHALL be deleted after the test is performed",
+          "_history": [
+            {
+              "requirement": "Subjects SHALL have given informed consent in accordance with Art. 61",
+              "description": "Test subjects must give informed consent per Art. 61",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
         },
         {
           "atom": "effective_oversight",
@@ -101,7 +150,8 @@
         "Annex IX"
       ],
       "scope_limitation": "Only applies to testing of high-risk AI systems listed in Annex III or covered by the Union harmonisation legislation listed in Section A of Annex I in real world conditions outside AI regulatory sandboxes",
-      "context_skip_field": "conducts_real_world_testing"
+      "context_skip_field": "conducts_real_world_testing",
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Point (c) registration routes, point (h) agreement and the point (i) law-enforcement alternative added."
     },
     {
       "id": "ART60-OBL-7",

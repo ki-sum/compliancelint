@@ -113,32 +113,85 @@
         {
           "atom": "understand_capabilities_limitations",
           "description": "Art.14(4)(a): understand system capabilities and limitations",
-          "requirement": "Oversight persons SHALL be enabled to understand relevant capacities and limitations, monitor operation, detect anomalies"
+          "requirement": "The system SHALL be provided so that oversight persons are enabled, as appropriate and proportionate, to properly understand the relevant capacities and limitations of the high-risk AI system and be able to duly monitor its operation, including in view of detecting and addressing anomalies, dysfunctions and unexpected performance",
+          "_history": [
+            {
+              "requirement": "Oversight persons SHALL be enabled to understand relevant capacities and limitations, monitor operation, detect anomalies",
+              "description": "Art.14(4)(a): understand system capabilities and limitations",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "aware_automation_bias",
           "description": "Art.14(4)(b): awareness of automation bias",
-          "requirement": "Oversight persons SHALL remain aware of automation bias tendency"
+          "requirement": "The system SHALL be provided so that oversight persons are enabled, as appropriate and proportionate, to remain aware of the possible tendency of automatically relying or over-relying on the output produced by the high-risk AI system (automation bias)",
+          "_history": [
+            {
+              "requirement": "Oversight persons SHALL remain aware of automation bias tendency",
+              "description": "Art.14(4)(b): awareness of automation bias",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "interpret_output",
           "description": "Art.14(4)(c): correctly interpret output",
-          "requirement": "Oversight persons SHALL be enabled to correctly interpret the system's output"
+          "requirement": "The system SHALL be provided so that oversight persons are enabled, as appropriate and proportionate, to correctly interpret the high-risk AI system's output",
+          "_history": [
+            {
+              "requirement": "Oversight persons SHALL be enabled to correctly interpret the system's output",
+              "description": "Art.14(4)(c): correctly interpret output",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "override_capability",
-          "description": "Art.14(4)(d): ability to override/reverse output",
-          "requirement": "Oversight persons SHALL be enabled to disregard, override or reverse the output"
+          "description": "Point (d): decide not to use the system, or disregard, override or reverse its output",
+          "requirement": "The system SHALL be provided so that oversight persons are enabled, as appropriate and proportionate, to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system",
+          "_history": [
+            {
+              "requirement": "Oversight persons SHALL be enabled to disregard, override or reverse the output",
+              "description": "Art.14(4)(d): ability to override/reverse output",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            },
+            {
+              "requirement": "Oversight persons SHALL be enabled to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system",
+              "description": "Point (d): decide not to use the system, or disregard, override or reverse its output",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "interrupt_capability",
-          "description": "Art.14(4)(e): ability to interrupt system (stop button)",
-          "requirement": "Oversight persons SHALL be enabled to intervene or interrupt through a stop button or similar"
+          "description": "Point (e): intervene or interrupt so that the system comes to a halt in a safe state",
+          "requirement": "The system SHALL be provided so that oversight persons are enabled, as appropriate and proportionate, to intervene in the operation of the high-risk AI system or interrupt the system through a 'stop' button or a similar procedure that allows the system to come to a halt in a safe state",
+          "_history": [
+            {
+              "requirement": "Oversight persons SHALL be enabled to intervene or interrupt through a stop button or similar",
+              "description": "Art.14(4)(e): ability to interrupt system (stop button)",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            },
+            {
+              "requirement": "Oversight persons SHALL be enabled to intervene in the operation of the high-risk AI system or interrupt the system through a 'stop' button or a similar procedure that allows the system to come to a halt in a safe state",
+              "description": "Point (e): intervene or interrupt so that the system comes to a halt in a safe state",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         }
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Point (d) 'not to use the system' and point (e) 'halt in a safe state' restored. | CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032), blind-review round 2): Round 2: the provider's duty to enable oversight persons 'as appropriate and proportionate' stated in every atom; (b) is an enabling duty, not a duty of the persons."
     },
     {
       "id": "ART14-OBL-5",

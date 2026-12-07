@@ -57,7 +57,7 @@
     {
       "id": "ART43-OBL-1",
       "source": "Art. 43(1)",
-      "source_quote": "For high-risk AI systems listed in point 1 of Annex III, where, in demonstrating the compliance of a high-risk AI system with the requirements set out in Section 2, the provider has applied harmonised standards referred to in Article 40, or, where applicable, common specifications referred to in Article 41, the provider shall opt for one of the following conformity assessment procedures based on: (a) the internal control referred to in Annex VI; or (b) the assessment of the quality management system and the assessment of the technical documentation, with the involvement of a notified body, referred to in Annex VII.",
+      "source_quote": "For high-risk AI systems listed in point 1 of Annex III, where, in demonstrating the compliance of a high-risk AI system with the requirements set out in Section 2, the provider has applied harmonised standards referred to in Article 40, or, where applicable, common specifications referred to in Article 41, the provider shall opt for one of the following conformity assessment procedures based on: (a) the internal control referred to in Annex VI; or (b) the assessment of the quality management system and the assessment of the technical documentation, with the involvement of a notified body, referred to in Annex VII. In demonstrating the compliance of a high-risk AI system with the requirements set out in Section 2, the provider shall follow the conformity assessment procedure set out in Annex VII where: (a) harmonised standards referred to in Article 40 do not exist, and common specifications referred to in Article 41 are not available; (b) the provider has not applied, or has applied only part of, the harmonised standard; (c) the common specifications referred to in point (a) exist, but the provider has not applied them; (d) one or more of the harmonised standards referred to in point (a) has been published with a restriction, and only on the part of the standard that was restricted.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "provider",
@@ -67,8 +67,25 @@
       "decomposed_atoms": [
         {
           "atom": "conformity_assessment_performed",
-          "description": "Provider must perform conformity assessment (Annex VI internal control or Annex VII with notified body)",
-          "requirement": "SHALL opt for Annex VI or Annex VII conformity assessment procedure"
+          "description": "Standards or common specifications applied: choose Annex VI or Annex VII",
+          "requirement": "Where the provider has applied harmonised standards referred to in Article 40 or, where applicable, common specifications referred to in Article 41, it SHALL opt for the Annex VI (internal control) or the Annex VII (notified body) procedure",
+          "_history": [
+            {
+              "requirement": "SHALL opt for Annex VI or Annex VII conformity assessment procedure",
+              "description": "Provider must perform conformity assessment (Annex VI internal control or Annex VII with notified body)",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
+        },
+        {
+          "atom": "annex_vii_mandatory_cases",
+          "description": "Annex VII is mandatory in the cases (a)-(d)",
+          "requirement": "The provider SHALL follow the conformity assessment procedure set out in Annex VII where: (a) harmonised standards referred to in Article 40 do not exist, and common specifications referred to in Article 41 are not available; (b) the provider has not applied, or has applied only part of, the harmonised standard; (c) the common specifications exist, but the provider has not applied them; (d) one or more of the harmonised standards has been published with a restriction, and only on the part of the standard that was restricted",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
         }
       ],
       "automation_assessment": {
@@ -79,7 +96,15 @@
           "article": 43,
           "context": "Art. 43(3), fourth subparagraph: \"Where a high-risk AI system is both covered by the Union harmonisation legislation listed in Section A of Annex I and it falls within one of the categories listed in Annex III, the provider of that system shall follow the relevant conformity assessment procedure as required pursuant to the relevant Union harmonisation legislation listed in Section A of Annex I.\""
         }
-      ]
+      ],
+      "_source_quote_history": [
+        {
+          "source_quote": "For high-risk AI systems listed in point 1 of Annex III, where, in demonstrating the compliance of a high-risk AI system with the requirements set out in Section 2, the provider has applied harmonised standards referred to in Article 40, or, where applicable, common specifications referred to in Article 41, the provider shall opt for one of the following conformity assessment procedures based on: (a) the internal control referred to in Annex VI; or (b) the assessment of the quality management system and the assessment of the technical documentation, with the involvement of a notified body, referred to in Annex VII.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the second subparagraph of Art. 43(1): the cases in which Annex VII is mandatory."
     },
     {
       "id": "ART43-OBL-2",
@@ -111,7 +136,7 @@
     {
       "id": "ART43-OBL-3",
       "source": "Art. 43(3)",
-      "source_quote": "For high-risk AI systems covered by the Union harmonisation legislation listed in Section A of Annex I, the provider of the system shall follow the relevant conformity assessment procedure as required in accordance with the relevant Union harmonisation legislation. The requirements set out in Section 2 of this Chapter shall apply to those high-risk AI systems and shall be part of that assessment. Assessment of the quality management system set out in Article 17 shall also be undertaken, and points 3, 4.3, 4.4. and 4.5, the fifth paragraph of point 4.6 and point 5 of Annex VII shall apply.",
+      "source_quote": "For high-risk AI systems covered by the Union harmonisation legislation listed in Section A of Annex I, the provider of the system shall follow the relevant conformity assessment procedure as required in accordance with the relevant Union harmonisation legislation. The requirements set out in Section 2 of this Chapter shall apply to those high-risk AI systems and shall be part of that assessment. Assessment of the quality management system set out in Article 17 shall also be undertaken, and points 3, 4.3, 4.4. and 4.5, the fifth paragraph of point 4.6 and point 5 of Annex VII shall apply. For the purposes of that conformity assessment, notified bodies which have been notified under the Union harmonisation legislation listed in Section A of Annex I shall have the power to assess the conformity of high-risk AI systems with the requirements set out in Section 2 of this Chapter, provided that the compliance of those notified bodies with the requirements laid down in Article 31(4), (5), (10) and (11) has been assessed in the context of the notification procedure in accordance with the relevant Union harmonisation legislation, which is evidenced through the assessment as part of the existing notification. Without prejudice to Article 28, such notified bodies which have been notified under the Union harmonisation legislation in Section A of Annex I, shall apply for designation in accordance with Section 4 of this Chapter by 28 January 2028. Where Union harmonisation legislation listed in Section A of Annex I provides the product manufacturer with an option to rely on a conformity assessment that does not involve a third-party, provided that that manufacturer has applied harmonised standards to ensure compliance with all the relevant requirements, that manufacturer may use that option only if it has also applied harmonised standards or, where applicable, common specifications referred to in Article 41, covering all requirements set out in Section 2 of this Chapter.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "provider",
@@ -147,6 +172,15 @@
           "atom": "annex_vii_points_apply",
           "description": "Listed points of Annex VII apply to the assessment",
           "requirement": "Points 3, 4.3, 4.4 and 4.5, the fifth paragraph of point 4.6 and point 5 of Annex VII SHALL apply"
+        },
+        {
+          "atom": "self_assessment_option_condition",
+          "description": "Sectoral option without a third party only with standards covering all of Section 2",
+          "requirement": "Where the Union harmonisation legislation listed in Section A of Annex I provides the product manufacturer with an option to rely on a conformity assessment that does not involve a third party, that manufacturer MAY use that option only if it has also applied harmonised standards or, where applicable, common specifications referred to in Article 41, covering all requirements set out in Section 2",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
         }
       ],
       "automation_assessment": {
@@ -158,8 +192,14 @@
           "superseded_on": "2026-10-03",
           "amending_celex": "32026R1744",
           "consensus_lock": "omnibus-batch2-2026-10-03"
+        },
+        {
+          "source_quote": "For high-risk AI systems covered by the Union harmonisation legislation listed in Section A of Annex I, the provider of the system shall follow the relevant conformity assessment procedure as required in accordance with the relevant Union harmonisation legislation. The requirements set out in Section 2 of this Chapter shall apply to those high-risk AI systems and shall be part of that assessment. Assessment of the quality management system set out in Article 17 shall also be undertaken, and points 3, 4.3, 4.4. and 4.5, the fifth paragraph of point 4.6 and point 5 of Annex VII shall apply.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
         }
-      ]
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the sixth sentence of Art. 43(3): the condition on the option without a third party."
     },
     {
       "id": "ART43-OBL-4",

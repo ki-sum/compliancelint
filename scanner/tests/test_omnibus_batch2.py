@@ -78,8 +78,10 @@ def test_every_quote_occurs_in_consolidated_text(article):
 def test_amended_quote_keeps_2024_wording_in_history(oid, article):
     hist = _obligations(article)[oid].get("_source_quote_history")
     assert hist, f"{oid}: no _source_quote_history"
-    last = hist[-1]
-    assert last["amending_celex"] == "32026R1744"
+    # Later corrections may append entries (e.g. the 2026-12-07 back-test corrections); the Omnibus entry stays.
+    omnibus = [h for h in hist if h.get("amending_celex") == "32026R1744"]
+    assert omnibus, f"{oid}: no Regulation (EU) 2026/1744 entry in _source_quote_history"
+    last = omnibus[-1]
     assert _in(last["source_quote"], _diff(article)["from_text"]), f"{oid}: history quote not in the 2024 text"
     assert not _in(last["source_quote"], _diff(article)["to_text"]), f"{oid}: history quote is still current"
 
@@ -143,8 +145,9 @@ def test_art27_4_is_a_deployer_permission():
 
 def test_art43_3_assessment_covers_qms_and_annex_vii_points():
     atoms = _atoms(43, "ART43-OBL-3")
+    # self_assessment_option_condition: Art. 43(3) sixth sentence, added 2026-12-07 (AI Act back-test correction).
     assert set(atoms) == {"sectoral_assessment", "section_2_requirements_in_assessment",
-                          "qms_assessment_included", "annex_vii_points_apply"}
+                          "qms_assessment_included", "annex_vii_points_apply", "self_assessment_option_condition"}
     # Prompt D A04 (o3): "Annex I product systems" was overbroad — Section A legislation
     assert "Section A of Annex I" in atoms["sectoral_assessment"]["requirement"]
     assert atoms["sectoral_assessment"]["_history"][-1]["requirement"] == "SHALL follow relevant sectoral conformity assessment procedure"

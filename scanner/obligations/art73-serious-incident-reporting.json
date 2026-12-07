@@ -47,25 +47,63 @@
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "exceptions": [
+        {
+          "condition": "equivalent_union_reporting_regime",
+          "source": "Art. 73(9)",
+          "description": "For high-risk AI systems referred to in Annex III that are placed on the market or put into service by providers that are subject to Union legislative instruments laying down reporting obligations equivalent to those set out in this Regulation, the notification of serious incidents shall be limited to those referred to in Article 3, point (49)(c)."
+        },
+        {
+          "condition": "medical_devices",
+          "source": "Art. 73(10)",
+          "description": "For high-risk AI systems which are safety components of devices, or are themselves devices, covered by Regulations (EU) 2017/745 and (EU) 2017/746, the notification of serious incidents shall be limited to those referred to in Article 3, point (49)(c) of this Regulation, and shall be made to the national competent authority chosen for that purpose by the Member States where the incident occurred."
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Art. 73(9) and (10) scope limits and the Art. 73(10) recipient added as exceptions (verbatim)."
     },
     {
       "id": "ART73-OBL-2",
       "source": "Art. 73(2)",
-      "source_quote": "The report referred to in paragraph 1 shall be made immediately after the provider has established a causal link between the AI system and the serious incident or the reasonable likelihood of such a link, and, in any event, not later than 15 days after the provider or, where applicable, the deployer, becomes aware of the serious incident.",
+      "source_quote": "The report referred to in paragraph 1 shall be made immediately after the provider has established a causal link between the AI system and the serious incident or the reasonable likelihood of such a link, and, in any event, not later than 15 days after the provider or, where applicable, the deployer, becomes aware of the serious incident. The period for the reporting referred to in the first subparagraph shall take account of the severity of the serious incident.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "provider",
       "decomposed_atoms": [
         {
           "atom": "report_within_15_days",
-          "description": "Report must be made immediately and not later than 15 days after becoming aware",
-          "requirement": "SHALL report immediately after becoming aware, and not later than 15 days"
+          "description": "Report immediately after establishing a causal link, at the latest 15 days after awareness",
+          "requirement": "SHALL report immediately after the provider has established a causal link between the AI system and the serious incident or the reasonable likelihood of such a link, and, in any event, not later than 15 days after the provider or, where applicable, the deployer, becomes aware of the serious incident",
+          "_history": [
+            {
+              "requirement": "SHALL report immediately after becoming aware, and not later than 15 days",
+              "description": "Report must be made immediately and not later than 15 days after becoming aware",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
+        },
+        {
+          "atom": "reporting_period_reflects_severity",
+          "description": "The reporting period reflects the severity",
+          "requirement": "The period for the reporting SHALL take account of the severity of the serious incident",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
         }
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "_source_quote_history": [
+        {
+          "source_quote": "The report referred to in paragraph 1 shall be made immediately after the provider has established a causal link between the AI system and the serious incident or the reasonable likelihood of such a link, and, in any event, not later than 15 days after the provider or, where applicable, the deployer, becomes aware of the serious incident.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the second sentence of Art. 73(2)."
     },
     {
       "id": "ART73-OBL-3",
@@ -124,7 +162,7 @@
     {
       "id": "ART73-OBL-5",
       "source": "Art. 73(6)",
-      "source_quote": "Following the reporting of a serious incident pursuant to paragraph 1, the provider shall, without delay, perform the necessary investigations in relation to the serious incident and the AI system concerned. This shall include a risk assessment of the incident, and corrective action.",
+      "source_quote": "Following the reporting of a serious incident pursuant to paragraph 1, the provider shall, without delay, perform the necessary investigations in relation to the serious incident and the AI system concerned. This shall include a risk assessment of the incident, and corrective action. The provider shall cooperate with the competent authorities, and where relevant with the notified body concerned, during the investigations referred to in the first subparagraph, and shall not perform any investigation which involves altering the AI system concerned in a way which may affect any subsequent evaluation of the causes of the incident, prior to informing the competent authorities of such action.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "provider",
@@ -152,7 +190,15 @@
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "_source_quote_history": [
+        {
+          "source_quote": "Following the reporting of a serious incident pursuant to paragraph 1, the provider shall, without delay, perform the necessary investigations in relation to the serious incident and the AI system concerned. This shall include a risk assessment of the incident, and corrective action.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the third sentence of Art. 73(6): the cooperation duty and the alteration ban were atoms without a quote."
     }
   ],
   "summary": {

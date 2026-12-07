@@ -10,48 +10,48 @@
         "author": "kisum + Claude (session a0f81112)",
         "scope": "exceptions[] completeness fix for OBL-1/2/3/4b (Option D of Art 50 clean-up)",
         "changes": [
-          "OBL-1: added law_enforcement exception (with public_reporting carve-out) — Act line 4852",
-          "OBL-2: added standard_editing_or_non_substantial_alteration + law_enforcement exceptions — Act line 4862",
-          "OBL-3: added law_enforcement exception (with 'permitted by law' wording variation) — Act line 4868",
-          "OBL-4b: removed wrongly-placed artistic_satirical_fictional (that exception belongs to OBL-4 deepfake, not Art 50(4) para 2 text); added law_enforcement + human_review_and_editorial_responsibility exceptions — Act line 4881"
+          "OBL-1: added law_enforcement exception (with public_reporting carve-out) \u2014 Act line 4852",
+          "OBL-2: added standard_editing_or_non_substantial_alteration + law_enforcement exceptions \u2014 Act line 4862",
+          "OBL-3: added law_enforcement exception (with 'permitted by law' wording variation) \u2014 Act line 4868",
+          "OBL-4b: removed wrongly-placed artistic_satirical_fictional (that exception belongs to OBL-4 deepfake, not Art 50(4) para 2 text); added law_enforcement + human_review_and_editorial_responsibility exceptions \u2014 Act line 4881"
         ],
         "source_verification": "EUR-Lex CELEX:32024R1689 (docs/research/eu-official/eu-ai-act-regulation-2024-1689-eurlex.pdf SHA256 bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e), cross-referenced with EC Guidelines C(2026) 5054 final (art50-guidelines-2026-07-20-C2026-5054.pdf SHA256 30861fc5de31205846f023068069c92fabc7271ebeac6af7bef68b97f0a33f66)",
-        "verifier_status": "scripts/verify_obligation_source_quotes.py 50 → post-edit expected: 0 INCOMPLETE_EXCEPTIONS for OBL-1/2/3/4b (down from 4)",
-        "consensus_lock_pending": "MANUAL RE-RUN NEEDED: run Consensus Lock check (o3 or newer model) against these 5 exception additions before considering Three Locks complete. See docs/handoff/2026-08-07-art50-audit-and-methodology-findings.md §5 step 9 for brief.",
-        "deferred_out_of_scope_today": "ART50-EMP-7a and ART50-EMP-7b are still-present o3 hallucinations (Act does not contain the quoted text). Deferred to separate cleanup (Option A/B/C decision) because they have 31 downstream references (data files, tests). See handoff doc §5 items 6-7."
+        "verifier_status": "scripts/verify_obligation_source_quotes.py 50 \u2192 post-edit expected: 0 INCOMPLETE_EXCEPTIONS for OBL-1/2/3/4b (down from 4)",
+        "consensus_lock_pending": "MANUAL RE-RUN NEEDED: run Consensus Lock check (o3 or newer model) against these 5 exception additions before considering Three Locks complete. See docs/handoff/2026-08-07-art50-audit-and-methodology-findings.md \u00a75 step 9 for brief.",
+        "deferred_out_of_scope_today": "ART50-EMP-7a and ART50-EMP-7b are still-present o3 hallucinations (Act does not contain the quoted text). Deferred to separate cleanup (Option A/B/C decision) because they have 31 downstream references (data files, tests). See handoff doc \u00a75 items 6-7."
       },
       {
         "date": "2026-08-08",
         "author": "kisum + Claude (session a0f81112)",
         "scope": "Repair (not delete) of EMP-7a and EMP-7b hallucinations",
         "changes": [
-          "ART50-EMP-7a: replaced hallucinated source_quote ('technical specifications for machine-readable format') with verbatim Art 50(7) sentence 2 ('Commission may adopt implementing acts to approve those codes of practice…'). Rewrote atom + note. Added cross_references to Art 56 (6) and Art 50(7).",
-          "ART50-EMP-7b: replaced hallucinated source_quote ('specify and update the list of specific categories of AI systems') with verbatim Art 50(7) sentence 3 ('If it deems the code is not adequate, the Commission may adopt an implementing act…'). Rewrote atom + note. Added cross_references to Art 98(2) and Art 50(7)."
+          "ART50-EMP-7a: replaced hallucinated source_quote ('technical specifications for machine-readable format') with verbatim Art 50(7) sentence 2 ('Commission may adopt implementing acts to approve those codes of practice\u2026'). Rewrote atom + note. Added cross_references to Art 56 (6) and Art 50(7).",
+          "ART50-EMP-7b: replaced hallucinated source_quote ('specify and update the list of specific categories of AI systems') with verbatim Art 50(7) sentence 3 ('If it deems the code is not adequate, the Commission may adopt an implementing act\u2026'). Rewrote atom + note. Added cross_references to Art 98(2) and Art 50(7)."
         ],
-        "rationale_for_repair_over_delete": "Delete would break 31 downstream references AND the CI invariant `assert total == 247` in .github/workflows/ci.yml, cascading to README.md (5 places), marketing slide, bin/init.js, scanner/server.py (2 places), and 2 scanner core modules — all hardcoding '247 obligations'. Repair preserves IDs → zero count impact → localized to primary JSON + 4 downstream sourceQuote-caching files.",
+        "rationale_for_repair_over_delete": "Delete would break 31 downstream references AND the CI invariant `assert total == 247` in .github/workflows/ci.yml, cascading to README.md (5 places), marketing slide, bin/init.js, scanner/server.py (2 places), and 2 scanner core modules \u2014 all hardcoding '247 obligations'. Repair preserves IDs \u2192 zero count impact \u2192 localized to primary JSON + 4 downstream sourceQuote-caching files.",
         "downstream_updates_needed": [
-          "dashboard/src/data/legal-texts.json — update EMP-7a/7b sourceQuote (UI display)",
-          "dashboard/src/data/upstream-obligations.json — update EMP-7a/7b source_quote",
-          "dashboard/src/data/obligation-classifications/art50.json — update EMP-7a/7b human_needed",
-          "saas-engine/questionnaires/my-version/art50.json — update skipped_commission description"
+          "dashboard/src/data/legal-texts.json \u2014 update EMP-7a/7b sourceQuote (UI display)",
+          "dashboard/src/data/upstream-obligations.json \u2014 update EMP-7a/7b source_quote",
+          "dashboard/src/data/obligation-classifications/art50.json \u2014 update EMP-7a/7b human_needed",
+          "saas-engine/questionnaires/my-version/art50.json \u2014 update skipped_commission description"
         ],
-        "systemic_gap_noted": "Act has ~10 Commission empowerments; tool tracks 5 (this repair keeps that count at 5). Full coverage is a separate architectural decision — tracked in docs/architecture/emp-coverage-policy-decision-needed.md and added to docs/nice-to-have.md.",
-        "source_verification": "EUR-Lex CELEX:32024R1689 line 4897-4900 (SHA256 bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e); cross-referenced with EC Guidelines C(2026) 5054 §8.1 ¶146-150 (SHA256 30861fc5de31205846f023068069c92fabc7271ebeac6af7bef68b97f0a33f66)",
-        "verifier_status": "post-repair expected: audit_emp_and_consensus_added.py EMP audit → 20/20 VERBATIM_OK (was 18/20 + 2 HALLUCINATION_SUSPECT)",
+        "systemic_gap_noted": "Act has ~10 Commission empowerments; tool tracks 5 (this repair keeps that count at 5). Full coverage is a separate architectural decision \u2014 tracked in docs/architecture/emp-coverage-policy-decision-needed.md and added to docs/nice-to-have.md.",
+        "source_verification": "EUR-Lex CELEX:32024R1689 line 4897-4900 (SHA256 bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e); cross-referenced with EC Guidelines C(2026) 5054 \u00a78.1 \u00b6146-150 (SHA256 30861fc5de31205846f023068069c92fabc7271ebeac6af7bef68b97f0a33f66)",
+        "verifier_status": "post-repair expected: audit_emp_and_consensus_added.py EMP audit \u2192 20/20 VERBATIM_OK (was 18/20 + 2 HALLUCINATION_SUSPECT)",
         "consensus_lock_pending": "MANUAL RE-RUN NEEDED for these 2 repaired empowerments alongside the 5 exception additions from the 2026-08-08 revision above."
       }
     ],
     "related_standards": {
       "published": [
-        "C2PA Technical Specification v2.1 — Content provenance and authenticity",
-        "IPTC Photo Metadata Standard 2024.1 — DigitalSourceType for AI-generated media",
-        "ISO/IEC 12792:2024 — Transparency taxonomy of AI systems",
-        "NIST AI 100-4 — Reducing Risks Posed by Synthetic Content"
+        "C2PA Technical Specification v2.1 \u2014 Content provenance and authenticity",
+        "IPTC Photo Metadata Standard 2024.1 \u2014 DigitalSourceType for AI-generated media",
+        "ISO/IEC 12792:2024 \u2014 Transparency taxonomy of AI systems",
+        "NIST AI 100-4 \u2014 Reducing Risks Posed by Synthetic Content"
       ],
       "upcoming": []
     },
     "primary_official_source": {
-      "name": "EUR-Lex — Official Journal of the European Union",
+      "name": "EUR-Lex \u2014 Official Journal of the European Union",
       "eli_uri": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
       "celex": "32024R1689",
       "oj_citation": "OJ L 2024/1689, 12.7.2024",
@@ -93,17 +93,17 @@
         {
           "atom": "system_informs_of_ai_nature",
           "description": "The AI system must inform natural persons that they are interacting with an AI system",
-          "requirement": "The AI system SHALL inform natural persons that they are interacting with an AI system — the disclosure must be proactive, not requiring the user to discover this fact"
+          "requirement": "The AI system SHALL inform natural persons that they are interacting with an AI system \u2014 the disclosure must be proactive, not requiring the user to discover this fact"
         },
         {
           "atom": "designed_for_transparency",
           "description": "The system must be designed and developed with transparency as a built-in feature",
-          "requirement": "The system SHALL be designed and developed in such a way that the AI disclosure is part of the system's architecture — not an afterthought or optional feature"
+          "requirement": "The system SHALL be designed and developed in such a way that the AI disclosure is part of the system's architecture \u2014 not an afterthought or optional feature"
         },
         {
           "atom": "disclosure_clear_and_distinguishable",
           "description": "The disclosure must be clear and distinguishable to the natural person",
-          "requirement": "The AI interaction disclosure SHALL be presented clearly and in a distinguishable manner — not buried in terms of service, not in fine print, not easily missed"
+          "requirement": "The AI interaction disclosure SHALL be presented clearly and in a distinguishable manner \u2014 not buried in terms of service, not in fine print, not easily missed"
         }
       ],
       "automation_assessment": {
@@ -113,13 +113,19 @@
         {
           "condition": "obvious_from_circumstances",
           "description": "Disclosure is not required when it is 'obvious from the circumstances and context of use' that the person is interacting with an AI system",
-          "burden_of_proof": "The deployer bears the burden of demonstrating that AI interaction is obvious from context",
-          "note": "This exception should be interpreted narrowly — most conversational AI interactions are NOT obviously AI-driven"
+          "note": "This exception should be interpreted narrowly \u2014 most conversational AI interactions are NOT obviously AI-driven",
+          "_history": [
+            {
+              "burden_of_proof": "The deployer bears the burden of demonstrating that AI interaction is obvious from context",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
         },
         {
           "condition": "law_enforcement",
           "description": "AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences (subject to appropriate safeguards for the rights and freedoms of third parties)",
-          "note": "Carve-out: exception does NOT apply if the system is available for the public to report a criminal offence — disclosure remains required in that case. Source: Art. 50(1) second sentence (EUR-Lex CELEX:32024R1689 SHA256 bba63044…). Per EC Guidelines C(2026) 5054 §3.2.2 ¶46-49: 'authorised by law' includes both Union and national law adopted in compliance with Union law. Added 2026-08-08 via source_quote completeness audit (see docs/handoff/2026-08-07-art50-audit-and-methodology-findings.md)."
+          "note": "Carve-out: exception does NOT apply if the system is available for the public to report a criminal offence \u2014 disclosure remains required in that case. Source: Art. 50(1) second sentence (EUR-Lex CELEX:32024R1689 SHA256 bba63044\u2026). Per EC Guidelines C(2026) 5054 \u00a73.2.2 \u00b646-49: 'authorised by law' includes both Union and national law adopted in compliance with Union law. Added 2026-08-08 via source_quote completeness audit (see docs/handoff/2026-08-07-art50-audit-and-methodology-findings.md)."
         }
       ],
       "cross_references": [
@@ -128,12 +134,13 @@
           "paragraph": 5,
           "context": "Information under Art. 50(1) must be provided in a clear, distinguishable manner by the time of first interaction"
         }
-      ]
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Removed burden_of_proof 'The deployer bears the burden...': Art. 50(1) addresses providers and allocates no burden of proof."
     },
     {
       "id": "ART50-OBL-2",
       "source": "Art. 50(2)",
-      "source_quote": "Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated.",
+      "source_quote": "Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated. Providers shall ensure their technical solutions are effective, interoperable, robust and reliable as far as this is technically feasible, taking into account the specificities and limitations of various types of content, the costs of implementation and the generally acknowledged state of the art, as may be reflected in relevant technical standards.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "provider",
@@ -142,22 +149,30 @@
         {
           "atom": "output_marked_machine_readable",
           "description": "AI-generated content must be marked in a machine-readable format",
-          "requirement": "The outputs of the AI system SHALL be marked in a machine-readable format — human-visible watermarks alone are NOT sufficient; the marking must be detectable by automated systems"
+          "requirement": "The outputs of the AI system SHALL be marked in a machine-readable format \u2014 human-visible watermarks alone are NOT sufficient; the marking must be detectable by automated systems"
         },
         {
           "atom": "output_detectable_as_artificial",
           "description": "The marking must make the content detectable as artificially generated or manipulated",
-          "requirement": "The marking SHALL make the content detectable as artificially generated or manipulated — enabling downstream systems and users to verify the origin of content"
+          "requirement": "The marking SHALL make the content detectable as artificially generated or manipulated \u2014 enabling downstream systems and users to verify the origin of content"
         },
         {
           "atom": "marking_covers_all_modalities",
           "description": "Marking must apply to all content modalities the system generates",
-          "requirement": "Marking SHALL cover ALL output modalities: synthetic audio, image, video, AND text — if the system generates multiple types, each must be marked"
+          "requirement": "Marking SHALL cover ALL output modalities: synthetic audio, image, video, AND text \u2014 if the system generates multiple types, each must be marked"
         },
         {
           "atom": "marking_interoperable_robust_reliable",
-          "description": "Technical marking must be interoperable, robust against manipulation, and reliable",
-          "requirement": "The marking technique SHALL be interoperable (works across platforms), robust (resistant to removal or alteration), and reliable (consistently applied and detectable)"
+          "description": "Technical solutions effective, interoperable, robust and reliable as far as technically feasible",
+          "requirement": "Providers SHALL ensure their technical solutions are effective, interoperable, robust and reliable as far as this is technically feasible, taking into account the specificities and limitations of various types of content, the costs of implementation and the generally acknowledged state of the art, as may be reflected in relevant technical standards",
+          "_history": [
+            {
+              "requirement": "The marking technique SHALL be interoperable (works across platforms), robust (resistant to removal or alteration), and reliable (consistently applied and detectable)",
+              "description": "Technical marking must be interoperable, robust against manipulation, and reliable",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
         }
       ],
       "automation_assessment": {
@@ -167,23 +182,23 @@
         {
           "condition": "standard_editing_or_non_substantial_alteration",
           "description": "AI systems that perform an assistive function for standard editing, OR that do not substantially alter the input data provided by the deployer or the semantics thereof",
-          "note": "Standard editing = preparing existing content for publication without generating new content (grammar/spellcheck, format conversion, minor colour/crop, noise reduction, rescaling, transcription, medical image annotation). Substantial alteration = manipulation affecting meaning, style or intent (summaries, paraphrasing, face replacement, voice cloning, composite images). Source: Art. 50(2) second sentence (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 §4.3 ¶90-92 for detailed positive/negative examples. Added 2026-08-08 via source_quote completeness audit."
+          "note": "Standard editing = preparing existing content for publication without generating new content (grammar/spellcheck, format conversion, minor colour/crop, noise reduction, rescaling, transcription, medical image annotation). Substantial alteration = manipulation affecting meaning, style or intent (summaries, paraphrasing, face replacement, voice cloning, composite images). Source: Art. 50(2) second sentence (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 \u00a74.3 \u00b690-92 for detailed positive/negative examples. Added 2026-08-08 via source_quote completeness audit."
         },
         {
           "condition": "law_enforcement",
           "description": "AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences",
-          "note": "Source: Art. 50(2) second sentence (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 §4.3 ¶93 (cross-refers to §3.2.2 ¶46-49 for 'authorised by law' interpretation). Added 2026-08-08 via source_quote completeness audit."
+          "note": "Source: Art. 50(2) second sentence (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 \u00a74.3 \u00b693 (cross-refers to \u00a73.2.2 \u00b646-49 for 'authorised by law' interpretation). Added 2026-08-08 via source_quote completeness audit."
         }
       ],
       "recommended_standards": [
         {
           "standard": "C2PA v2.1",
-          "description": "Coalition for Content Provenance and Authenticity — cryptographically signed content credentials embedded in media files",
+          "description": "Coalition for Content Provenance and Authenticity \u2014 cryptographically signed content credentials embedded in media files",
           "eu_alignment": "Referenced by EU AI Office guidelines as suitable technical standard for Art. 50(2)"
         },
         {
           "standard": "IPTC Photo Metadata Standard 2024.1",
-          "description": "DigitalSourceType: trainedAlgorithmicMedia — standardized metadata field for AI-generated images",
+          "description": "DigitalSourceType: trainedAlgorithmicMedia \u2014 standardized metadata field for AI-generated images",
           "eu_alignment": "Widely adopted in media industry; interoperable with C2PA"
         },
         {
@@ -196,14 +211,29 @@
         {
           "article": 50,
           "paragraph": 4,
-          "context": "Deep fake disclosure obligation (Art. 50(4)) extends marking requirement for manipulated content depicting real persons"
+          "context": "Separate deployer duty to disclose deep fakes (Art. 50(4)); it does not extend the Art. 50(2) marking requirement",
+          "_history": [
+            {
+              "context": "Deep fake disclosure obligation (Art. 50(4)) extends marking requirement for manipulated content depicting real persons",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "article": 50,
           "paragraph": 5,
           "context": "Information must be provided in a clear, distinguishable manner"
         }
-      ]
+      ],
+      "_source_quote_history": [
+        {
+          "source_quote": "Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the second sentence of Art. 50(2): effectiveness and the technical-feasibility qualifier."
     },
     {
       "id": "ART50-OBL-3",
@@ -217,12 +247,12 @@
         {
           "atom": "inform_exposed_persons",
           "description": "Natural persons exposed to the system must be informed of its operation",
-          "requirement": "The deployer SHALL inform all natural persons exposed to the emotion recognition or biometric categorization system of its operation — this includes persons in physical spaces (signage) and digital users (in-app notification)"
+          "requirement": "The deployer SHALL inform all natural persons exposed to the emotion recognition or biometric categorization system of its operation \u2014 this includes persons in physical spaces (signage) and digital users (in-app notification)"
         },
         {
           "atom": "inform_of_system_operation",
           "description": "The information must describe the operation of the system",
-          "requirement": "The deployer SHALL explain what the system does — e.g., that it detects emotions from facial expressions, or categorizes persons by age/gender from biometric data"
+          "requirement": "The deployer SHALL explain what the system does \u2014 e.g., that it detects emotions from facial expressions, or categorizes persons by age/gender from biometric data"
         },
         {
           "atom": "gdpr_compliant_processing",
@@ -232,7 +262,7 @@
         {
           "atom": "gdpr_information_rights",
           "description": "GDPR information obligations (Art. 13/14) must be fulfilled",
-          "requirement": "The deployer SHALL provide information required under GDPR Art. 13 (data collected from data subject) or Art. 14 (data obtained indirectly) — including purpose, legal basis, retention period, and data subject rights"
+          "requirement": "The deployer SHALL provide information required under GDPR Art. 13 (data collected from data subject) or Art. 14 (data obtained indirectly) \u2014 including purpose, legal basis, retention period, and data subject rights"
         }
       ],
       "automation_assessment": {
@@ -242,7 +272,7 @@
         {
           "condition": "law_enforcement",
           "description": "Emotion recognition / biometric categorisation systems permitted by law to detect, prevent or investigate criminal offences (subject to appropriate safeguards for the rights and freedoms of third parties, and in accordance with Union law)",
-          "note": "Wording variation from Art. 50(1)/(2)/(4) law enforcement exception: this one uses 'permitted by law' (not 'authorised by law') and covers only detect/prevent/investigate (NOT prosecute). Source: Art. 50(3) second sentence (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 §5.2 ¶109 — the softer 'permitted by law' phrasing accommodates existing sectoral rules on law enforcement powers without requiring separate explicit authorisation. Added 2026-08-08 via source_quote completeness audit."
+          "note": "Wording variation from Art. 50(1)/(2)/(4) law enforcement exception: this one uses 'permitted by law' (not 'authorised by law') and covers only detect/prevent/investigate (NOT prosecute). Source: Art. 50(3) second sentence (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 \u00a75.2 \u00b6109 \u2014 the softer 'permitted by law' phrasing accommodates existing sectoral rules on law enforcement powers without requiring separate explicit authorisation. Added 2026-08-08 via source_quote completeness audit."
         }
       ],
       "cross_references": [
@@ -267,7 +297,7 @@
     {
       "id": "ART50-OBL-4",
       "source": "Art. 50(4)",
-      "source_quote": "Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake, shall disclose that the content has been artificially generated or manipulated.",
+      "source_quote": "Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake, shall disclose that the content has been artificially generated or manipulated. This obligation shall not apply where the use is authorised by law to detect, prevent, investigate or prosecute criminal offence. Where the content forms part of an evidently artistic, creative, satirical, fictional or analogous work or programme, the transparency obligations set out in this paragraph are limited to disclosure of the existence of such generated or manipulated content in an appropriate manner that does not hamper the display or enjoyment of the work.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "deployer",
@@ -276,17 +306,26 @@
         {
           "atom": "disclose_artificial_generation",
           "description": "The deployer must disclose that the content has been artificially generated or manipulated",
-          "requirement": "The deployer SHALL disclose that the content has been artificially generated or manipulated — this is a mandatory disclosure, not optional"
+          "requirement": "The deployer SHALL disclose that the content has been artificially generated or manipulated \u2014 this is a mandatory disclosure, not optional"
         },
         {
           "atom": "disclosure_accompanies_content",
           "description": "Disclosure must accompany the content when published or distributed",
-          "requirement": "The disclosure SHALL accompany the deep fake content in its distribution — it must travel with the content, not be available only at the point of creation"
+          "requirement": "The disclosure SHALL accompany the deep fake content in its distribution \u2014 it must travel with the content, not be available only at the point of creation"
         },
         {
           "atom": "disclosure_clear_to_audience",
           "description": "Disclosure must be understandable to the intended audience",
           "requirement": "The disclosure SHALL be presented in a manner that is clear and understandable to the audience encountering the content"
+        },
+        {
+          "atom": "artistic_works_reduced_disclosure",
+          "description": "Evidently artistic, creative, satirical or fictional works: reduced disclosure",
+          "requirement": "Where the content forms part of an evidently artistic, creative, satirical, fictional or analogous work or programme, the disclosure SHALL be limited to disclosure of the existence of such generated or manipulated content in an appropriate manner that does not hamper the display or enjoyment of the work",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
         }
       ],
       "automation_assessment": {
@@ -294,26 +333,56 @@
       },
       "exceptions": [
         {
-          "condition": "artistic_satirical_fictional",
-          "description": "Content used for manifestly artistic, creative, satirical, or fictional analogous purposes",
-          "note": "Even excepted content should indicate AI generation 'in an appropriate manner that does not hamper the display or enjoyment of the work'"
-        },
-        {
           "condition": "law_enforcement",
-          "description": "Content used for law enforcement purposes where disclosure would undermine the purpose",
-          "note": "Subject to Art. 50(6) exemptions and appropriate safeguards"
+          "description": "This obligation shall not apply where the use is authorised by law to detect, prevent, investigate or prosecute criminal offence.",
+          "source": "Art. 50(4), first subparagraph, second sentence"
         }
       ],
       "cross_references": [
         {
-          "article": 4,
+          "article": 3,
           "paragraph": 60,
-          "context": "Definition of 'deep fake' — AI-generated or manipulated image, audio, or video content that resembles existing persons, objects, places, or events and would falsely appear to be authentic"
+          "context": "Definition of 'deep fake' (Art. 3, point (60)): AI-generated or manipulated image, audio or video content that resembles existing persons, objects, places, entities or events and would falsely appear to a person to be authentic or truthful",
+          "_history": [
+            {
+              "article": 4,
+              "paragraph": 60,
+              "context": "Definition of 'deep fake' \u2014 AI-generated or manipulated image, audio, or video content that resembles existing persons, objects, places, or events and would falsely appear to be authentic",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "article": 50,
           "paragraph": 2,
           "context": "Art. 50(2) machine-readable marking requirement applies in addition to Art. 50(4) disclosure"
+        }
+      ],
+      "_source_quote_history": [
+        {
+          "source_quote": "Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake, shall disclose that the content has been artificially generated or manipulated.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the second and third sentences of Art. 50(4). | CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Law-enforcement exception now follows the text ('authorised by law'; Art. 50(6) has no exemptions); artistic works are a reduced duty, not an exemption.",
+      "_exceptions_history": [
+        {
+          "exceptions": [
+            {
+              "condition": "artistic_satirical_fictional",
+              "description": "Content used for manifestly artistic, creative, satirical, or fictional analogous purposes",
+              "note": "Even excepted content should indicate AI generation 'in an appropriate manner that does not hamper the display or enjoyment of the work'"
+            },
+            {
+              "condition": "law_enforcement",
+              "description": "Content used for law enforcement purposes where disclosure would undermine the purpose",
+              "note": "Subject to Art. 50(6) exemptions and appropriate safeguards"
+            }
+          ],
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
         }
       ]
     },
@@ -345,12 +414,12 @@
         {
           "condition": "law_enforcement",
           "description": "AI-generated text used where authorised by law to detect, prevent, investigate or prosecute criminal offences",
-          "note": "Source: Art. 50(4) second subparagraph, first exception (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 §6.2.4 ¶139 (cross-refers to §3.2.2 ¶46-49). Added 2026-08-08 via source_quote completeness audit."
+          "note": "Source: Art. 50(4) second subparagraph, first exception (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 \u00a76.2.4 \u00b6139 (cross-refers to \u00a73.2.2 \u00b646-49). Added 2026-08-08 via source_quote completeness audit."
         },
         {
           "condition": "human_review_and_editorial_responsibility",
           "description": "AI-generated content that has undergone a process of human review or editorial control AND where a natural or legal person holds editorial responsibility for the publication of the content",
-          "note": "TWO CUMULATIVE conditions must BOTH apply: (1) deliberate substantive human review — spell-check, automated review, or cursory approval are NOT sufficient; (2) named editorial responsibility — the identity and contact of the responsible natural or legal person must be publicly discoverable. Any substantive AI modification AFTER editorial sign-off voids the exception. Source: Art. 50(4) second subparagraph, second exception (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 §6.2.3 ¶133-138. CORRECTION NOTE (2026-08-08): the previous exception artistic_satirical_fictional was wrongly copied from OBL-4 (deepfake image/audio/video) during the 2026-03-20 Consensus Lock addition of OBL-4b; that regime does NOT apply to Art 50(4) second subparagraph (text). The two exceptions above are the actual Act-defined ones. Removed the wrong entry and added these two correct exceptions."
+          "note": "TWO CUMULATIVE conditions must BOTH apply: (1) deliberate substantive human review \u2014 spell-check, automated review, or cursory approval are NOT sufficient; (2) named editorial responsibility \u2014 the identity and contact of the responsible natural or legal person must be publicly discoverable. Any substantive AI modification AFTER editorial sign-off voids the exception. Source: Art. 50(4) second subparagraph, second exception (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 \u00a76.2.3 \u00b6133-138. CORRECTION NOTE (2026-08-08): the previous exception artistic_satirical_fictional was wrongly copied from OBL-4 (deepfake image/audio/video) during the 2026-03-20 Consensus Lock addition of OBL-4b; that regime does NOT apply to Art 50(4) second subparagraph (text). The two exceptions above are the actual Act-defined ones. Removed the wrong entry and added these two correct exceptions."
         }
       ]
     },
@@ -361,27 +430,27 @@
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "provider_and_deployer",
-      "addressee_note": "Applies to both providers (Art. 50(1)-(2)) and deployers (Art. 50(3)-(4)) — whoever is responsible for the respective paragraph obligation.",
+      "addressee_note": "Applies to both providers (Art. 50(1)-(2)) and deployers (Art. 50(3)-(4)) \u2014 whoever is responsible for the respective paragraph obligation.",
       "decomposed_atoms": [
         {
           "atom": "information_clear",
           "description": "Information must be presented clearly",
-          "requirement": "All transparency information under Art. 50(1)-(4) SHALL be provided clearly — using plain language, appropriate to the audience, avoiding technical jargon"
+          "requirement": "All transparency information under Art. 50(1)-(4) SHALL be provided clearly \u2014 using plain language, appropriate to the audience, avoiding technical jargon"
         },
         {
           "atom": "information_distinguishable",
           "description": "Information must be distinguishable from other content",
-          "requirement": "Transparency information SHALL be distinguishable — visually or audibly distinct from surrounding content, not blended in or hidden"
+          "requirement": "Transparency information SHALL be distinguishable \u2014 visually or audibly distinct from surrounding content, not blended in or hidden"
         },
         {
           "atom": "timing_first_interaction",
           "description": "Information must be provided by the time of first interaction at the latest",
-          "requirement": "Transparency information SHALL be provided at the latest at the time of the first interaction or exposure — not after the fact, not upon request, but proactively before or at the moment of engagement"
+          "requirement": "Transparency information SHALL be provided at the latest at the time of the first interaction or exposure \u2014 not after the fact, not upon request, but proactively before or at the moment of engagement"
         },
         {
           "atom": "accessibility_consideration",
           "description": "Information must conform to applicable accessibility requirements",
-          "requirement": "Transparency information SHALL conform to applicable accessibility requirements — ensuring persons with disabilities can also receive the disclosure"
+          "requirement": "Transparency information SHALL conform to applicable accessibility requirements \u2014 ensuring persons with disabilities can also receive the disclosure"
         }
       ],
       "automation_assessment": {
@@ -412,12 +481,12 @@
         {
           "atom": "title_iii_obligations_preserved",
           "description": "High-risk AI system obligations (Title III) are not affected by Art. 50",
-          "requirement": "Art. 50 transparency obligations SHALL NOT diminish or replace the requirements and obligations for high-risk AI systems under Title III — both sets of obligations apply cumulatively where applicable"
+          "requirement": "Art. 50 transparency obligations SHALL NOT diminish or replace the requirements and obligations for high-risk AI systems under Title III \u2014 both sets of obligations apply cumulatively where applicable"
         },
         {
           "atom": "other_transparency_obligations_preserved",
           "description": "Other transparency obligations in EU or national law remain in force",
-          "requirement": "Art. 50 SHALL be without prejudice to other transparency obligations under Union or national law — including GDPR transparency requirements, consumer protection law, and sector-specific obligations"
+          "requirement": "Art. 50 SHALL be without prejudice to other transparency obligations under Union or national law \u2014 including GDPR transparency requirements, consumer protection law, and sector-specific obligations"
         }
       ],
       "automation_assessment": {
@@ -426,7 +495,7 @@
       "cross_references": [
         {
           "title": "Title III",
-          "context": "High-risk AI system requirements (Art. 6-51) — apply in addition to Art. 50 where system is also high-risk"
+          "context": "High-risk AI system requirements (Art. 6-51) \u2014 apply in addition to Art. 50 where system is also high-risk"
         }
       ]
     },
@@ -496,8 +565,8 @@
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "commission",
-      "note": "Commission obligation: taking utmost account of the opinion of the Board, the Commission shall assess whether adherence to the codes of practice drawn up under ART50-OBL-7 is adequate to ensure compliance with Art. 50(2) and (4), in accordance with the procedure laid down in Art. 56(6). Such codes do not grant a presumption of conformity (Reg. (EU) 2026/1744, Recital 41). Providers and deployers falling within Art. 50(2) and (4) may demonstrate compliance by adhering to a code assessed as adequate, or by adequate alternative means (EC Guidelines C(2026) 5054 §8.1 ¶146-147).",
-      "_correction_note": "CORRECTION 2026-08-08: previous source_quote (about 'technical specifications for machine-readable format') was an o3 hallucination from the 2026-03-20 Consensus Lock session — full-text grep of EUR-Lex CELEX:32024R1689 returned zero matches. Repaired to verbatim Art 50(7) sentence 2, with corresponding atom rewrite. ID preserved to avoid breaking 31 downstream references and the CI `total == 247` invariant.",
+      "note": "Commission obligation: taking utmost account of the opinion of the Board, the Commission shall assess whether adherence to the codes of practice drawn up under ART50-OBL-7 is adequate to ensure compliance with Art. 50(2) and (4), in accordance with the procedure laid down in Art. 56(6). Such codes do not grant a presumption of conformity (Reg. (EU) 2026/1744, Recital 41). Providers and deployers falling within Art. 50(2) and (4) may demonstrate compliance by adhering to a code assessed as adequate, or by adequate alternative means (EC Guidelines C(2026) 5054 \u00a78.1 \u00b6146-147).",
+      "_correction_note": "CORRECTION 2026-08-08: previous source_quote (about 'technical specifications for machine-readable format') was an o3 hallucination from the 2026-03-20 Consensus Lock session \u2014 full-text grep of EUR-Lex CELEX:32024R1689 returned zero matches. Repaired to verbatim Art 50(7) sentence 2, with corresponding atom rewrite. ID preserved to avoid breaking 31 downstream references and the CI `total == 247` invariant.",
       "decomposed_atoms": [
         {
           "atom": "commission_assesses_code_adequacy",
@@ -522,7 +591,7 @@
         {
           "article": 56,
           "paragraph": 6,
-          "context": "Article 56(6) sets out the procedure for the Commission's adequacy assessment of codes of practice — the assessment above follows that procedure."
+          "context": "Article 56(6) sets out the procedure for the Commission's adequacy assessment of codes of practice \u2014 the assessment above follows that procedure."
         },
         {
           "article": 50,
@@ -555,7 +624,7 @@
       "modality": "may",
       "addressee": "commission",
       "note": "Commission fallback empowerment: if the Commission deems the code of practice (see ART50-OBL-7 and ART50-OBL-7a) to be inadequate, it may adopt an implementing act specifying common rules for the implementation of the obligations in Art. 50(2) and (4), in accordance with the examination procedure in Art. 98(2).",
-      "_correction_note": "CORRECTION 2026-08-08: previous source_quote (about 'specify and update the list of specific categories of AI systems') was an o3 hallucination from the 2026-03-20 Consensus Lock session — full-text grep of EUR-Lex CELEX:32024R1689 returned zero matches. Repaired to verbatim Art 50(7) sentence 3, with corresponding atom rewrite. ID preserved to avoid breaking 31 downstream references and the CI `total == 247` invariant.",
+      "_correction_note": "CORRECTION 2026-08-08: previous source_quote (about 'specify and update the list of specific categories of AI systems') was an o3 hallucination from the 2026-03-20 Consensus Lock session \u2014 full-text grep of EUR-Lex CELEX:32024R1689 returned zero matches. Repaired to verbatim Art 50(7) sentence 3, with corresponding atom rewrite. ID preserved to avoid breaking 31 downstream references and the CI `total == 247` invariant.",
       "decomposed_atoms": [
         {
           "atom": "commission_may_specify_common_rules_if_code_inadequate",
@@ -579,7 +648,7 @@
         {
           "article": 98,
           "paragraph": 2,
-          "context": "Article 98(2) sets out the examination procedure (comitology) — the fallback empowerment above operates within that procedural framework."
+          "context": "Article 98(2) sets out the examination procedure (comitology) \u2014 the fallback empowerment above operates within that procedural framework."
         },
         {
           "article": 50,
@@ -615,8 +684,8 @@
       "provider_obligations": "ART50-OBL-1 (direct human-interaction disclosure) and ART50-OBL-2 (machine-readable marking and detectability of synthetic content) impose provider obligations within their stated scopes and exceptions.",
       "deployer_obligations": "ART50-OBL-3 (emotion-recognition/biometric-categorisation disclosure) and ART50-OBL-4/4b (deep-fake and public-interest text disclosure) impose deployer obligations within their stated scopes and exceptions.",
       "cross_cutting": "ART50-OBL-5 (manner and timing of information) and ART50-OBL-6 (relationship with Chapter III and other transparency obligations) apply to paragraphs 1 to 4 as specified in Art. 50(5) and (6).",
-      "commission_codes_of_practice": "ART50-OBL-7 — Commission SHALL encourage and facilitate codes of practice for detection, marking and labelling; ART50-OBL-7a — Commission SHALL assess their adequacy for Art. 50(2) and (4).",
-      "commission_empowerment": "ART50-EMP-7b — Commission MAY adopt an implementing act with common rules if a code of practice is deemed inadequate."
+      "commission_codes_of_practice": "ART50-OBL-7 \u2014 Commission SHALL encourage and facilitate codes of practice for detection, marking and labelling; ART50-OBL-7a \u2014 Commission SHALL assess their adequacy for Art. 50(2) and (4).",
+      "commission_empowerment": "ART50-EMP-7b \u2014 Commission MAY adopt an implementing act with common rules if a code of practice is deemed inadequate."
     }
   }
 }

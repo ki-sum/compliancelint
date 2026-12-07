@@ -92,43 +92,122 @@
     {
       "id": "ART26-OBL-5",
       "source": "Art. 26(5)",
-      "source_quote": "Deployers shall monitor the operation of the high-risk AI system on the basis of the instructions for use and, where relevant, inform providers in accordance with Article 72.",
+      "source_quote": "Deployers shall monitor the operation of the high-risk AI system on the basis of the instructions for use and, where relevant, inform providers in accordance with Article 72. Where deployers have reason to consider that the use of the high-risk AI system in accordance with the instructions may result in that AI system presenting a risk within the meaning of Article 79(1), they shall, without undue delay, inform the provider or distributor and the relevant market surveillance authority, and shall suspend the use of that system. Where deployers have identified a serious incident, they shall also immediately inform first the provider, and then the importer or distributor and the relevant market surveillance authorities of that incident. If the deployer is not able to reach the provider, Article 73 shall apply mutatis mutandis. This obligation shall not cover sensitive operational data of deployers of AI systems which are law enforcement authorities. For deployers that are financial institutions subject to requirements regarding their internal governance, arrangements or processes under Union financial services law, the monitoring obligation set out in the first subparagraph shall be deemed to be fulfilled by complying with the rules on internal governance arrangements, processes and mechanisms pursuant to the relevant financial service law.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "deployer",
       "decomposed_atoms": [
         {
           "atom": "operational_monitoring",
-          "description": "Must monitor system operation per instructions",
-          "requirement": "SHALL monitor operation on the basis of instructions for use"
+          "description": "Monitor operation per the instructions for use and, where relevant, inform providers under Art. 72",
+          "requirement": "SHALL monitor the operation of the high-risk AI system on the basis of the instructions for use and, where relevant, inform providers in accordance with Article 72",
+          "_history": [
+            {
+              "requirement": "SHALL monitor operation on the basis of instructions for use",
+              "description": "Must monitor system operation per instructions",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "inform_provider_of_risks",
-          "description": "Must inform provider if system presents risk",
-          "requirement": "SHALL inform provider and suspend use if system may present a risk per Art. 79(1)"
+          "description": "Art. 79(1) risk: inform provider or distributor and the market surveillance authority, suspend use",
+          "requirement": "Where deployers have reason to consider that the use in accordance with the instructions may result in the system presenting a risk within the meaning of Article 79(1), they SHALL, without undue delay, inform the provider or distributor and the relevant market surveillance authority, and SHALL suspend the use of that system",
+          "_history": [
+            {
+              "requirement": "SHALL inform provider and suspend use if system may present a risk per Art. 79(1)",
+              "description": "Must inform provider if system presents risk",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
+        },
+        {
+          "atom": "inform_of_serious_incident",
+          "description": "Serious incident: inform the provider first, then the importer or distributor and the authorities",
+          "requirement": "Where deployers have identified a serious incident, they SHALL immediately inform first the provider, and then the importer or distributor and the relevant market surveillance authorities of that incident",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
+        },
+        {
+          "atom": "report_under_art73_if_provider_unreachable",
+          "description": "Provider unreachable: Art. 73 applies to the deployer",
+          "requirement": "If the deployer is not able to reach the provider, Article 73 SHALL apply mutatis mutandis (the deployer reports the serious incident itself)",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
         }
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "_source_quote_history": [
+        {
+          "source_quote": "Deployers shall monitor the operation of the high-risk AI system on the basis of the instructions for use and, where relevant, inform providers in accordance with Article 72.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the whole of Art. 26(5): the Art. 79(1) risk duty, the serious-incident duty and the Art. 73 fallback were missing. | CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032), blind-review round 2): Round 2: the law-enforcement carve-out and the deemed fulfilment for financial institutions (both in the extended quote) recorded as exceptions (verbatim).",
+      "exceptions": [
+        {
+          "condition": "law_enforcement_sensitive_data",
+          "source": "Art. 26(5), first subparagraph",
+          "description": "This obligation shall not cover sensitive operational data of deployers of AI systems which are law enforcement authorities."
+        },
+        {
+          "condition": "financial_institution_monitoring_deemed_fulfilled",
+          "source": "Art. 26(5), second subparagraph",
+          "description": "For deployers that are financial institutions subject to requirements regarding their internal governance, arrangements or processes under Union financial services law, the monitoring obligation set out in the first subparagraph shall be deemed to be fulfilled by complying with the rules on internal governance arrangements, processes and mechanisms pursuant to the relevant financial service law."
+        }
+      ]
     },
     {
       "id": "ART26-OBL-6",
       "source": "Art. 26(6)",
-      "source_quote": "Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system to the extent such logs are under their control, for a period appropriate to the intended purpose of the high-risk AI system, of at least six months, unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data.",
+      "source_quote": "Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system to the extent such logs are under their control, for a period appropriate to the intended purpose of the high-risk AI system, of at least six months, unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data. Deployers that are financial institutions subject to requirements regarding their internal governance, arrangements or processes under Union financial services law shall maintain the logs as part of the documentation kept pursuant to the relevant Union financial service law.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "deployer",
       "decomposed_atoms": [
         {
           "atom": "log_retention",
-          "description": "Must keep auto-generated logs for at least 6 months",
-          "requirement": "SHALL keep logs for at least six months"
+          "description": "Keep the automatically generated logs under the deployer's control for an appropriate period of at least six months",
+          "requirement": "Deployers SHALL keep the logs automatically generated by the high-risk AI system, to the extent such logs are under their control, for a period appropriate to the intended purpose of the high-risk AI system, of at least six months, unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data",
+          "_history": [
+            {
+              "requirement": "SHALL keep logs for at least six months",
+              "description": "Must keep auto-generated logs for at least 6 months",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
+        },
+        {
+          "atom": "financial_institution_logs_in_financial_documentation",
+          "description": "Financial institutions keep the logs in their financial-services documentation",
+          "requirement": "Deployers that are financial institutions subject to requirements regarding their internal governance, arrangements or processes under Union financial services law SHALL maintain the logs as part of the documentation kept pursuant to the relevant Union financial service law",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
         }
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "_source_quote_history": [
+        {
+          "source_quote": "Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system to the extent such logs are under their control, for a period appropriate to the intended purpose of the high-risk AI system, of at least six months, unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the second sentence of Art. 26(6) (financial institutions)."
     },
     {
       "id": "ART26-OBL-7",
@@ -154,7 +233,7 @@
     {
       "id": "ART26-OBL-8",
       "source": "Art. 26(8)",
-      "source_quote": "Deployers of high-risk AI systems that are public authorities, or Union institutions, bodies, offices or agencies shall comply with the registration obligations referred to in Article 49.",
+      "source_quote": "Deployers of high-risk AI systems that are public authorities, or Union institutions, bodies, offices or agencies shall comply with the registration obligations referred to in Article 49. When such deployers find that the high-risk AI system that they envisage using has not been registered in the EU database referred to in Article 71, they shall not use that system and shall inform the provider or the distributor.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "deployer",
@@ -166,11 +245,37 @@
           "atom": "eu_database_registration",
           "description": "Public authority deployers must register in EU database",
           "requirement": "SHALL comply with registration obligations in Art. 49"
+        },
+        {
+          "atom": "do_not_use_unregistered_system",
+          "description": "Do not use a system that is not registered in the EU database",
+          "requirement": "When such deployers find that the high-risk AI system that they envisage using has not been registered in the EU database referred to in Article 71, they SHALL NOT use that system",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
+        },
+        {
+          "atom": "inform_of_missing_registration",
+          "description": "Inform the provider or distributor of the missing registration",
+          "requirement": "In that case they SHALL inform the provider or the distributor",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
         }
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "_source_quote_history": [
+        {
+          "source_quote": "Deployers of high-risk AI systems that are public authorities, or Union institutions, bodies, offices or agencies shall comply with the registration obligations referred to in Article 49.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the second sentence of Art. 26(8): use of an unregistered system is prohibited."
     },
     {
       "id": "ART26-OBL-9",
@@ -196,23 +301,118 @@
     {
       "id": "ART26-OBL-10",
       "source": "Art. 26(10)",
-      "source_quote": "Without prejudice to Directive (EU) 2016/680, in the framework of an investigation for the targeted search of a person suspected or convicted of having committed a criminal offence, the deployer of a high-risk AI system for post-remote biometric identification shall request an authorisation, ex ante, or without undue delay and no later than 48 hours, by a judicial authority or an administrative authority whose decision is binding and subject to judicial review, for the use of that system, except when it is used for the initial identification of a potential suspect based on objective and verifiable facts directly linked to the offence.",
+      "source_quote": "Without prejudice to Directive (EU) 2016/680, in the framework of an investigation for the targeted search of a person suspected or convicted of having committed a criminal offence, the deployer of a high-risk AI system for post-remote biometric identification shall request an authorisation, ex ante, or without undue delay and no later than 48 hours, by a judicial authority or an administrative authority whose decision is binding and subject to judicial review, for the use of that system, except when it is used for the initial identification of a potential suspect based on objective and verifiable facts directly linked to the offence. Each use shall be limited to what is strictly necessary for the investigation of a specific criminal offence. If the authorisation requested pursuant to the first subparagraph is rejected, the use of the post-remote biometric identification system linked to that requested authorisation shall be stopped with immediate effect and the personal data linked to the use of the high-risk AI system for which the authorisation was requested shall be deleted. In no case shall such high-risk AI system for post-remote biometric identification be used for law enforcement purposes in an untargeted way, without any link to a criminal offence, a criminal proceeding, a genuine and present or genuine and foreseeable threat of a criminal offence, or the search for a specific missing person. It shall be ensured that no decision that produces an adverse legal effect on a person may be taken by the law enforcement authorities based solely on the output of such post-remote biometric identification systems. This paragraph is without prejudice to Article 9 of Regulation (EU) 2016/679 and Article 10 of Directive (EU) 2016/680 for the processing of biometric data. Regardless of the purpose or deployer, each use of such high-risk AI systems shall be documented in the relevant police file and shall be made available to the relevant market surveillance authority and the national data protection authority upon request, excluding the disclosure of sensitive operational data related to law enforcement. This subparagraph shall be without prejudice to the powers conferred by Directive (EU) 2016/680 on supervisory authorities. Deployers shall submit annual reports to the relevant market surveillance and national data protection authorities on their use of post-remote biometric identification systems, excluding the disclosure of sensitive operational data related to law enforcement. The reports may be aggregated to cover more than one deployment. Member States may introduce, in accordance with Union law, more restrictive laws on the use of post-remote biometric identification systems.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "deployer",
-      "scope_limitation": "Only applies to post-remote biometric identification for law enforcement",
+      "scope_limitation": "Applies to deployers of high-risk AI systems for post-remote biometric identification; the authorisation request applies in the framework of an investigation for the targeted search of a person suspected or convicted of a criminal offence, while the documentation duty applies regardless of the purpose or deployer",
       "context_skip_field": "is_post_remote_biometric_id",
       "context_skip_value": false,
       "decomposed_atoms": [
         {
           "atom": "judicial_authorisation",
-          "description": "Must obtain judicial/administrative authorisation for post-remote biometric ID",
-          "requirement": "SHALL request authorisation ex ante or within 48 hours for post-remote biometric identification"
+          "description": "Request authorisation from a judicial or binding, reviewable administrative authority",
+          "requirement": "In the framework of an investigation for the targeted search of a person suspected or convicted of having committed a criminal offence, the deployer SHALL request an authorisation, ex ante, or without undue delay and no later than 48 hours, by a judicial authority or an administrative authority whose decision is binding and subject to judicial review, for the use of the system, except when it is used for the initial identification of a potential suspect based on objective and verifiable facts directly linked to the offence",
+          "_history": [
+            {
+              "requirement": "SHALL request authorisation ex ante or within 48 hours for post-remote biometric identification",
+              "description": "Must obtain judicial/administrative authorisation for post-remote biometric ID",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
+        },
+        {
+          "atom": "use_limited_to_strictly_necessary",
+          "description": "Each use limited to what is strictly necessary",
+          "requirement": "Each use SHALL be limited to what is strictly necessary for the investigation of a specific criminal offence",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
+        },
+        {
+          "atom": "stop_use_if_authorisation_rejected",
+          "description": "Authorisation rejected: stop the use immediately",
+          "requirement": "If the authorisation requested is rejected, the use of the post-remote biometric identification system linked to that requested authorisation SHALL be stopped with immediate effect",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
+        },
+        {
+          "atom": "delete_data_if_authorisation_rejected",
+          "description": "Authorisation rejected: delete the personal data",
+          "requirement": "If the authorisation requested is rejected, the personal data linked to the use of the high-risk AI system for which the authorisation was requested SHALL be deleted",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
+        },
+        {
+          "atom": "no_untargeted_law_enforcement_use",
+          "description": "No untargeted use for law enforcement",
+          "requirement": "The system SHALL NOT be used for law enforcement purposes in an untargeted way, without any link to a criminal offence, a criminal proceeding, a genuine and present or genuine and foreseeable threat of a criminal offence, or the search for a specific missing person",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
+        },
+        {
+          "atom": "no_adverse_decision_solely_on_output",
+          "description": "No adverse legal decision based solely on the output",
+          "requirement": "It SHALL be ensured that no decision that produces an adverse legal effect on a person is taken by the law enforcement authorities based solely on the output of such post-remote biometric identification systems",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
+        },
+        {
+          "atom": "document_each_use_in_police_file",
+          "description": "Each use documented in the police file",
+          "requirement": "Regardless of the purpose or deployer, each use SHALL be documented in the relevant police file",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
+        },
+        {
+          "atom": "documentation_available_to_authorities",
+          "description": "Documentation available to the authorities on request",
+          "requirement": "That documentation SHALL be made available to the relevant market surveillance authority and the national data protection authority upon request, excluding the disclosure of sensitive operational data related to law enforcement",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
+        },
+        {
+          "atom": "annual_reports_to_authorities",
+          "description": "Annual reports to the authorities",
+          "requirement": "Deployers SHALL submit annual reports to the relevant market surveillance and national data protection authorities on their use of post-remote biometric identification systems, excluding the disclosure of sensitive operational data related to law enforcement",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
         }
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "_source_quote_history": [
+        {
+          "source_quote": "Without prejudice to Directive (EU) 2016/680, in the framework of an investigation for the targeted search of a person suspected or convicted of having committed a criminal offence, the deployer of a high-risk AI system for post-remote biometric identification shall request an authorisation, ex ante, or without undue delay and no later than 48 hours, by a judicial authority or an administrative authority whose decision is binding and subject to judicial review, for the use of that system, except when it is used for the initial identification of a potential suspect based on objective and verifiable facts directly linked to the offence.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the whole of Art. 26(10): the use limits, the duties on refusal, the bans and the documentation and reporting duties were missing. | CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032), blind-review round 2): Round 2: authorisation atom uses the full text (authority, 'without undue delay', exception for initial identification); scope text widened (documentation 'regardless of the purpose or deployer').",
+      "_scope_limitation_history": [
+        {
+          "scope_limitation": "Only applies to post-remote biometric identification for law enforcement",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+        }
+      ]
     },
     {
       "id": "ART26-OBL-11",

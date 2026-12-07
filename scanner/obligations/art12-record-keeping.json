@@ -14,10 +14,10 @@
     "decomposition_date": "2026-03-16",
     "related_standards": {
       "draft": [
-        "ISO/IEC DIS 24970:2025 — Artificial intelligence — AI system logging"
+        "ISO/IEC DIS 24970:2025 \u2014 Artificial intelligence \u2014 AI system logging"
       ],
       "published": [
-        "ISO/IEC 42001:2023 — AI management system (governance controls map to Art. 12)"
+        "ISO/IEC 42001:2023 \u2014 AI management system (governance controls map to Art. 12)"
       ],
       "upcoming": [
         "Harmonised standard on record keeping through logging capabilities by AI systems -- being developed by CEN and CENELEC under Commission Implementing Decision C(2025) 3871, Annex I, point 3; no date announced"
@@ -37,12 +37,12 @@
         {
           "atom": "system_has_logging_capability",
           "description": "The AI system must have a technical mechanism for recording events",
-          "requirement": "The system SHALL have logging functionality built in — not optional, not a plugin, but a core technical capability"
+          "requirement": "The system SHALL have logging functionality built in \u2014 not optional, not a plugin, but a core technical capability"
         },
         {
           "atom": "logging_is_automatic",
           "description": "Logging must happen automatically without manual intervention",
-          "requirement": "Events SHALL be recorded automatically — not requiring a human to manually trigger logging"
+          "requirement": "Events SHALL be recorded automatically \u2014 not requiring a human to manually trigger logging"
         },
         {
           "atom": "logging_records_events",
@@ -52,7 +52,7 @@
         {
           "atom": "logging_covers_full_lifetime",
           "description": "Logging must operate from deployment to decommission",
-          "requirement": "Logging SHALL be active for the entire operational lifetime of the system — from first deployment to final shutdown"
+          "requirement": "Logging SHALL be active for the entire operational lifetime of the system \u2014 from first deployment to final shutdown"
         }
       ],
       "automation_assessment": {
@@ -91,7 +91,7 @@
         {
           "article": 79,
           "paragraph": 1,
-          "context": "Defines when an AI system 'presents a risk' — when it affects health, safety, fundamental rights, environment, democracy, rule of law, or leads to non-compliance"
+          "context": "Defines when an AI system 'presents a risk' \u2014 when it affects health, safety, fundamental rights, environment, democracy, rule of law, or leads to non-compliance"
         }
       ]
     },
@@ -115,7 +115,7 @@
       "cross_references": [
         {
           "article": 72,
-          "context": "Post-market monitoring system requirements — provider must establish proportionate monitoring"
+          "context": "Post-market monitoring system requirements \u2014 provider must establish proportionate monitoring"
         }
       ]
     },
@@ -135,7 +135,7 @@
         {
           "atom": "logs_accessible_to_deployers",
           "description": "Logs or log summaries must be accessible to the deployer",
-          "requirement": "The provider SHALL make relevant log data available to deployers — either directly or through a monitoring interface"
+          "requirement": "The provider SHALL make relevant log data available to deployers \u2014 either directly or through a monitoring interface"
         }
       ],
       "automation_assessment": {
@@ -145,7 +145,7 @@
         {
           "article": 26,
           "paragraph": 5,
-          "context": "Deployer obligation to monitor operation based on instructions of use — requires provider to enable this"
+          "context": "Deployer obligation to monitor operation based on instructions of use \u2014 requires provider to enable this"
         }
       ]
     },
@@ -236,7 +236,7 @@
         {
           "article": 14,
           "paragraph": 5,
-          "context": "Human oversight — results of biometric identification must be verified by at least two natural persons"
+          "context": "Human oversight \u2014 results of biometric identification must be verified by at least two natural persons"
         }
       ]
     },
@@ -247,7 +247,7 @@
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "provider",
-      "note": "Cross-referenced from Art. 19(1) second clause — included here because Art. 12 (record-keeping) defines the logging lifecycle that Art. 19 retention extends. Canonical definition lives in art19-automatically-generated-logs.json as ART19-OBL-1b; this entry mirrors it verbatim.",
+      "note": "Cross-referenced from Art. 19(1) second clause \u2014 included here because Art. 12 (record-keeping) defines the logging lifecycle that Art. 19 retention extends. Canonical definition lives in art19-automatically-generated-logs.json as ART19-OBL-1b; this entry mirrors it verbatim.",
       "decomposed_atoms": [
         {
           "atom": "logs_retained_minimum_six_months",
@@ -262,7 +262,7 @@
         {
           "atom": "retention_respects_data_protection",
           "description": "Retention must comply with GDPR and other data protection law",
-          "requirement": "Log retention SHALL comply with applicable data protection law — if GDPR requires deletion before 6 months for certain personal data, that takes precedence"
+          "requirement": "Log retention SHALL comply with applicable data protection law \u2014 if GDPR requires deletion before 6 months for certain personal data, that takes precedence"
         }
       ],
       "automation_assessment": {
@@ -293,26 +293,59 @@
     {
       "id": "ART26-OBL-6",
       "source": "Art. 26(6)",
-      "source_quote": "Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system to the extent such logs are under their control, for a period appropriate to the intended purpose of the high-risk AI system, of at least six months, unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data.",
+      "source_quote": "Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system to the extent such logs are under their control, for a period appropriate to the intended purpose of the high-risk AI system, of at least six months, unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data. Deployers that are financial institutions subject to requirements regarding their internal governance, arrangements or processes under Union financial services law shall maintain the logs as part of the documentation kept pursuant to the relevant Union financial service law.",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "deployer",
-      "scope_limitation": "Deployer obligation — applies only when scanning as deployer, not provider",
+      "scope_limitation": "Deployer obligation \u2014 applies only when scanning as deployer, not provider",
       "decomposed_atoms": [
         {
           "atom": "deployer_retains_logs_six_months",
-          "description": "Deployer must retain AI-generated logs for at least 6 months",
-          "requirement": "Deployer SHALL keep automatically generated logs for at least 6 months, appropriate to the intended purpose"
+          "description": "Keep the automatically generated logs under the deployer's control for an appropriate period of at least six months",
+          "requirement": "Deployers SHALL keep the logs automatically generated by the high-risk AI system, to the extent such logs are under their control, for a period appropriate to the intended purpose of the high-risk AI system, of at least six months, unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data",
+          "_history": [
+            {
+              "requirement": "Deployer SHALL keep automatically generated logs for at least 6 months, appropriate to the intended purpose",
+              "description": "Deployer must retain AI-generated logs for at least 6 months",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "deployer_retention_respects_data_protection",
-          "description": "Deployer retention must comply with data protection law",
-          "requirement": "Deployer log retention SHALL comply with applicable data protection law (GDPR)"
+          "description": "Union or national law, in particular data protection law, may provide otherwise for the retention period",
+          "requirement": "The six-month minimum retention period SHALL apply unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data",
+          "_history": [
+            {
+              "requirement": "Deployer log retention SHALL comply with applicable data protection law (GDPR)",
+              "description": "Deployer retention must comply with data protection law",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
+        },
+        {
+          "atom": "financial_institution_logs_in_financial_documentation",
+          "description": "Financial institutions keep the logs in their financial-services documentation",
+          "requirement": "Deployers that are financial institutions subject to requirements regarding their internal governance, arrangements or processes under Union financial services law SHALL maintain the logs as part of the documentation kept pursuant to the relevant Union financial service law",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
         }
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "_source_quote_history": [
+        {
+          "source_quote": "Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system to the extent such logs are under their control, for a period appropriate to the intended purpose of the high-risk AI system, of at least six months, unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the second sentence of Art. 26(6) (financial institutions)."
     }
   ],
   "summary": {
@@ -328,8 +361,8 @@
       "manual": 0
     },
     "scope_notes": {
-      "general_obligations": "ART12-OBL-1, ART12-OBL-2a, ART12-OBL-2b, ART12-OBL-2c, ART19-OBL-1b — apply to ALL high-risk AI systems",
-      "biometric_only": "ART12-OBL-3a, ART12-OBL-3b, ART12-OBL-3c, ART12-OBL-3d — apply ONLY to biometric identification systems (Annex III, point 1(a))"
+      "general_obligations": "ART12-OBL-1, ART12-OBL-2a, ART12-OBL-2b, ART12-OBL-2c, ART19-OBL-1b \u2014 apply to ALL high-risk AI systems",
+      "biometric_only": "ART12-OBL-3a, ART12-OBL-3b, ART12-OBL-3c, ART12-OBL-3d \u2014 apply ONLY to biometric identification systems (Annex III, point 1(a))"
     }
   }
 }

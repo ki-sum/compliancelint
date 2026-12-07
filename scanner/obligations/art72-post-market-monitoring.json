@@ -137,23 +137,63 @@
     {
       "id": "ART72-PER-1",
       "source": "Art. 72(4)",
-      "source_quote": "For high-risk AI systems covered by the Union harmonisation legislation listed in Section A of Annex I, where a post-market monitoring system and plan are already established under that legislation, in order to ensure consistency, avoid duplications and minimise additional burdens, providers shall have a choice of integrating, as appropriate, the necessary elements described in paragraphs 1, 2 and 3 using the template referred in paragraph 3 into systems and plans already existing under that legislation, provided that it achieves an equivalent level of protection.",
+      "source_quote": "For high-risk AI systems covered by the Union harmonisation legislation listed in Section A of Annex I, where a post-market monitoring system and plan are already established under that legislation, in order to ensure consistency, avoid duplications and minimise additional burdens, providers shall have a choice of integrating, as appropriate, the necessary elements described in paragraphs 1, 2 and 3 using the template referred in paragraph 3 into systems and plans already existing under that legislation, provided that it achieves an equivalent level of protection. The first subparagraph of this paragraph shall also apply to high-risk AI systems referred to in point 5 of Annex III placed on the market or put into service by financial institutions that are subject to requirements under Union financial services law regarding their internal governance, arrangements or processes.",
       "deontic_type": "permission",
       "modality": "may",
       "addressee": "provider",
-      "scope_limitation": "Only applies to products covered by Annex I Union harmonisation legislation",
+      "scope_limitation": "Applies to products covered by the Union harmonisation legislation listed in Section A of Annex I, and to Annex III point 5 systems of financial institutions subject to Union financial services law on internal governance",
       "context_skip_field": "is_annex_i_product",
       "context_skip_value": false,
       "decomposed_atoms": [
         {
           "atom": "pmm_integrate_existing",
-          "description": "May integrate AI post-market monitoring into existing product monitoring",
-          "requirement": "MAY be integrated into existing post-market monitoring systems for Annex I products"
+          "description": "Annex I Section A products with an existing system and plan may integrate, with equivalent protection",
+          "requirement": "For high-risk AI systems covered by the Union harmonisation legislation listed in Section A of Annex I, where a post-market monitoring system and plan are already established under that legislation, providers MAY integrate, as appropriate, the necessary elements of paragraphs 1, 2 and 3, using the template referred to in paragraph 3, into those systems and plans, provided that it achieves an equivalent level of protection",
+          "_history": [
+            {
+              "requirement": "MAY be integrated into existing post-market monitoring systems for Annex I products",
+              "description": "May integrate AI post-market monitoring into existing product monitoring",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
+        },
+        {
+          "atom": "pmm_integrate_financial_institutions",
+          "description": "The same option for Annex III point 5 systems of financial institutions, with equivalent protection",
+          "requirement": "The same choice MAY be used, under the same conditions (systems and plans already existing; an equivalent level of protection), for high-risk AI systems referred to in point 5 of Annex III placed on the market or put into service by financial institutions that are subject to requirements under Union financial services law regarding their internal governance, arrangements or processes",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          },
+          "_history": [
+            {
+              "requirement": "The same choice MAY be used for high-risk AI systems referred to in point 5 of Annex III placed on the market or put into service by financial institutions that are subject to requirements under Union financial services law regarding their internal governance, arrangements or processes",
+              "description": "The same option for Annex III point 5 systems of financial institutions",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         }
       ],
       "automation_assessment": {
         "level": "manual"
-      }
+      },
+      "_source_quote_history": [
+        {
+          "source_quote": "For high-risk AI systems covered by the Union harmonisation legislation listed in Section A of Annex I, where a post-market monitoring system and plan are already established under that legislation, in order to ensure consistency, avoid duplications and minimise additional burdens, providers shall have a choice of integrating, as appropriate, the necessary elements described in paragraphs 1, 2 and 3 using the template referred in paragraph 3 into systems and plans already existing under that legislation, provided that it achieves an equivalent level of protection.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the second subparagraph of Art. 72(4) (financial institutions, Annex III point 5).",
+      "_scope_limitation_history": [
+        {
+          "scope_limitation": "Only applies to products covered by Annex I Union harmonisation legislation",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+        }
+      ]
     }
   ],
   "summary": {

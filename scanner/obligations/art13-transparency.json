@@ -62,7 +62,7 @@
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "provider",
-      "note": "Distinct from OBL-1: OBL-1 covers the design requirement (system must be designed for transparency). This obligation covers the outcome requirement — appropriate type and degree of transparency must actually be ensured, measured against Section 3 compliance.",
+      "note": "Distinct from OBL-1: OBL-1 covers the design requirement (system must be designed for transparency). This obligation covers the outcome requirement \u2014 appropriate type and degree of transparency must actually be ensured, measured against Section 3 compliance.",
       "decomposed_atoms": [
         {
           "atom": "transparency_type_appropriate",
@@ -127,8 +127,25 @@
       "decomposed_atoms": [
         {
           "atom": "contains_provider_identity",
-          "description": "Art.13(3)(a): provider identity and contact details",
-          "requirement": "SHALL contain identity and contact details of the provider"
+          "description": "Art.13(3)(a): identity and contact details of the provider and, where applicable, of its authorised representative",
+          "requirement": "SHALL contain the identity and the contact details of the provider and, where applicable, of its authorised representative",
+          "_history": [
+            {
+              "requirement": "SHALL contain identity and contact details of the provider",
+              "description": "Art.13(3)(a): provider identity and contact details",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
+        },
+        {
+          "atom": "contains_performance_characteristics",
+          "description": "Point (b): characteristics, capabilities and limitations of performance",
+          "requirement": "SHALL contain the characteristics, capabilities and limitations of performance of the high-risk AI system, including the information in point (b)(i) to (vii)",
+          "_added": {
+            "on": "2026-12-07",
+            "correction": "ai-act-backtest-2026-12 (Q-032)"
+          }
         },
         {
           "atom": "contains_intended_purpose",
@@ -137,8 +154,16 @@
         },
         {
           "atom": "contains_accuracy_metrics",
-          "description": "Art.13(3)(b)(ii): accuracy, robustness, cybersecurity levels",
-          "requirement": "SHALL contain the level of accuracy, robustness and cybersecurity metrics"
+          "description": "Point (b)(ii): accuracy, robustness and cybersecurity levels and the circumstances that may affect them",
+          "requirement": "SHALL contain the level of accuracy, including its metrics, robustness and cybersecurity referred to in Article 15 against which the system has been tested and validated and which can be expected, and any known and foreseeable circumstances that may have an impact on that expected level of accuracy, robustness and cybersecurity",
+          "_history": [
+            {
+              "requirement": "SHALL contain the level of accuracy, robustness and cybersecurity metrics",
+              "description": "Art.13(3)(b)(ii): accuracy, robustness, cybersecurity levels",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
         },
         {
           "atom": "contains_known_risks",
@@ -157,8 +182,16 @@
         },
         {
           "atom": "contains_input_specs",
-          "description": "Art.13(3)(b)(vi): input data specifications",
-          "requirement": "SHALL contain specifications for input data (when appropriate)"
+          "description": "Art.13(3)(b)(vi): input data specifications or other relevant data-set information (when appropriate)",
+          "requirement": "SHALL contain, when appropriate, specifications for the input data, or any other relevant information in terms of the training, validation and testing data sets used, taking into account the intended purpose of the high-risk AI system",
+          "_history": [
+            {
+              "requirement": "SHALL contain specifications for input data (when appropriate)",
+              "description": "Art.13(3)(b)(vi): input data specifications",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "contains_output_interpretation",
@@ -167,8 +200,16 @@
         },
         {
           "atom": "contains_changes",
-          "description": "Art.13(3)(c): pre-determined changes",
-          "requirement": "SHALL contain changes pre-determined at initial conformity assessment"
+          "description": "Point (c): pre-determined changes, if any",
+          "requirement": "SHALL contain the changes to the high-risk AI system and its performance which have been pre-determined by the provider at the moment of the initial conformity assessment, if any",
+          "_history": [
+            {
+              "requirement": "SHALL contain changes pre-determined at initial conformity assessment",
+              "description": "Art.13(3)(c): pre-determined changes",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
         },
         {
           "atom": "contains_oversight_measures",
@@ -177,13 +218,29 @@
         },
         {
           "atom": "contains_resources_lifetime",
-          "description": "Art.13(3)(e): resources and maintenance",
-          "requirement": "SHALL contain computational/hardware resources needed, expected lifetime, maintenance measures"
+          "description": "Art.13(3)(e): resources, expected lifetime, maintenance and care incl. frequency and software updates",
+          "requirement": "SHALL contain the computational and hardware resources needed, the expected lifetime of the high-risk AI system and any necessary maintenance and care measures, including their frequency, to ensure the proper functioning of that AI system, including as regards software updates",
+          "_history": [
+            {
+              "requirement": "SHALL contain computational/hardware resources needed, expected lifetime, maintenance measures",
+              "description": "Art.13(3)(e): resources and maintenance",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "contains_log_mechanisms",
-          "description": "Art.13(3)(f): log collection mechanisms per Art. 12",
-          "requirement": "SHALL contain description of mechanisms for deployers to collect/store/interpret logs"
+          "description": "Point (f): where relevant, log mechanisms for deployers",
+          "requirement": "SHALL contain, where relevant, a description of the mechanisms included within the high-risk AI system that allows deployers to properly collect, store and interpret the logs in accordance with Article 12",
+          "_history": [
+            {
+              "requirement": "SHALL contain description of mechanisms for deployers to collect/store/interpret logs",
+              "description": "Art.13(3)(f): log collection mechanisms per Art. 12",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
         }
       ],
       "automation_assessment": {
@@ -207,7 +264,8 @@
           "paragraph": 2,
           "context": "Health/safety/rights risks (referenced in 3(b)(iii))"
         }
-      ]
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Point (b) lead-in (limitations of performance) added; (b)(ii) second limb, 'if any' in (c) and 'where relevant' in (f) restored."
     }
   ],
   "summary": {

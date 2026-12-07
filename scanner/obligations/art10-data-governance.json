@@ -13,7 +13,7 @@
     ],
     "decomposition_date": "2026-03-20",
     "primary_official_source": {
-      "name": "EUR-Lex — Official Journal of the European Union",
+      "name": "EUR-Lex \u2014 Official Journal of the European Union",
       "eli_uri": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
       "celex": "32024R1689",
       "oj_citation": "OJ L 2024/1689, 12.7.2024"
@@ -24,9 +24,9 @@
     ],
     "related_standards": {
       "published": [
-        "ISO/IEC 5259-1:2024 — Data quality for analytics and ML",
-        "ISO/IEC TR 24027:2021 — Bias in AI systems",
-        "ISO/IEC 42001:2023 — AI management system"
+        "ISO/IEC 5259-1:2024 \u2014 Data quality for analytics and ML",
+        "ISO/IEC TR 24027:2021 \u2014 Bias in AI systems",
+        "ISO/IEC 42001:2023 \u2014 AI management system"
       ],
       "upcoming": [
         "Harmonised standard on governance and quality of datasets used to build AI systems -- being developed by CEN and CENELEC under Commission Implementing Decision C(2025) 3871, Annex I, point 2; no date announced"
@@ -151,18 +151,40 @@
         },
         {
           "atom": "covers_design_choices",
-          "description": "Art.10(2)(a): relevant design choices documented",
-          "requirement": "Practices SHALL concern relevant design choices"
+          "description": "Art.10(2)(a): relevant design choices",
+          "requirement": "Practices SHALL concern relevant design choices",
+          "_history": [
+            {
+              "description": "Art.10(2)(a): relevant design choices documented",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "covers_data_collection",
-          "description": "Art.10(2)(b): data collection processes and origin documented",
-          "requirement": "Practices SHALL concern data collection processes and origin of data"
+          "description": "Practices must concern data collection, data origin and, for personal data, the original purpose",
+          "requirement": "Practices SHALL concern data collection processes and the origin of data, and in the case of personal data, the original purpose of the data collection",
+          "_history": [
+            {
+              "requirement": "Practices SHALL concern data collection processes and origin of data",
+              "description": "Art.10(2)(b): data collection processes and origin documented",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
         },
         {
           "atom": "covers_data_preparation",
-          "description": "Art.10(2)(c): data preparation operations documented",
-          "requirement": "Practices SHALL concern relevant data-preparation processing operations (annotation, labelling, cleaning, updating, enrichment, aggregation)"
+          "description": "Art.10(2)(c): data-preparation processing operations",
+          "requirement": "Practices SHALL concern relevant data-preparation processing operations (annotation, labelling, cleaning, updating, enrichment, aggregation)",
+          "_history": [
+            {
+              "description": "Art.10(2)(c): data preparation operations documented",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "covers_assumptions",
@@ -177,7 +199,8 @@
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Point (b) personal-data limb (original purpose of the data collection) added to covers_data_collection."
     },
     {
       "id": "ART10-OBL-2f",
@@ -420,9 +443,9 @@
       "manual": 0
     },
     "scope_notes": {
-      "general_obligations": "ART10-OBL-1 through ART10-OBL-4 — apply to ALL high-risk AI systems using training data",
-      "conditional": "Special categories of personal data for bias detection and correction: Art. 4a (ART04a-PERM-1, ART04a-PERM-2) — Art. 4a(1) replaces former Art. 10(5), while Art. 4a(2), inserted by Regulation (EU) 2026/1744, extends the permission to additional providers and deployers.",
-      "scope_rule": "ART10-OBL-6 — non-training systems: only testing data subject to requirements"
+      "general_obligations": "ART10-OBL-1 through ART10-OBL-4 \u2014 apply to ALL high-risk AI systems using training data",
+      "conditional": "Special categories of personal data for bias detection and correction: Art. 4a (ART04a-PERM-1, ART04a-PERM-2) \u2014 Art. 4a(1) replaces former Art. 10(5), while Art. 4a(2), inserted by Regulation (EU) 2026/1744, extends the permission to additional providers and deployers.",
+      "scope_rule": "ART10-OBL-6 \u2014 non-training systems: only testing data subject to requirements"
     }
   }
 }

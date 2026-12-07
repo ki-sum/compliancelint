@@ -126,15 +126,23 @@
     {
       "id": "ART06-EXC-3",
       "source": "Art. 6(3)",
-      "source_quote": "By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making.",
+      "source_quote": "By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making. The first subparagraph shall apply where any of the following conditions is fulfilled: (a) the AI system is intended to perform a narrow procedural task; (b) the AI system is intended to improve the result of a previously completed human activity; (c) the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns and is not meant to replace or influence the previously completed human assessment, without proper human review; or (d) the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III. Notwithstanding the first subparagraph, an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons.",
       "deontic_type": "exception",
       "modality": "shall not",
       "addressee": "provider",
       "decomposed_atoms": [
         {
           "atom": "no_significant_risk",
-          "description": "System does not pose significant risk",
-          "requirement": "System SHALL NOT be considered high-risk if it does not pose significant risk of harm"
+          "description": "No significant risk of harm, including by not materially influencing the outcome of decision making",
+          "requirement": "System SHALL NOT be considered high-risk if it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making",
+          "_history": [
+            {
+              "requirement": "System SHALL NOT be considered high-risk if it does not pose significant risk of harm",
+              "description": "System does not pose significant risk",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "narrow_procedural_task",
@@ -148,13 +156,29 @@
         },
         {
           "atom": "detects_patterns_no_replace",
-          "description": "Art.6(3)(c): detects patterns without replacing human assessment",
-          "requirement": "Exception applies if system detects decision-making patterns without replacing human assessment"
+          "description": "Point (c): pattern detection that does not replace or influence the human assessment without proper human review",
+          "requirement": "Exception applies if the system is intended to detect decision-making patterns or deviations from prior decision-making patterns and is not meant to replace or influence the previously completed human assessment, without proper human review",
+          "_history": [
+            {
+              "requirement": "Exception applies if system detects decision-making patterns without replacing human assessment",
+              "description": "Art.6(3)(c): detects patterns without replacing human assessment",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
         },
         {
           "atom": "preparatory_task",
-          "description": "Art.6(3)(d): performs preparatory task",
-          "requirement": "Exception applies if system performs a preparatory task to an assessment"
+          "description": "Point (d): preparatory task to an assessment relevant for the Annex III use cases",
+          "requirement": "Exception applies if the system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III",
+          "_history": [
+            {
+              "requirement": "Exception applies if system performs a preparatory task to an assessment",
+              "description": "Art.6(3)(d): performs preparatory task",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
         },
         {
           "atom": "profiling_always_high_risk",
@@ -164,7 +188,15 @@
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "_source_quote_history": [
+        {
+          "source_quote": "By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the whole of Art. 6(3): the conditions (a)-(d) and the profiling rule were atoms without a quote."
     },
     {
       "id": "ART06-OBL-4",

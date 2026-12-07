@@ -60,20 +60,36 @@
     {
       "id": "ART53-OBL-1b",
       "source": "Art. 53(1)(b)",
-      "source_quote": "draw up, keep up-to-date and make available information and documentation to providers of AI systems who intend to integrate the general-purpose AI model into their AI systems.",
+      "source_quote": "draw up, keep up-to-date and make available information and documentation to providers of AI systems who intend to integrate the general-purpose AI model into their AI systems. Without prejudice to the need to observe and protect intellectual property rights and confidential business information or trade secrets in accordance with Union and national law, the information and documentation shall: (i) enable providers of AI systems to have a good understanding of the capabilities and limitations of the general-purpose AI model and to comply with their obligations pursuant to this Regulation; and (ii) contain, at a minimum, the elements set out in Annex XII;",
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "provider",
       "decomposed_atoms": [
         {
           "atom": "downstream_documentation_exists",
-          "description": "Documentation for downstream AI system providers must exist",
-          "requirement": "SHALL draw up and make available documentation to downstream providers"
+          "description": "Information and documentation for providers integrating the model, kept up to date",
+          "requirement": "SHALL draw up, keep up-to-date and make available information and documentation to providers of AI systems who intend to integrate the general-purpose AI model into their AI systems",
+          "_history": [
+            {
+              "requirement": "SHALL draw up and make available documentation to downstream providers",
+              "description": "Documentation for downstream AI system providers must exist",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ]
         },
         {
           "atom": "enables_downstream_understanding",
-          "description": "Documentation must enable downstream providers to understand capabilities and limitations",
-          "requirement": "SHALL enable providers of AI systems to have a good understanding of capabilities and limitations"
+          "description": "Point (b)(i): understanding of capabilities and limitations, and compliance with own obligations",
+          "requirement": "Without prejudice to the need to observe and protect intellectual property rights and confidential business information or trade secrets, the information and documentation SHALL enable providers of AI systems to have a good understanding of the capabilities and limitations of the general-purpose AI model and to comply with their obligations pursuant to this Regulation",
+          "_history": [
+            {
+              "requirement": "SHALL enable providers of AI systems to have a good understanding of capabilities and limitations",
+              "description": "Documentation must enable downstream providers to understand capabilities and limitations",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
         },
         {
           "atom": "annex_xii_minimum",
@@ -83,7 +99,15 @@
       ],
       "automation_assessment": {
         "level": "full"
-      }
+      },
+      "_source_quote_history": [
+        {
+          "source_quote": "draw up, keep up-to-date and make available information and documentation to providers of AI systems who intend to integrate the general-purpose AI model into their AI systems.",
+          "superseded_on": "2026-12-07",
+          "correction": "ai-act-backtest-2026-12 (Q-032)"
+        }
+      ],
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the whole of point (b): the IP / trade-secret qualifier and points (i) and (ii)."
     },
     {
       "id": "ART53-OBL-1c",
@@ -118,8 +142,16 @@
       "decomposed_atoms": [
         {
           "atom": "training_data_summary_exists",
-          "description": "A training data summary must exist",
-          "requirement": "SHALL draw up a sufficiently detailed summary about training content"
+          "description": "Training-content summary according to the AI Office template",
+          "requirement": "SHALL draw up a sufficiently detailed summary about the content used for training of the general-purpose AI model, according to a template provided by the AI Office",
+          "_history": [
+            {
+              "requirement": "SHALL draw up a sufficiently detailed summary about training content",
+              "description": "A training data summary must exist",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032)"
+            }
+          ]
         },
         {
           "atom": "training_data_summary_public",
@@ -129,7 +161,8 @@
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): The mandatory AI Office template restored in training_data_summary_exists."
     },
     {
       "id": "ART53-EXC-2",
