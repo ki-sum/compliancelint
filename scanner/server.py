@@ -702,6 +702,17 @@ _WIZARD_TO_SCANNER_FIELDS: dict = {
     "territorialScopeApplies": [
         ("_scope", "territorial_scope_applies"),
     ],
+    # 2026-12-07 (engine REVIEW-QUEUE Q-008): the Art. 3(1) definition answer and the general-purpose AI model's own
+    # scope answers, so the scanner applies the same model track as the dashboard (protocol._scope_gate).
+    "meetsAi3SystemDefinition": [
+        ("_scope", "is_ai_system"),
+    ],
+    "gpaiTerritorialScopeApplies": [
+        ("_scope", "gpai_territorial_scope_applies"),
+    ],
+    "gpaiResearchOnly": [
+        ("_scope", "gpai_research_only"),
+    ],
     "euEstablished": [
         ("art22", "is_eu_established_provider"),
     ],

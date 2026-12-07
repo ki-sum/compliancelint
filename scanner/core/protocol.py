@@ -676,8 +676,39 @@ class BaseArticleModule:
         obl_prefix = f"ART{self._article_number:02d}"
         lang = ctx.primary_language or "unknown"
 
+        # ── General-purpose AI model track (Art. 51-55) ──
+        # Same rule as the dashboard (applicability-triggers.ts deriveAutoNaReasons; o3 output I, I3 and J, J4): when
+        # the subject includes a general-purpose AI model, the AI-system exits below remove the AI-system provisions
+        # only; the model provisions follow the model's own scope answers (o3 output K, K4 — verbatim reasons).
+        art51_answers = ctx.get_article_answers("art51") or {}
+        model_track = 51 <= self._article_number <= 55 and (
+            art51_answers.get("is_gpai_model") is True or scope.get("is_gpai_provider") is True
+        )
+        if model_track:
+            if scope.get("gpai_territorial_scope_applies") is False:
+                return self._not_applicable_result(
+                    project_path, lang, obl_prefix,
+                    legal_basis="Art. 2(1)(a) and (f)",
+                    reason=(
+                        "The profile states that this organisation is neither a provider placing the general-purpose "
+                        "AI model on the market in the Union nor the authorised representative of a provider of that "
+                        "model which is not established in the Union (Article 2(1)(a) and (f))."
+                    ),
+                )
+            if scope.get("gpai_research_only") is True:
+                return self._not_applicable_result(
+                    project_path, lang, obl_prefix,
+                    legal_basis="Art. 2(6) and (8)",
+                    reason=(
+                        "The profile states that the AI model is specifically developed and put into service for the "
+                        "sole purpose of scientific research and development, or that the relevant activity regarding "
+                        "the model is limited to research, testing or development before the model is placed on the "
+                        "market or put into service (Article 2(6) and (8))."
+                    ),
+                )
+
         # ── Art. 3(1): Not an AI system ──
-        if scope.get("is_ai_system") is False:
+        if not model_track and scope.get("is_ai_system") is False:
             reasoning = scope.get("is_ai_system_reasoning", "")
             return self._not_applicable_result(
                 project_path, lang, obl_prefix,
@@ -693,7 +724,7 @@ class BaseArticleModule:
             )
 
         # ── Art. 2(1): Territorial scope ──
-        if scope.get("territorial_scope_applies") is False:
+        if not model_track and scope.get("territorial_scope_applies") is False:
             reasoning = scope.get("territorial_scope_reasoning", "")
             return self._not_applicable_result(
                 project_path, lang, obl_prefix,
@@ -708,7 +739,7 @@ class BaseArticleModule:
             )
 
         # ── Art. 2(3): Military/defense ──
-        if scope.get("is_military_defense") is True:
+        if not model_track and scope.get("is_military_defense") is True:
             return self._not_applicable_result(
                 project_path, lang, obl_prefix,
                 legal_basis="Art. 2(3)",
@@ -721,7 +752,7 @@ class BaseArticleModule:
             )
 
         # ── Art. 2(6): Research only ──
-        if scope.get("is_research_only") is True:
+        if not model_track and scope.get("is_research_only") is True:
             return self._not_applicable_result(
                 project_path, lang, obl_prefix,
                 legal_basis="Art. 2(6)",

@@ -162,7 +162,10 @@ _BOOL_FIELDS: dict = {
                # Free MCP without SaaS connection had AI-supplied
                # is_authorised_representative silently dropped because the
                # schema didn't recognize the field.
-               "is_authorised_representative"],
+               "is_authorised_representative",
+               # 2026-12-07 — the general-purpose AI model's own scope answers (Art. 2(1)(a) and (f); Art. 2(6)
+               # and (8)); the AI-system exits above do not remove the model provisions (protocol._scope_gate).
+               "gpai_territorial_scope_applies", "gpai_research_only"],
     # NOTE on sme_status: this is a STRING enum (microenterprise/small/
     # medium per Recommendation 2003/361/EC, small_mid_cap per
     # Recommendation (EU) 2025/1099, large), NOT a bool. It MUST

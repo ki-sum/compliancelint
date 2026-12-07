@@ -21,6 +21,7 @@ from typing import Any
 
 from core.context import _AUX_FIELDS, _BOOL_FIELDS, _LIST_FIELDS, _NUMBER_FIELDS, _parse_number
 from core.obligation_lookup import context_fields_for_article
+from core.protocol import BaseArticleModule
 
 
 # ── Article scope classification ──
@@ -38,13 +39,9 @@ _IMPORTER_ONLY = frozenset({23})
 # Distributor-only articles
 _DISTRIBUTOR_ONLY = frozenset({24})
 
-# Risk classification strings that mean "not high-risk"
-# Must match BaseArticleModule._NOT_HIGH_RISK_VALUES in protocol.py
-_NOT_HIGH_RISK_VALUES = frozenset({
-    "not high-risk", "not_high_risk", "not high risk",
-    "no", "not applicable", "n/a", "low-risk", "low risk",
-    "minimal risk", "limited risk", "limited-risk",
-})
+# Risk classification strings that mean "not high-risk": the modules' own set, so the gate and the modules cannot
+# drift (the earlier copy lacked the canonical "minimal-risk"; engine REVIEW-QUEUE Q-008, 2026-12-07).
+_NOT_HIGH_RISK_VALUES = BaseArticleModule._NOT_HIGH_RISK_VALUES
 
 
 # ── Scope validation ──
