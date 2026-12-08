@@ -176,11 +176,19 @@
         {
           "atom": "self_assessment_option_condition",
           "description": "Sectoral option without a third party only with standards covering all of Section 2",
-          "requirement": "Where the Union harmonisation legislation listed in Section A of Annex I provides the product manufacturer with an option to rely on a conformity assessment that does not involve a third party, that manufacturer MAY use that option only if it has also applied harmonised standards or, where applicable, common specifications referred to in Article 41, covering all requirements set out in Section 2",
+          "requirement": "Where Union harmonisation legislation listed in Section A of Annex I provides the product manufacturer with an option to rely on a conformity assessment that does not involve a third-party, provided that that manufacturer has applied harmonised standards to ensure compliance with all the relevant requirements, that manufacturer MAY use that option only if it has also applied harmonised standards or, where applicable, common specifications referred to in Article 41, covering all requirements set out in Section 2 of this Chapter",
           "_added": {
             "on": "2026-12-07",
             "correction": "ai-act-backtest-2026-12 (Q-032)"
-          }
+          },
+          "_history": [
+            {
+              "requirement": "Where the Union harmonisation legislation listed in Section A of Annex I provides the product manufacturer with an option to rely on a conformity assessment that does not involve a third party, that manufacturer MAY use that option only if it has also applied harmonised standards or, where applicable, common specifications referred to in Article 41, covering all requirements set out in Section 2",
+              "description": "Sectoral option without a third party only with standards covering all of Section 2",
+              "superseded_on": "2026-12-08",
+              "correction": "Q-037, engine re-check of the 2026-12 back-test corrections"
+            }
+          ]
         }
       ],
       "automation_assessment": {
@@ -199,7 +207,7 @@
           "correction": "ai-act-backtest-2026-12 (Q-032)"
         }
       ],
-      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the sixth sentence of Art. 43(3): the condition on the option without a third party."
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the sixth sentence of Art. 43(3): the condition on the option without a third party. | CORRECTION 2026-12-08 (Q-037, engine re-check of the 2026-12 back-test corrections): Option atom states the sectoral condition ('provided that that manufacturer has applied harmonised standards ...')."
     },
     {
       "id": "ART43-OBL-4",

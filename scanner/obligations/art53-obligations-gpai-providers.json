@@ -81,20 +81,34 @@
         {
           "atom": "enables_downstream_understanding",
           "description": "Point (b)(i): understanding of capabilities and limitations, and compliance with own obligations",
-          "requirement": "Without prejudice to the need to observe and protect intellectual property rights and confidential business information or trade secrets, the information and documentation SHALL enable providers of AI systems to have a good understanding of the capabilities and limitations of the general-purpose AI model and to comply with their obligations pursuant to this Regulation",
+          "requirement": "Without prejudice to the need to observe and protect intellectual property rights and confidential business information or trade secrets in accordance with Union and national law, the information and documentation SHALL enable providers of AI systems to have a good understanding of the capabilities and limitations of the general-purpose AI model and to comply with their obligations pursuant to this Regulation",
           "_history": [
             {
               "requirement": "SHALL enable providers of AI systems to have a good understanding of capabilities and limitations",
               "description": "Documentation must enable downstream providers to understand capabilities and limitations",
               "superseded_on": "2026-12-07",
               "correction": "ai-act-backtest-2026-12 (Q-032)"
+            },
+            {
+              "requirement": "Without prejudice to the need to observe and protect intellectual property rights and confidential business information or trade secrets, the information and documentation SHALL enable providers of AI systems to have a good understanding of the capabilities and limitations of the general-purpose AI model and to comply with their obligations pursuant to this Regulation",
+              "description": "Point (b)(i): understanding of capabilities and limitations, and compliance with own obligations",
+              "superseded_on": "2026-12-08",
+              "correction": "Q-037, engine re-check of the 2026-12 back-test corrections"
             }
           ]
         },
         {
           "atom": "annex_xii_minimum",
-          "description": "Must contain at minimum elements set out in Annex XII",
-          "requirement": "SHALL contain at a minimum the elements set out in Annex XII"
+          "description": "Point (b)(ii): contains at a minimum the Annex XII elements",
+          "requirement": "Without prejudice to the need to observe and protect intellectual property rights and confidential business information or trade secrets in accordance with Union and national law, the information and documentation SHALL contain, at a minimum, the elements set out in Annex XII",
+          "_history": [
+            {
+              "requirement": "SHALL contain at a minimum the elements set out in Annex XII",
+              "description": "Must contain at minimum elements set out in Annex XII",
+              "superseded_on": "2026-12-08",
+              "correction": "Q-037, engine re-check of the 2026-12 back-test corrections"
+            }
+          ]
         }
       ],
       "automation_assessment": {
@@ -107,7 +121,7 @@
           "correction": "ai-act-backtest-2026-12 (Q-032)"
         }
       ],
-      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the whole of point (b): the IP / trade-secret qualifier and points (i) and (ii)."
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the whole of point (b): the IP / trade-secret qualifier and points (i) and (ii). | CORRECTION 2026-12-08 (Q-037, engine re-check of the 2026-12 back-test corrections): The IP / trade-secret proviso now stands in front of both points (i) and (ii), as in the text."
     },
     {
       "id": "ART53-OBL-1c",

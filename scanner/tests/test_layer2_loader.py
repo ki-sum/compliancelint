@@ -72,9 +72,8 @@ def test_art50_has_interpretive_materials():
     assert pilot["doc_type"] == "guidelines"
     assert pilot["issuing_body"] == "European Commission"
     assert pilot["source_sha256"], "source_sha256 must be populated for verifiability"
-    assert pilot["source_url"].startswith(
-        "https://ai-act-service-desk.ec.europa.eu"
-    ), "source_url must be from official EC domain"
+    # The Official Journal publication of the Guidelines (Q-038, 2026-12-08); before: the AI Act Service Desk PDF.
+    assert pilot["source_url"] == "http://data.europa.eu/eli/C/2026/6005/oj", "source_url must be the OJ ELI"
     assert len(pilot["atoms"]) >= 300, (
         f"Pilot doc should have 300+ atoms, got {len(pilot['atoms'])}"
     )

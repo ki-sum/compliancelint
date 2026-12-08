@@ -94,6 +94,7 @@ def get_interpretive_materials_for_article(article: int) -> list[dict]:
       - issuing_body      (e.g. "European Commission")
       - publication_date  ISO date
       - source_url        canonical download URL
+      - oj_reference      Official Journal publication, when published there (e.g. "OJ C, C/2026/6005, 12.11.2026")
       - source_sha256     PDF integrity anchor
       - atoms             list of {id, attaches_to_obligation,
                                     paragraph_ref, section_ref,
@@ -124,6 +125,7 @@ def get_interpretive_materials_for_article(article: int) -> list[dict]:
             "issuing_body": meta.get("issuing_body", ""),
             "publication_date": meta.get("publication_date", ""),
             "source_url": meta.get("source_url", ""),
+            "oj_reference": meta.get("oj_reference", ""),
             "source_sha256": meta.get("source_sha256", ""),
             "binding_nature": meta.get("binding_nature", ""),
             "atoms": matching,
@@ -148,6 +150,7 @@ def get_atoms_for_obligation(obligation_id: str) -> list[dict]:
         doc_id = meta.get("doc_id", "")
         doc_title = meta.get("title", "")
         source_url = meta.get("source_url", "")
+        oj_reference = meta.get("oj_reference", "")
         source_sha256 = meta.get("source_sha256", "")
         publication_date = meta.get("publication_date", "")
         content = doc.get("content") or {}
@@ -166,6 +169,7 @@ def get_atoms_for_obligation(obligation_id: str) -> list[dict]:
                 "doc_id": doc_id,
                 "doc_title": doc_title,
                 "source_url": source_url,
+                "oj_reference": oj_reference,
                 "source_sha256": source_sha256,
                 "publication_date": publication_date,
             })
@@ -206,6 +210,7 @@ def get_materials_summary_for_article(article: int) -> list[dict]:
             "issuing_body": meta.get("issuing_body", ""),
             "publication_date": meta.get("publication_date", ""),
             "source_url": meta.get("source_url", ""),
+            "oj_reference": meta.get("oj_reference", ""),
             "source_sha256": meta.get("source_sha256", ""),
             "binding_nature": meta.get("binding_nature", ""),
             "atoms_total": sum(obligation_coverage.values()),

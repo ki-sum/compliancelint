@@ -193,7 +193,8 @@
           "superseded_on": "2026-12-07",
           "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
         }
-      ]
+      ],
+      "_context_skip_note": "is_annex_i_product names only the first case of Art. 72(4). The choice also covers high-risk AI systems referred to in point 5 of Annex III of a financial institution subject to Union financial services law on internal governance, arrangements or processes (second subparagraph). The field has no effect: this record is a permission, and permissions never become findings (obligation_engine.gap_findings skips them before any skip field). The OR condition comes with the rule DSL (M-Core R2)."
     }
   ],
   "summary": {
