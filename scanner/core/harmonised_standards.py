@@ -165,8 +165,10 @@ STANDARD_STATUS: dict[int, str] = {
         "progress."
     ),
     50: (
-        "No harmonised standard is requested for Article 50. The Commission adopted Guidelines on the "
-        "implementation of the transparency obligations for certain AI systems under Article 50 on 20 July 2026. "
+        "No harmonised standard is requested for Article 50. The Commission's Guidelines on the implementation of "
+        "the transparency obligations for certain AI systems under Article 50 were first published on 20 July 2026 "
+        "(C(2026) 5054 final) and in the Official Journal of the European Union on 12 November 2026 (C(2026) 7702, "
+        "C/2026/6005). "
         "The Code of Practice on Transparency of AI-generated Content was published on 10 June 2026; the Commission "
         "and the Board have confirmed that it is an adequate voluntary tool for the marking and labelling "
         "obligations it covers."

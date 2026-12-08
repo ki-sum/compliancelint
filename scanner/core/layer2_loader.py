@@ -94,7 +94,7 @@ def get_interpretive_materials_for_article(article: int) -> list[dict]:
       - issuing_body      (e.g. "European Commission")
       - publication_date  ISO date
       - source_url        canonical download URL
-      - oj_reference      Official Journal publication, when published there (e.g. "OJ C, C/2026/6005, 12.11.2026")
+      - oj_reference      Official Journal publication, when published there (e.g. "Official Journal of the European Union, C series, C/2026/6005, 12 November 2026")
       - source_sha256     PDF integrity anchor
       - atoms             list of {id, attaches_to_obligation,
                                     paragraph_ref, section_ref,

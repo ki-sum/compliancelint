@@ -313,19 +313,6 @@
           ]
         },
         {
-          "atom": "deployer_retention_respects_data_protection",
-          "description": "Union or national law, in particular data protection law, may provide otherwise for the retention period",
-          "requirement": "The six-month minimum retention period SHALL apply unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data",
-          "_history": [
-            {
-              "requirement": "Deployer log retention SHALL comply with applicable data protection law (GDPR)",
-              "description": "Deployer retention must comply with data protection law",
-              "superseded_on": "2026-12-07",
-              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
-            }
-          ]
-        },
-        {
           "atom": "financial_institution_logs_in_financial_documentation",
           "description": "Financial institutions keep the logs in their financial-services documentation",
           "requirement": "Deployers that are financial institutions subject to requirements regarding their internal governance, arrangements or processes under Union financial services law SHALL maintain the logs as part of the documentation kept pursuant to the relevant Union financial service law",
@@ -345,7 +332,25 @@
           "correction": "ai-act-backtest-2026-12 (Q-032)"
         }
       ],
-      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the second sentence of Art. 26(6) (financial institutions)."
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the second sentence of Art. 26(6) (financial institutions). | CORRECTION 2026-12-08 (o3 output AE): Removed the redundant atom deployer_retention_respects_data_protection (one qualified retention duty).",
+      "_removed_atoms": [
+        {
+          "atom": "deployer_retention_respects_data_protection",
+          "description": "Union or national law, in particular data protection law, may provide otherwise for the retention period",
+          "requirement": "The six-month minimum retention period SHALL apply unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data",
+          "_history": [
+            {
+              "requirement": "Deployer log retention SHALL comply with applicable data protection law (GDPR)",
+              "description": "Deployer retention must comply with data protection law",
+              "superseded_on": "2026-12-07",
+              "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            }
+          ],
+          "removed_on": "2026-12-08",
+          "correction": "o3 output AE",
+          "reason": "Redundant: the 'unless provided otherwise in applicable Union or national law' clause qualifies the single retention duty stated in deployer_retains_logs_six_months; not a second duty."
+        }
+      ]
     }
   ],
   "summary": {

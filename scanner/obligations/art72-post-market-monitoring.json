@@ -141,7 +141,7 @@
       "deontic_type": "permission",
       "modality": "may",
       "addressee": "provider",
-      "scope_limitation": "Applies to products covered by the Union harmonisation legislation listed in Section A of Annex I, and to Annex III point 5 systems of financial institutions subject to Union financial services law on internal governance",
+      "scope_limitation": "Applies to high-risk AI systems covered by the Union harmonisation legislation listed in Section A of Annex I where a post-market monitoring system and plan are already established under that legislation, and to high-risk AI systems referred to in point 5 of Annex III placed on the market or put into service by financial institutions that are subject to requirements under Union financial services law regarding their internal governance, arrangements or processes",
       "context_skip_field": "is_annex_i_product",
       "context_skip_value": false,
       "decomposed_atoms": [
@@ -186,15 +186,20 @@
           "correction": "ai-act-backtest-2026-12 (Q-032)"
         }
       ],
-      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the second subparagraph of Art. 72(4) (financial institutions, Annex III point 5).",
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the second subparagraph of Art. 72(4) (financial institutions, Annex III point 5). | CORRECTION 2026-12-08 (o3 output AE): Scope note states both branches of Art. 72(4) with their conditions.",
       "_scope_limitation_history": [
         {
           "scope_limitation": "Only applies to products covered by Annex I Union harmonisation legislation",
           "superseded_on": "2026-12-07",
           "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+        },
+        {
+          "scope_limitation": "Applies to products covered by the Union harmonisation legislation listed in Section A of Annex I, and to Annex III point 5 systems of financial institutions subject to Union financial services law on internal governance",
+          "superseded_on": "2026-12-08",
+          "correction": "o3 output AE"
         }
       ],
-      "_context_skip_note": "is_annex_i_product names only the first case of Art. 72(4). The choice also covers high-risk AI systems referred to in point 5 of Annex III of a financial institution subject to Union financial services law on internal governance, arrangements or processes (second subparagraph). The field has no effect: this record is a permission, and permissions never become findings (obligation_engine.gap_findings skips them before any skip field). The OR condition comes with the rule DSL (M-Core R2)."
+      "_context_skip_note": "is_annex_i_product names only the first branch of Art. 72(4): high-risk AI systems covered by the Union harmonisation legislation listed in Section A of Annex I where a post-market monitoring system and plan are already established under that legislation. The choice also covers high-risk AI systems referred to in point 5 of Annex III placed on the market or put into service by financial institutions that are subject to requirements under Union financial services law regarding their internal governance, arrangements or processes (second subparagraph). The field has no effect: this record is a permission, and permissions never become findings (obligation_engine.gap_findings skips them before any skip field; scanner/tests/test_obligation_data_q037_2026_12.py::test_art72_per_1_never_becomes_a_finding_for_a_financial_institution). The OR condition comes with the rule DSL (M-Core R2)."
     }
   ],
   "summary": {

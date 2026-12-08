@@ -134,49 +134,83 @@
         {
           "atom": "no_significant_risk",
           "description": "No significant risk of harm, including by not materially influencing the outcome of decision making",
-          "requirement": "System SHALL NOT be considered high-risk if it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making",
+          "requirement": "An AI system referred to in Annex III SHALL NOT be considered high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making - only where at least one of the conditions in points (a) to (d) is fulfilled and the system does not perform profiling of natural persons",
           "_history": [
             {
               "requirement": "System SHALL NOT be considered high-risk if it does not pose significant risk of harm",
               "description": "System does not pose significant risk",
               "superseded_on": "2026-12-07",
               "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            },
+            {
+              "requirement": "System SHALL NOT be considered high-risk if it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making",
+              "description": "No significant risk of harm, including by not materially influencing the outcome of decision making",
+              "superseded_on": "2026-12-08",
+              "correction": "o3 output AE"
             }
           ]
         },
         {
           "atom": "narrow_procedural_task",
           "description": "Art.6(3)(a): intended for narrow procedural task",
-          "requirement": "Exception applies if system is intended to perform a narrow procedural task"
+          "requirement": "Condition (a) the AI system is intended to perform a narrow procedural task - one of the alternative conditions of the Art. 6(3) exception, which applies only where the system also does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons and does not perform profiling of natural persons",
+          "_history": [
+            {
+              "requirement": "Exception applies if system is intended to perform a narrow procedural task",
+              "description": "Art.6(3)(a): intended for narrow procedural task",
+              "superseded_on": "2026-12-08",
+              "correction": "o3 output AE"
+            }
+          ]
         },
         {
           "atom": "improves_human_activity",
           "description": "Art.6(3)(b): intended to improve prior human activity",
-          "requirement": "Exception applies if system improves result of previously completed human activity"
+          "requirement": "Condition (b) the AI system is intended to improve the result of a previously completed human activity - one of the alternative conditions of the Art. 6(3) exception, which applies only where the system also does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons and does not perform profiling of natural persons",
+          "_history": [
+            {
+              "requirement": "Exception applies if system improves result of previously completed human activity",
+              "description": "Art.6(3)(b): intended to improve prior human activity",
+              "superseded_on": "2026-12-08",
+              "correction": "o3 output AE"
+            }
+          ]
         },
         {
           "atom": "detects_patterns_no_replace",
           "description": "Point (c): pattern detection that does not replace or influence the human assessment without proper human review",
-          "requirement": "Exception applies if the system is intended to detect decision-making patterns or deviations from prior decision-making patterns and is not meant to replace or influence the previously completed human assessment, without proper human review",
+          "requirement": "Condition (c) the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns and is not meant to replace or influence the previously completed human assessment, without proper human review - one of the alternative conditions of the Art. 6(3) exception, which applies only where the system also does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons and does not perform profiling of natural persons",
           "_history": [
             {
               "requirement": "Exception applies if system detects decision-making patterns without replacing human assessment",
               "description": "Art.6(3)(c): detects patterns without replacing human assessment",
               "superseded_on": "2026-12-07",
               "correction": "ai-act-backtest-2026-12 (Q-032)"
+            },
+            {
+              "requirement": "Exception applies if the system is intended to detect decision-making patterns or deviations from prior decision-making patterns and is not meant to replace or influence the previously completed human assessment, without proper human review",
+              "description": "Point (c): pattern detection that does not replace or influence the human assessment without proper human review",
+              "superseded_on": "2026-12-08",
+              "correction": "o3 output AE"
             }
           ]
         },
         {
           "atom": "preparatory_task",
           "description": "Point (d): preparatory task to an assessment relevant for the Annex III use cases",
-          "requirement": "Exception applies if the system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III",
+          "requirement": "Condition (d) the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III - one of the alternative conditions of the Art. 6(3) exception, which applies only where the system also does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons and does not perform profiling of natural persons",
           "_history": [
             {
               "requirement": "Exception applies if system performs a preparatory task to an assessment",
               "description": "Art.6(3)(d): performs preparatory task",
               "superseded_on": "2026-12-07",
               "correction": "ai-act-backtest-2026-12 (Q-032)"
+            },
+            {
+              "requirement": "Exception applies if the system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III",
+              "description": "Point (d): preparatory task to an assessment relevant for the Annex III use cases",
+              "superseded_on": "2026-12-08",
+              "correction": "o3 output AE"
             }
           ]
         },
@@ -196,7 +230,7 @@
           "correction": "ai-act-backtest-2026-12 (Q-032)"
         }
       ],
-      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the whole of Art. 6(3): the conditions (a)-(d) and the profiling rule were atoms without a quote."
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the whole of Art. 6(3): the conditions (a)-(d) and the profiling rule were atoms without a quote. | CORRECTION 2026-12-08 (o3 output AE): Atoms state the conjunctive structure of Art. 6(3): no significant risk AND one of (a)-(d) AND no profiling."
     },
     {
       "id": "ART06-OBL-4",

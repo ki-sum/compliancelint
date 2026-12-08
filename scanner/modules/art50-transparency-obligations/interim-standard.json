@@ -5,17 +5,17 @@
     "version": "0.2.0",
     "date": "2026-08-11",
     "status": "draft",
-    "disclaimer": "This is an interim checklist developed by ComplianceLint. It is not a harmonised standard and does not itself give a presumption of conformity. No harmonised standard is requested for Article 50. The Commission adopted Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 on 20 July 2026. The Code of Practice on Transparency of AI-generated Content was published on 10 June 2026; the Commission and the Board have confirmed that it is an adequate voluntary tool for the marking and labelling obligations it covers.",
+    "disclaimer": "This is an interim checklist developed by ComplianceLint. It is not a harmonised standard and does not itself give a presumption of conformity. No harmonised standard is requested for Article 50. The Commission's Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 were first published on 20 July 2026 (C(2026) 5054 final) and in the Official Journal of the European Union on 12 November 2026 (C(2026) 7702, C/2026/6005). The Code of Practice on Transparency of AI-generated Content was published on 10 June 2026; the Commission and the Board have confirmed that it is an adequate voluntary tool for the marking and labelling obligations it covers.",
     "basis": [
       "EU AI Act Article 50 (official text)",
       "EU AI Act Recitals 132-134 (legislative intent for transparency)",
-      "European Commission Guidelines C(2026) 5054 final on the implementation of the transparency obligations for certain AI systems under Article 50 (published 2026-07-20; SHA256 30861fc5de31205846f023068069c92fabc7271ebeac6af7bef68b97f0a33f66) — 304 verbatim atoms surfaced via cl_explain(obligation_id=..., limit=..., offset=...)",
+      "European Commission Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50, C(2026) 7702 (Official Journal of the European Union, C series, C/2026/6005, 12 November 2026), ELI http://data.europa.eu/eli/C/2026/6005/oj; same 155 points as the version of 20 July 2026, C(2026) 5054 final (SHA256 30861fc5de31205846f023068069c92fabc7271ebeac6af7bef68b97f0a33f66) — 304 verbatim atoms surfaced via cl_explain(obligation_id=..., limit=..., offset=...)",
       "C2PA (Coalition for Content Provenance and Authenticity) v2.1",
       "IPTC Photo Metadata Standard 2024.1",
       "ISO/IEC 12792:2024 — Transparency taxonomy of AI systems",
       "NIST AI 100-4 — Reducing Risks Posed by Synthetic Content"
     ],
-    "awaiting_standard": "No harmonised standard is requested for Article 50. The Commission adopted Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 on 20 July 2026. The Code of Practice on Transparency of AI-generated Content was published on 10 June 2026; the Commission and the Board have confirmed that it is an adequate voluntary tool for the marking and labelling obligations it covers.",
+    "awaiting_standard": "No harmonised standard is requested for Article 50. The Commission's Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 were first published on 20 July 2026 (C(2026) 5054 final) and in the Official Journal of the European Union on 12 November 2026 (C(2026) 7702, C/2026/6005). The Code of Practice on Transparency of AI-generated Content was published on 10 June 2026; the Commission and the Board have confirmed that it is an adequate voluntary tool for the marking and labelling obligations it covers.",
     "changelog": [
       "v0.2.0 (2026-08-11) — Basis updated: swapped placeholder 'EU AI Office Guidelines (2025)' for the actual EC Commission Guidelines C(2026) 5054 final published 2026-07-20 (Layer 2 pilot). SHA256 anchor included for hallucination-free citation.",
       "v0.1.0 (2026-03-17) — Initial draft."
@@ -42,11 +42,11 @@
       ],
       "not_acceptable": [
         "Disclosure buried in terms of service only",
-        "Disclosure given only after the first interaction (Art. 50(5)); a one-time disclosure that disappears may also fall short where the context calls for ongoing awareness (Commission Guidelines C(2026) 5054, paragraphs 37 and 40)",
+        "Disclosure given only after the first interaction (Art. 50(5)); a one-time disclosure that disappears may also fall short where the context calls for ongoing awareness (Commission Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005), points 37 and 40)",
         "No disclosure on the assumption that the AI nature is obvious, without assessing it from the point of view of a reasonably well-informed, observant and circumspect natural person",
         "Disclosure only available on request"
       ],
-      "exception": "Disclosure is not required where it is obvious 'from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use' that the person is interacting with an AI system (e.g., a clearly labelled AI game character). The obligation also does not apply to AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences, subject to appropriate safeguards for the rights and freedoms of third parties, unless those systems are available for the public to report a criminal offence (Art. 50(1)). The obligation, and with it the reliance on the exception, lies with the provider; the Commission Guidelines C(2026) 5054 (paragraphs 42 and 45) state that providers 'will need to assess and demonstrate' obviousness and that the exception should be interpreted restrictively."
+      "exception": "Disclosure is not required where it is obvious 'from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use' that the person is interacting with an AI system (e.g., a clearly labelled AI game character). The obligation also does not apply to AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences, subject to appropriate safeguards for the rights and freedoms of third parties, unless those systems are available for the public to report a criminal offence (Art. 50(1)). The obligation, and with it the reliance on the exception, lies with the provider; the Commission Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005) (points 42 and 45) state that providers 'will need to assess and demonstrate' obviousness and that the exception should be interpreted restrictively."
     },
     {
       "id": "IS-ART50-R02",
@@ -68,7 +68,7 @@
           "Hardware-binding capability (aligns with ComplianceLint hardware verification approach)",
           "Open standard with broad industry adoption"
         ],
-        "eu_alignment": "C2PA is not named in the Regulation or in the Commission Guidelines C(2026) 5054 on Article 50. The Guidelines (paragraph 73) mention cryptographic methods for proving provenance and authenticity among possible techniques and state that providers are not required to record or keep a full provenance chain; C2PA is one possible implementation."
+        "eu_alignment": "C2PA is not named in the Regulation or in the Commission Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005) on Article 50. The Guidelines (point 73) mention cryptographic methods for proving provenance and authenticity among possible techniques and state that providers are not required to record or keep a full provenance chain; C2PA is one possible implementation."
       },
       "acceptable_implementations": [
         "C2PA manifest embedding in generated media files",

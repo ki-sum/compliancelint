@@ -95,20 +95,26 @@
         {
           "atom": "deployers_informed",
           "description": "Point (h): where testing is organised with deployers, they are informed and instructed",
-          "requirement": "Where the provider organises the testing in cooperation with one or more deployers or prospective deployers, the latter SHALL have been informed of all aspects of the testing that are relevant to their decision to participate, and given the relevant instructions for use referred to in Article 13",
+          "requirement": "Where the provider or prospective provider organises the testing in cooperation with one or more deployers or prospective deployers, the latter SHALL have been informed of all aspects of the testing that are relevant to their decision to participate, and given the relevant instructions for use referred to in Article 13",
           "_history": [
             {
               "requirement": "Deployers or prospective deployers SHALL be informed of all relevant aspects and given relevant instructions for use per Art. 13",
               "description": "Deployers participating in testing must be informed and given instructions",
               "superseded_on": "2026-12-07",
               "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            },
+            {
+              "requirement": "Where the provider organises the testing in cooperation with one or more deployers or prospective deployers, the latter SHALL have been informed of all aspects of the testing that are relevant to their decision to participate, and given the relevant instructions for use referred to in Article 13",
+              "description": "Point (h): where testing is organised with deployers, they are informed and instructed",
+              "superseded_on": "2026-12-08",
+              "correction": "o3 output AE"
             }
           ]
         },
         {
           "atom": "provider_deployer_agreement",
           "description": "Point (h): where testing is organised with deployers, agreement on roles and responsibilities",
-          "requirement": "Where the provider organises the testing in cooperation with one or more deployers or prospective deployers, the provider or prospective provider and the deployer or prospective deployer SHALL conclude an agreement specifying their roles and responsibilities with a view to ensuring compliance with the provisions for testing in real world conditions under this Regulation and under other applicable Union and national law",
+          "requirement": "Where the provider or prospective provider organises the testing in cooperation with one or more deployers or prospective deployers, the provider or prospective provider and the deployer or prospective deployer SHALL conclude an agreement specifying their roles and responsibilities with a view to ensuring compliance with the provisions for testing in real world conditions under this Regulation and under other applicable Union and national law",
           "_added": {
             "on": "2026-12-07",
             "correction": "ai-act-backtest-2026-12 (Q-032)"
@@ -119,6 +125,12 @@
               "description": "Point (h): agreement on roles and responsibilities",
               "superseded_on": "2026-12-07",
               "correction": "ai-act-backtest-2026-12 (Q-032), blind-review round 2"
+            },
+            {
+              "requirement": "Where the provider organises the testing in cooperation with one or more deployers or prospective deployers, the provider or prospective provider and the deployer or prospective deployer SHALL conclude an agreement specifying their roles and responsibilities with a view to ensuring compliance with the provisions for testing in real world conditions under this Regulation and under other applicable Union and national law",
+              "description": "Point (h): where testing is organised with deployers, agreement on roles and responsibilities",
+              "superseded_on": "2026-12-08",
+              "correction": "o3 output AE"
             }
           ]
         },
@@ -157,7 +169,7 @@
       ],
       "scope_limitation": "Only applies to testing of high-risk AI systems listed in Annex III or covered by the Union harmonisation legislation listed in Section A of Annex I in real world conditions outside AI regulatory sandboxes",
       "context_skip_field": "conducts_real_world_testing",
-      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Point (c) registration routes, point (h) agreement and the point (i) law-enforcement alternative added. | CORRECTION 2026-12-08 (Q-037, engine re-check of the 2026-12 back-test corrections): Point (c) atom: the Article 49(4)(d) branch now names the identification number and the information; the general branch states its exception."
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Point (c) registration routes, point (h) agreement and the point (i) law-enforcement alternative added. | CORRECTION 2026-12-08 (Q-037, engine re-check of the 2026-12 back-test corrections): Point (c) atom: the Article 49(4)(d) branch now names the identification number and the information; the general branch states its exception. | CORRECTION 2026-12-08 (o3 output AE): Point (h) atoms: 'provider or prospective provider' organises the testing."
     },
     {
       "id": "ART60-OBL-7",

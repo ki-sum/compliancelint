@@ -1,12 +1,12 @@
 {
   "_meta": {
     "schema_version": "1.0",
-    "doc_id": "C(2026) 5054 final",
+    "doc_id": "C(2026) 7702",
     "doc_type": "guidelines",
     "title": "Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 of Regulation (EU) 2024/1689 (the 'AI Act')",
     "issuing_body": "European Commission",
     "language": "EN",
-    "publication_date": "2026-07-20",
+    "publication_date": "2026-11-12",
     "effective_date": "2026-08-02",
     "source_url": "http://data.europa.eu/eli/C/2026/6005/oj",
     "source_sha256": "f7cc642dea2899326415216a8a8c819076f920ae3c0c65c321b22767aa16008c",
@@ -28,10 +28,10 @@
     "lifecycle": {
       "revision_style": "snapshot_only",
       "living_subsection": null,
-      "current_version": "1.1",
-      "supersedes": null,
+      "current_version": "1.2",
+      "supersedes": "C(2026) 5054 final",
       "superseded_by": null,
-      "revision_note": "1.1 (2026-12-08): source switched to the OJ publication C/2026/6005; atoms follow the OJ text."
+      "revision_note": "1.1 (2026-12-08): source switched to the OJ publication C/2026/6005; atoms follow the OJ text. 1.2 (2026-12-08, o3 output AE E1): the published text is Commission document C(2026) 7702 (Cellar immc:C(2026)7702/4960350); C(2026) 5054 final of 20 July 2026 is the earlier version with the same 155 points."
     },
     "related_docs": [
       {
@@ -60,7 +60,7 @@
         }
       ]
     },
-    "oj_reference": "OJ C, C/2026/6005, 12.11.2026",
+    "oj_reference": "Official Journal of the European Union, C series, C/2026/6005, 12 November 2026",
     "oj_publication_date": "2026-11-12",
     "celex": "52026XC06005",
     "_source_history": [
@@ -74,7 +74,15 @@
       }
     ],
     "source_format": "OJ XHTML from Cellar (publications.europa.eu/resource/celex/52026XC06005)",
-    "oj_differences": "Compared point by point with the Service Desk PDF of 20 July 2026 (2026-12-08): same 155 numbered points, same numbering, editorial changes only - point 24 'paragraph 27 below' -> 'point 27 below'; point 31 '3.2.1.'; point 68 '(JSON) configuration. schemas' -> '(JSON), configuration schemas'; point 116 list colons and the last example starts 'real product' (the 'A' is missing in the OJ text); points 124 and 138 colons; point 131 '6.2.3)'; point 143 'point above' -> 'points 36 and 40 above'; footnotes in OJ citation style (ELI links, 'p. 1'), footnote 3 without '2022/C 247/01'. No change of substance."
+    "oj_differences": "Compared point by point with the Service Desk PDF of 20 July 2026 (2026-12-08): same 155 numbered points, same numbering, editorial changes only - point 24 'paragraph 27 below' -> 'point 27 below'; point 31 '3.2.1.'; point 68 '(JSON) configuration. schemas' -> '(JSON), configuration schemas'; point 116 list colons and the last example starts 'real product' (the 'A' is missing in the OJ text); points 124 and 138 colons; point 131 '6.2.3)'; point 143 'point above' -> 'points 36 and 40 above'; footnotes in OJ citation style (ELI links, 'p. 1'), footnote 3 without '2022/C 247/01'. No change of substance.",
+    "_doc_id_history": [
+      {
+        "doc_id": "C(2026) 5054 final",
+        "publication_date": "2026-07-20",
+        "superseded_on": "2026-12-08",
+        "correction": "o3 output AE E1: Cellar immc:C(2026)7702/4960350 for CELEX 52026XC06005"
+      }
+    ]
   },
   "content": {
     "paragraph_scheme": "numbered_bracketed",

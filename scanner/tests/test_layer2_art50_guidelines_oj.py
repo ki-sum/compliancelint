@@ -14,18 +14,19 @@ with open(PATH, encoding="utf-8") as f:
 META = DOC["_meta"]
 ATOMS = {a["id"]: a for a in DOC["content"]["guidance_atoms"]}
 
-OJ_REFERENCE = "OJ C, C/2026/6005, 12.11.2026"
+OJ_REFERENCE = "Official Journal of the European Union, C series, C/2026/6005, 12 November 2026"
 ELI = "http://data.europa.eu/eli/C/2026/6005/oj"
 
 
 def test_meta_cites_the_official_journal_publication():
-    assert META["doc_id"] == "C(2026) 5054 final"
+    # The published text is Commission document C(2026) 7702 (o3 output AE, E1; Cellar immc:C(2026)7702/4960350).
+    assert META["doc_id"] == "C(2026) 7702"
+    assert META["lifecycle"]["supersedes"] == "C(2026) 5054 final"
     assert META["oj_reference"] == OJ_REFERENCE
     assert META["oj_publication_date"] == "2026-11-12"
     assert META["celex"] == "52026XC06005"
     assert META["source_url"] == ELI
-    # Date of the Commission document itself stays.
-    assert META["publication_date"] == "2026-07-20"
+    assert META["publication_date"] == "2026-11-12"
 
 
 # (atom id, OJ wording, wording of the 20 July PDF that the OJ changed)
@@ -45,8 +46,8 @@ def test_atoms_quote_the_official_journal_wording():
 
 
 def test_loader_passes_the_oj_reference_to_every_view():
-    full = [m for m in layer2_loader.get_interpretive_materials_for_article(50) if m["doc_id"] == "C(2026) 5054 final"]
-    summary = [m for m in layer2_loader.get_materials_summary_for_article(50) if m["doc_id"] == "C(2026) 5054 final"]
+    full = [m for m in layer2_loader.get_interpretive_materials_for_article(50) if m["doc_id"] == "C(2026) 7702"]
+    summary = [m for m in layer2_loader.get_materials_summary_for_article(50) if m["doc_id"] == "C(2026) 7702"]
     atoms = layer2_loader.get_atoms_for_obligation("ART50-OBL-1")
     assert full and full[0]["oj_reference"] == OJ_REFERENCE and full[0]["source_url"] == ELI
     assert summary and summary[0]["oj_reference"] == OJ_REFERENCE

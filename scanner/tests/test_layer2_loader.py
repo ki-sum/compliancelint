@@ -65,10 +65,10 @@ def test_art50_has_interpretive_materials():
     assert len(materials) >= 1, "Expected ≥1 material for Art 50"
     # The pilot doc must be present
     pilot = next(
-        (m for m in materials if "C(2026) 5054" in (m.get("doc_id") or "")),
+        (m for m in materials if "C(2026) 7702" in (m.get("doc_id") or "")),
         None,
     )
-    assert pilot is not None, "C(2026) 5054 final pilot doc missing from Art 50 materials"
+    assert pilot is not None, "Art 50 Guidelines C(2026) 7702 (OJ C, C/2026/6005; earlier version C(2026) 5054 final) missing from Art 50 materials"
     assert pilot["doc_type"] == "guidelines"
     assert pilot["issuing_body"] == "European Commission"
     assert pilot["source_sha256"], "source_sha256 must be populated for verifiability"

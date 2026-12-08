@@ -125,7 +125,7 @@
         {
           "condition": "law_enforcement",
           "description": "AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences (subject to appropriate safeguards for the rights and freedoms of third parties)",
-          "note": "Carve-out: exception does NOT apply if the system is available for the public to report a criminal offence \u2014 disclosure remains required in that case. Source: Art. 50(1) second sentence (EUR-Lex CELEX:32024R1689 SHA256 bba63044\u2026). Per EC Guidelines C(2026) 5054 \u00a73.2.2 \u00b646-49: 'authorised by law' includes both Union and national law adopted in compliance with Union law. Added 2026-08-08 via source_quote completeness audit (see docs/handoff/2026-08-07-art50-audit-and-methodology-findings.md)."
+          "note": "Carve-out: exception does NOT apply if the system is available for the public to report a criminal offence \u2014 disclosure remains required in that case. Source: Art. 50(1) second sentence (EUR-Lex CELEX:32024R1689 SHA256 bba63044\u2026). Per EC Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005) \u00a73.2.2 \u00b646-49: 'authorised by law' includes both Union and national law adopted in compliance with Union law. Added 2026-08-08 via source_quote completeness audit (see docs/handoff/2026-08-07-art50-audit-and-methodology-findings.md)."
         }
       ],
       "cross_references": [
@@ -182,12 +182,12 @@
         {
           "condition": "standard_editing_or_non_substantial_alteration",
           "description": "AI systems that perform an assistive function for standard editing, OR that do not substantially alter the input data provided by the deployer or the semantics thereof",
-          "note": "Standard editing = preparing existing content for publication without generating new content (grammar/spellcheck, format conversion, minor colour/crop, noise reduction, rescaling, transcription, medical image annotation). Substantial alteration = manipulation affecting meaning, style or intent (summaries, paraphrasing, face replacement, voice cloning, composite images). Source: Art. 50(2) second sentence (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 \u00a74.3 \u00b690-92 for detailed positive/negative examples. Added 2026-08-08 via source_quote completeness audit."
+          "note": "Standard editing = preparing existing content for publication without generating new content (grammar/spellcheck, format conversion, minor colour/crop, noise reduction, rescaling, transcription, medical image annotation). Substantial alteration = manipulation affecting meaning, style or intent (summaries, paraphrasing, face replacement, voice cloning, composite images). Source: Art. 50(2) second sentence (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005) \u00a74.3 \u00b690-92 for detailed positive/negative examples. Added 2026-08-08 via source_quote completeness audit."
         },
         {
           "condition": "law_enforcement",
           "description": "AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences",
-          "note": "Source: Art. 50(2) second sentence (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 \u00a74.3 \u00b693 (cross-refers to \u00a73.2.2 \u00b646-49 for 'authorised by law' interpretation). Added 2026-08-08 via source_quote completeness audit."
+          "note": "Source: Art. 50(2) second sentence (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005) \u00a74.3 \u00b693 (cross-refers to \u00a73.2.2 \u00b646-49 for 'authorised by law' interpretation). Added 2026-08-08 via source_quote completeness audit."
         }
       ],
       "recommended_standards": [
@@ -272,7 +272,7 @@
         {
           "condition": "law_enforcement",
           "description": "Emotion recognition / biometric categorisation systems permitted by law to detect, prevent or investigate criminal offences (subject to appropriate safeguards for the rights and freedoms of third parties, and in accordance with Union law)",
-          "note": "Wording variation from Art. 50(1)/(2)/(4) law enforcement exception: this one uses 'permitted by law' (not 'authorised by law') and covers only detect/prevent/investigate (NOT prosecute). Source: Art. 50(3) second sentence (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 \u00a75.2 \u00b6109 \u2014 the softer 'permitted by law' phrasing accommodates existing sectoral rules on law enforcement powers without requiring separate explicit authorisation. Added 2026-08-08 via source_quote completeness audit."
+          "note": "Wording variation from Art. 50(1)/(2)/(4) law enforcement exception: this one uses 'permitted by law' (not 'authorised by law') and covers only detect/prevent/investigate (NOT prosecute). Source: Art. 50(3) second sentence (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005) \u00a75.2 \u00b6109 \u2014 the softer 'permitted by law' phrasing accommodates existing sectoral rules on law enforcement powers without requiring separate explicit authorisation. Added 2026-08-08 via source_quote completeness audit."
         }
       ],
       "cross_references": [
@@ -422,12 +422,12 @@
         {
           "condition": "law_enforcement",
           "description": "AI-generated text used where authorised by law to detect, prevent, investigate or prosecute criminal offences",
-          "note": "Source: Art. 50(4) second subparagraph, first exception (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 \u00a76.2.4 \u00b6139 (cross-refers to \u00a73.2.2 \u00b646-49). Added 2026-08-08 via source_quote completeness audit."
+          "note": "Source: Art. 50(4) second subparagraph, first exception (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005) \u00a76.2.4 \u00b6139 (cross-refers to \u00a73.2.2 \u00b646-49). Added 2026-08-08 via source_quote completeness audit."
         },
         {
           "condition": "human_review_and_editorial_responsibility",
           "description": "AI-generated content that has undergone a process of human review or editorial control AND where a natural or legal person holds editorial responsibility for the publication of the content",
-          "note": "TWO CUMULATIVE conditions must BOTH apply: (1) deliberate substantive human review \u2014 spell-check, automated review, or cursory approval are NOT sufficient; (2) named editorial responsibility \u2014 the identity and contact of the responsible natural or legal person must be publicly discoverable. Any substantive AI modification AFTER editorial sign-off voids the exception. Source: Art. 50(4) second subparagraph, second exception (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 5054 \u00a76.2.3 \u00b6133-138. CORRECTION NOTE (2026-08-08): the previous exception artistic_satirical_fictional was wrongly copied from OBL-4 (deepfake image/audio/video) during the 2026-03-20 Consensus Lock addition of OBL-4b; that regime does NOT apply to Art 50(4) second subparagraph (text). The two exceptions above are the actual Act-defined ones. Removed the wrong entry and added these two correct exceptions."
+          "note": "TWO CUMULATIVE conditions must BOTH apply: (1) deliberate substantive human review \u2014 spell-check, automated review, or cursory approval are NOT sufficient; (2) named editorial responsibility \u2014 the identity and contact of the responsible natural or legal person must be publicly discoverable. Any substantive AI modification AFTER editorial sign-off voids the exception. Source: Art. 50(4) second subparagraph, second exception (EUR-Lex CELEX:32024R1689). Per EC Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005) \u00a76.2.3 \u00b6133-138. CORRECTION NOTE (2026-08-08): the previous exception artistic_satirical_fictional was wrongly copied from OBL-4 (deepfake image/audio/video) during the 2026-03-20 Consensus Lock addition of OBL-4b; that regime does NOT apply to Art 50(4) second subparagraph (text). The two exceptions above are the actual Act-defined ones. Removed the wrong entry and added these two correct exceptions."
         }
       ]
     },
@@ -573,7 +573,7 @@
       "deontic_type": "obligation",
       "modality": "shall",
       "addressee": "commission",
-      "note": "Commission obligation: taking utmost account of the opinion of the Board, the Commission shall assess whether adherence to the codes of practice drawn up under ART50-OBL-7 is adequate to ensure compliance with Art. 50(2) and (4), in accordance with the procedure laid down in Art. 56(6). Such codes do not grant a presumption of conformity (Reg. (EU) 2026/1744, Recital 41). Providers and deployers falling within Art. 50(2) and (4) may demonstrate compliance by adhering to a code assessed as adequate, or by adequate alternative means (EC Guidelines C(2026) 5054 \u00a78.1 \u00b6146-147).",
+      "note": "Commission obligation: taking utmost account of the opinion of the Board, the Commission shall assess whether adherence to the codes of practice drawn up under ART50-OBL-7 is adequate to ensure compliance with Art. 50(2) and (4), in accordance with the procedure laid down in Art. 56(6). Such codes do not grant a presumption of conformity (Reg. (EU) 2026/1744, Recital 41). Providers and deployers falling within Art. 50(2) and (4) may demonstrate compliance by adhering to a code assessed as adequate, or by adequate alternative means (EC Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005) \u00a78.1 \u00b6146-147).",
       "_correction_note": "CORRECTION 2026-08-08: previous source_quote (about 'technical specifications for machine-readable format') was an o3 hallucination from the 2026-03-20 Consensus Lock session \u2014 full-text grep of EUR-Lex CELEX:32024R1689 returned zero matches. Repaired to verbatim Art 50(7) sentence 2, with corresponding atom rewrite. ID preserved to avoid breaking 31 downstream references and the CI `total == 247` invariant.",
       "decomposed_atoms": [
         {

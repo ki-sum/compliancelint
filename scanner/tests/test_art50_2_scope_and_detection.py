@@ -23,7 +23,7 @@ from test_art50_evidence_fields import _analyze  # noqa: E402
 SYNTHETIC_CONTENT_DESCRIPTION = (
     'true if the AI system generates or substantially manipulates at least one in-scope synthetic audio, image, '
     'video or text output intended to be perceived, interpreted, verified or acted upon by natural persons for the '
-    "purposes of Article 50(2). Apply the Commission's non-binding Guidelines C(2026) 5054, paragraph 68, as "
+    "purposes of Article 50(2). Apply the Commission's non-binding Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005), point 68, as "
     'interpretative guidance. Do not count: short sequences such as single words, brief image captions, alt-text, '
     'UI labels or icon-scale graphics; source code in programming, scripting, markup, query or configuration '
     'languages intended to be interpreted, compiled or executed by software, including comments and contextual '
@@ -86,7 +86,7 @@ def test_source_code_only_is_out_of_scope_but_chat_answers_are_not(tmp_path):
     d = _descs(tmp_path)["is_generating_synthetic_content"]
     assert "A coding assistant whose only output is excluded source code answers false" in d
     assert "substantive natural-language answers, standalone documentation, images" in d
-    assert "non-binding Guidelines C(2026) 5054, paragraph 68" in d
+    assert "non-binding Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005), point 68" in d
 
 
 def test_the_marking_answer_asks_for_the_means_of_detection(tmp_path):

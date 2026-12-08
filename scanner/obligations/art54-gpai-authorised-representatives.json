@@ -85,13 +85,19 @@
         {
           "atom": "mandate_tasks_include_verification",
           "description": "The tasks (a)-(d) the authorised representative carries out",
-          "requirement": "The authorised representative SHALL carry out the tasks the mandate empowers it to: (a) verify that the Annex XI technical documentation has been drawn up and all obligations referred to in Article 53 and, where applicable, Article 55 have been fulfilled by the provider; (b) keep a copy of the Annex XI technical documentation at the disposal of the AI Office and national competent authorities for 10 years after the model has been placed on the market, and the contact details of the provider that appointed it; (c) provide the AI Office, upon a reasoned request, with all the information and documentation necessary to demonstrate compliance with the obligations in Chapter V; (d) cooperate with the AI Office and competent authorities, upon a reasoned request, in any action they take in relation to the model",
+          "requirement": "The authorised representative SHALL carry out the tasks the mandate empowers it to: (a) verify that the Annex XI technical documentation has been drawn up and all obligations referred to in Article 53 and, where applicable, Article 55 have been fulfilled by the provider; (b) keep a copy of the Annex XI technical documentation at the disposal of the AI Office and national competent authorities for 10 years after the model has been placed on the market, and the contact details of the provider that appointed it; (c) provide the AI Office, upon a reasoned request, with all the information and documentation, including that referred to in point (b), necessary to demonstrate compliance with the obligations in Chapter V; (d) cooperate with the AI Office and competent authorities, upon a reasoned request, in any action they take in relation to the general-purpose AI model, including when the model is integrated into AI systems placed on the market or put into service in the Union",
           "_history": [
             {
               "requirement": "Mandate SHALL empower representative to: (a) verify Annex XI documentation, (b) keep documentation 10 years, (c) provide information to AI Office, (d) cooperate with authorities",
               "description": "Mandate must empower representative to verify documentation and compliance",
               "superseded_on": "2026-12-07",
               "correction": "ai-act-backtest-2026-12 (Q-032)"
+            },
+            {
+              "requirement": "The authorised representative SHALL carry out the tasks the mandate empowers it to: (a) verify that the Annex XI technical documentation has been drawn up and all obligations referred to in Article 53 and, where applicable, Article 55 have been fulfilled by the provider; (b) keep a copy of the Annex XI technical documentation at the disposal of the AI Office and national competent authorities for 10 years after the model has been placed on the market, and the contact details of the provider that appointed it; (c) provide the AI Office, upon a reasoned request, with all the information and documentation necessary to demonstrate compliance with the obligations in Chapter V; (d) cooperate with the AI Office and competent authorities, upon a reasoned request, in any action they take in relation to the model",
+              "description": "The tasks (a)-(d) the authorised representative carries out",
+              "superseded_on": "2026-12-08",
+              "correction": "o3 output AE"
             }
           ]
         }
@@ -106,7 +112,7 @@
           "correction": "ai-act-backtest-2026-12 (Q-032)"
         }
       ],
-      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the whole of Art. 54(3): the tasks (a)-(d) were an atom without a quote."
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the whole of Art. 54(3): the tasks (a)-(d) were an atom without a quote. | CORRECTION 2026-12-08 (o3 output AE): Point (c) 'including that referred to in point (b)' and point (d) integration into AI systems added."
     },
     {
       "id": "ART54-OBL-4",
