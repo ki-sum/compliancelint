@@ -6,6 +6,28 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.14] — 2026-12-08
+
+### Fixed
+- A general-purpose AI model keeps its own scope track. The obligations of Articles 51 to 55 apply to the model
+  provider even where the profile says the project is not an AI system, or names an exit that only concerns AI
+  systems (Article 3(1), 2(1), 2(3) or 2(6)); they leave scope only by the model's own exits: not a provider placing
+  the model on the Union market nor the authorised representative of such a provider (Article 2(1)(a) and (f)), or
+  research, testing or development only (Article 2(6) and (8)). The scan reads the two new answers
+  `gpai_territorial_scope_applies` and `gpai_research_only`, also from the dashboard's Profiling Wizard.
+- One vocabulary for "not high-risk" in the validation gate and the article modules.
+- AI Act obligation data corrected after an independent re-decomposition of the consolidated text of 27 July 2026
+  (16 articles, no new obligation ids; the earlier text is kept in each record's history): missing duties in the same
+  paragraph (among them Art. 26(5) serious incidents, 26(6) financial institutions, 26(8), 26(10), 43(1), 43(3), 50(2),
+  53(1)(b), 54(3)/(4), 60(4), 72(4), 73(2), 73(6), 73(9)/(10), 92(5)), wrong recipients or modality (22(3), 50(1),
+  50(4), 8(2)) and dropped conditions (6(3), 10(2)(b), 13(3), 14(4)). Quotes are cut from the consolidated text.
+- Reviewed again before release: Art. 6(3) states that the exception needs no significant risk, one of points (a) to
+  (d) and no profiling together; Art. 54(3)(d) includes the model's integration into AI systems; Art. 60(4)(h) covers
+  prospective providers; the Art. 72(4) scope note names both branches with their conditions.
+- The Commission Guidelines on Article 50 are cited as published in the Official Journal of the European Union:
+  C(2026) 7702 (C series, C/2026/6005, 12 November 2026), which replaces the version of 20 July 2026 (C(2026) 5054
+  final) with the same 155 points. The guidance quotes follow the published text.
+
 ## [1.3.13] — 2026-10-30
 
 ### Fixed
