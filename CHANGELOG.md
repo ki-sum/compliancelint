@@ -45,16 +45,19 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Reasons reworded to state the facts the answers establish: Art. 25(1) and 25(3), Art. 43(2), Art. 50(6) (imposes no
   duty of its own), Art. 111(4) (the transitional period ended on 2 December 2026; Art. 50(2) is assessed on its own).
 - The descriptions of `risk_classification` and `art50.is_generating_synthetic_content` quote the Regulation and the
-  Guidelines (Art. 5(1), 6(1) to (3), 50(2) and point 68) instead of summarising them; the values 'limited-risk' and
-  'minimal-risk' are named as ComplianceLint's labels. The Art. 50(1) exception for an obvious interaction quotes
+  Guidelines (Art. 5(1) with points (ba) and (bb), 6(1) to (3) with paragraphs (1a) to (1c), 50(2) and point 68)
+  instead of summarising them; the values 'limited-risk' and 'minimal-risk' are named as ComplianceLint's labels, and
+  the Art. 50 obligations are assessed by their own questions whatever the value. The description of
+  `art52.systemic_risk_grounds` quotes the Art. 51(2) presumption and says that a Commission designation is not a fact
+  of the project. The Art. 50(1) exception for an obvious interaction quotes
   Art. 50(1) and point 45 of the Guidelines.
 - All 304 guidance quotes of the Art. 50 Guidelines are byte-equal to the Official Journal text (51 still had the
   quotation marks of the July PDF; wording unchanged).
 
 ### Added
-- Every scan result and action plan starts with `results_basis`: "These results map the answers your own AI assistant
-  gave to pre-written rules. No person has reviewed your case; classification answers (for example the risk class) are
-  your answers." Status values and labels are unchanged.
+- Every scan result and action plan starts with `results_basis`: "These results map the answers given by your own AI
+  assistant and by you to pre-written rules. No person at ComplianceLint has reviewed your case; classification
+  answers (for example the risk class) are your answers." Status values and labels are unchanged.
 
 ## [1.3.13] — 2026-10-30
 

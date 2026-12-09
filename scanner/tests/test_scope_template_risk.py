@@ -48,7 +48,11 @@ def test_risk_classification_quotes_the_regulation():
     # summary ("an Annex III use case" is high-risk), and says which values are ComplianceLint's labels.
     desc = _FIELD_DESCRIPTIONS["_scope"]["risk_classification"]
     assert "The following AI practices shall be prohibited:" in desc
-    assert _quote("art06-risk-classification.json", "ART06-CLS-1").split(" 1a. ")[0] in desc
+    # o3 output AG, E1 (2026-12-09): Art. 6(1a) to (1c) quoted, not only referred to; Art. 5(1) has points (ba) and (bb).
+    assert _quote("art06-risk-classification.json", "ART06-CLS-1") in desc
+    assert "(points (a), (b), (ba), (bb) and (c) to (h); see also Art. 5(1a) and (1b))" in desc
+    assert "(points (a) to (h))" not in desc
+    assert "The Art. 50 obligations are assessed by their own questions, whatever this value is." in desc
     assert _quote("art06-risk-classification.json", "ART06-CLS-2") in desc
     assert _quote("art06-risk-classification.json", "ART06-EXC-3") in desc
     assert "'limited-risk' and 'minimal-risk' are not terms of the Regulation" in desc

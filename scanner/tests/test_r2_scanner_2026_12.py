@@ -7,6 +7,8 @@ Decision 2: where the products disagree, the text decides. Decision 4: the cases
 against the text. Decision 6: the queue items.
 """
 import copy
+import json
+import os
 
 import pytest
 
@@ -548,3 +550,15 @@ def test_q051_systemic_risk_and_open_source_reach_arts_53_and_54():
         assert out[article]["has_systemic_risk"] is True, article
     assert out["art53"]["is_open_source_gpai"] is True and out["art54"]["is_open_source_gpai"] is True
     assert "art52" not in out  # Art. 52 follows the Art. 51(1) grounds, not this answer (o3 AF C2)
+
+
+def test_ag_a2_grounds_description_names_the_presumption_and_the_external_designation():
+    # o3 output AG, A2 (2026-12-09): Art. 51(2) presumes high-impact capabilities above 10^25 FLOP, and a Commission
+    # designation is a decision outside the project — its absence from the project files is not an answer.
+    from core.context import _FIELD_DESCRIPTIONS
+    with open(os.path.join(os.path.dirname(__file__), "..", "obligations", "art51-gpai-classification.json"), encoding="utf-8") as f:
+        presumption = next(o["source_quote"] for o in json.load(f)["obligations"] if o["id"] == "ART51-CLS-2")
+    d = _FIELD_DESCRIPTIONS["art52"]["systemic_risk_grounds"]
+    assert f"Art. 51(2): \"{presumption}\"" in d
+    assert ("A designation is a decision of the Commission, not a fact of the project: that no designation appears in "
+            "the project files does not show that there is none (answer null if you cannot determine it).") in d

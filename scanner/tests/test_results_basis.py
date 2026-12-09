@@ -10,8 +10,11 @@ from test_cl_scan_saved_levels import _context, _first_json, _project
 
 
 def test_the_notice_states_the_three_facts():
-    assert "answers your own AI assistant gave to pre-written rules" in RESULTS_BASIS_NOTICE
-    assert "No person has reviewed your case" in RESULTS_BASIS_NOTICE
+    # o3 output AG, B1 (2026-12-09): the answers come from the assistant and from the user (questionnaire, connected
+    # scans); the review that does not happen is one by ComplianceLint (the customer's own team reviews in Human Gates).
+    assert "answers given by your own AI assistant and by you to pre-written rules" in RESULTS_BASIS_NOTICE
+    assert "No person at ComplianceLint has reviewed your case" in RESULTS_BASIS_NOTICE
+    assert "No person has reviewed" not in RESULTS_BASIS_NOTICE
     assert "classification answers (for example the risk class) are your answers" in RESULTS_BASIS_NOTICE
 
 
