@@ -492,6 +492,12 @@ def _apply_saas_scan_settings(ctx, config, project_path: str, tool: str) -> str:
     scope = ctx.compliance_answers.get("_scope", {})
     _apply_saas_settings_to_scope(scope, saas_settings)
     ctx.compliance_answers["_scope"] = scope
+    # The dashboard's class is SaaS-confirmed: the modules read it from the context (high-risk-only checks of Arts.
+    # 22-24 and the record gates), which was built from the AI's answers before the settings arrived (engine R2-4
+    # XD-009 / Q-050, founder D-026, 2026-12-08).
+    if scope.get("risk_classification") and saas_settings.get("riskClassification"):
+        ctx.risk_classification = scope["risk_classification"]
+        ctx.risk_classification_confidence = scope.get("risk_classification_confidence", "high")
     # §AT.19 Phase 2 (2026-05-13) — wizard answers override AI's
     # non-deterministic scope answers. Wizard is the single source
     # of truth for scope fields the user explicitly answered;
@@ -670,21 +676,13 @@ _WIZARD_TO_SCANNER_FIELDS: dict = {
         ("art8", "is_annex_i_product"),
         ("art11", "is_annex_i_product"),
     ],
+    # "Is it a general-purpose AI model" — not "is this organisation its provider", which needs the role for the model
+    # (_apply_wizard_overrides_to_answers; engine R2-4 XD-307 / Q-047, founder D-026, 2026-12-08).
     "isGpai": [
-        ("_scope", "is_gpai_provider"),
         ("art51", "is_gpai_model"),
     ],
-    "isImporter": [
-        ("_scope", "is_importer"),
-        ("art23", "is_importer"),
-    ],
-    "isDistributor": [
-        ("_scope", "is_distributor"),
-        ("art24", "is_distributor"),
-    ],
-    "isAuthorisedRepresentative": [
-        ("_scope", "is_authorised_representative"),
-    ],
+    # Importer / distributor, the authorised representative and the Art. 50(3) answer are derived in
+    # _apply_wizard_overrides_to_answers (engine R2-4 Q-050, Q-055, Q-044).
     "isOpenSource": [
         ("_scope", "is_open_source"),
     ],
@@ -728,13 +726,34 @@ _WIZARD_TO_SCANNER_FIELDS: dict = {
     # If we add a wizard question specifically about Art.25(3) in
     # future, restore the mapping here.
     # §AT.19 Phase 2c (2026-05-13) — wizard expansion +2 questions
+    # Arts. 52(1) / (5), 53(2), 54(6) and 55 read the systemic-risk answer of their own article (engine R2-4 Q-051,
+    # Q-059, 2026-12-08).
     "isGpaiWithSystemicRisk": [
         ("_scope", "is_gpai_with_systemic_risk"),
-        # Also pinned at article level for 4 ART52 obligations that
-        # cascade their NA on this field via context_skip_field.
         ("art52", "is_gpai_with_systemic_risk"),
-        # Art. 55 applies to models with systemic risk only; its module reads this field.
+        ("art53", "has_systemic_risk"),
+        ("art54", "has_systemic_risk"),
         ("art55", "has_systemic_risk"),
+    ],
+    # Art. 25(3)(a) / (b): the dashboard's conclusion on the product manufacturer (engine R2-4 C12, Q-054).
+    "consideredProviderArt25_3": [("art25", "considered_provider_art25_3")],
+    # Art. 53(2) / 54(6): the open-source model exception (engine R2-4 Q-051).
+    "gpaiOpenSourceException": [
+        ("art53", "is_open_source_gpai"),
+        ("art54", "is_open_source_gpai"),
+    ],
+    # Art. 50(1), (2), (4): the dashboard's answers decide on a connected scan (engine R2-4 Q-044, 2026-12-08).
+    "interactsWithNaturalPersons": [
+        ("art50", "is_chatbot_or_interactive_ai"),
+    ],
+    "generatesSyntheticContent": [
+        ("art50", "is_generating_synthetic_content"),
+    ],
+    "deploysDeepFake": [
+        ("art50", "is_deep_fake_system"),
+    ],
+    "publishesAiGeneratedPublicInterestText": [
+        ("art50", "publishes_public_interest_text"),
     ],
     "claimsArt63Exception": [
         ("_scope", "claims_art6_3_exception"),
@@ -976,43 +995,65 @@ def _apply_wizard_overrides_to_answers(
             article_dict = _safe_subdict(art_key)
             article_dict[field_name] = bool(val)
 
-    # Inverse: is_third_country_provider = NOT euEstablished.
-    # Art 54 obligations only apply when the provider is established
-    # outside the EU AND must appoint an authorised representative.
+    role = wizard_answers.get("gpaiRole")
+    is_gpai = wizard_answers.get("isGpai")
+
+    # Provider of the general-purpose AI model: the model answer AND the organisation's role for it (engine R2-4
+    # XD-307 / Q-047, founder D-026, 2026-12-08).
+    if is_gpai is False or role in ("none", "authorised_representative"):
+        _safe_subdict("_scope")["is_gpai_provider"] = False
+    elif is_gpai is True and role == "provider":
+        _safe_subdict("_scope")["is_gpai_provider"] = True
+
+    # Art. 54(1): providers "established in third countries". euEstablished is the organisation's own establishment, so
+    # it answers the question only when the organisation is the model's provider (engine R2-4 Q-048).
     eu = wizard_answers.get("euEstablished")
-    if eu is not None:
-        art54 = _safe_subdict("art54")
-        art54["is_third_country_provider"] = not bool(eu)
+    if eu is not None and is_gpai is True and role == "provider":
+        _safe_subdict("art54")["is_third_country_provider"] = not bool(eu)
 
-    # §AT.19 Phase 2c (2026-05-13) — derive biometric scope from wizard
-    # annexIIICategory enum. The wizard's "annex_iii_pt1_biometrics"
-    # covers Annex III §1 = remote biometric ID + biometric
-    # categorisation + emotion recognition. Setting the broader
-    # `_scope.is_biometric_system` from this enum is safe (6 obligations
-    # in ART12 cascade their NA on it). Narrower art50 booleans
-    # (is_emotion_recognition_system, is_biometric_categorization_system)
-    # are deliberately NOT auto-set — they are subsets of the wizard
-    # answer; the user must affirm them per-obligation in HG attestation.
-    annex_iii_cat = wizard_answers.get("annexIIICategory")
-    if annex_iii_cat is not None:
-        scope = _safe_subdict("_scope")
-        # Explicit biometric annex → is_biometric_system = true.
-        # Any other annex value → is_biometric_system = false (narrowed
-        # out by structural answer).
-        is_biometric = (annex_iii_cat == "annex_iii_pt1_biometrics")
-        scope["is_biometric_system"] = is_biometric
+    # Authorised representative (Art. 3(5): "a written mandate from a provider of an AI system or a general-purpose AI
+    # model"). The dashboard asks the role for the AI system (an Art. 22 mandate) and the role for the model (an Art.
+    # 54 mandate) apart; the scanner's answer covers both, so it is yes when either is yes and no only when both are
+    # no (engine R2-4 Q-055, founder D-026). Otherwise the AI's answer stands.
+    system_ar = wizard_answers.get("isAuthorisedRepresentative")
+    model_ar = None if role is None else role == "authorised_representative"
+    if system_ar is True or model_ar is True:
+        _safe_subdict("_scope")["is_authorised_representative"] = True
+    elif system_ar is False and model_ar is False:
+        _safe_subdict("_scope")["is_authorised_representative"] = False
 
-        # §AT.19 Phase 2f (2026-05-13) — narrower art50 booleans
-        # also derive from the broad biometric category. The Annex III
-        # §1 enum covers "remote biometric ID / categorisation / emotion
-        # recognition" — same enum value, narrower scanner flags. We
-        # set them to the SAME truth as is_biometric_system because the
-        # wizard's single category answer is what the user explicitly
-        # affirmed; narrower self-attestation per Art.50(3) happens via
-        # the HG wizard's section.show_when (which uses the same gate).
+    # Importer / distributor of a HIGH-RISK system: the identity answer and the high-risk follow-up together, as the
+    # dashboard's effective flag (Art. 23(1) "Before placing a high-risk AI system on the market, importers ..."; engine
+    # R2-4 Q-050).
+    for identity_key, high_risk_key, article, field in (
+        ("isImporter", "isHighRiskImporter", "art23", "is_importer"),
+        ("isDistributor", "isHighRiskDistributor", "art24", "is_distributor"),
+    ):
+        identity, high_risk = wizard_answers.get(identity_key), wizard_answers.get(high_risk_key)
+        effective = False if (identity is False or high_risk is False) else (True if identity and high_risk else None)
+        if effective is not None:
+            _safe_subdict("_scope")[field] = effective
+            _safe_subdict(article)[field] = effective
+
+    # Art. 12(3) / 14(5): is_biometric_system means Annex III point 1(a), remote biometric identification — the use
+    # case, not the whole area of point 1 (engine R2-4 Q-046).
+    use_cases = wizard_answers.get("annexIIIUseCases")
+    if isinstance(use_cases, list):
+        _safe_subdict("_scope")["is_biometric_system"] = "pt1_a" in use_cases
+
+    # Art. 50(3): the deployer's own answer decides, not the Annex III category (engine R2-4 XD-308 / Q-045). One
+    # dashboard answer covers both scanner fields: no -> both no; yes -> the AI's answers stand when one of them is
+    # yes, otherwise both are left open (which of the two it is was not asked).
+    art50_3 = wizard_answers.get("deploysEmotionRecognitionOrBiometricCategorisation")
+    if art50_3 is not None:
         art50 = _safe_subdict("art50")
-        art50["is_emotion_recognition_system"] = is_biometric
-        art50["is_biometric_categorization_system"] = is_biometric
+        fields = ("is_emotion_recognition_system", "is_biometric_categorization_system")
+        if art50_3 is False:
+            for f in fields:
+                art50[f] = False
+        elif not any(art50.get(f) is True for f in fields):
+            for f in fields:
+                art50[f] = None
 
     return compliance_answers
 

@@ -48,6 +48,24 @@ from core.context import ProjectContext
 from core.protocol import BaseArticleModule
 
 
+
+# Art. 2(12) is established only when every blocker is answered no — the class, art6.is_high_risk, the ten Art. 5
+# practices and the Art. 50 cases (engine R2-4 XD-010, founder D-026, 2026-12-08).
+OSS_ESTABLISHED = {
+    "_scope": {"is_open_source": True, "open_source_license": "MIT", "risk_classification": "minimal-risk",
+               "risk_classification_confidence": "high"},
+    "art6": {"is_high_risk": False},
+    "art5": {k: False for k in (
+        "has_subliminal_manipulation", "has_exploitation_of_vulnerabilities", "has_ncii_generation",
+        "has_csam_generation", "has_social_scoring", "has_predictive_policing", "has_facial_recognition_scraping",
+        "has_emotion_recognition_workplace", "has_biometric_categorization", "has_real_time_biometric_id",
+    )},
+    "art50": {k: False for k in (
+        "is_chatbot_or_interactive_ai", "is_generating_synthetic_content", "is_emotion_recognition_system",
+        "is_biometric_categorization_system", "is_deep_fake_system", "publishes_public_interest_text",
+    )},
+}
+
 @pytest.fixture
 def project_dir(tmp_path):
     """Create a minimal project directory."""
@@ -182,7 +200,7 @@ class TestClScanArticle12:
     def test_scope_gate_open_source(self, project_dir):
         """Open source project → Art.12 NOT_APPLICABLE."""
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art12": {"has_logging": True},
         }))
         result_json = _scan_single_article(12, project_dir, context=ctx)
@@ -503,15 +521,15 @@ class TestClScanArticle9:
     def test_scope_gate_open_source(self, project_dir):
         """Open source project → Art.9 NOT_APPLICABLE."""
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art9": {"has_risk_docs": True},
         }))
         result_json = _scan_single_article(9, project_dir, context=ctx)
         result = json.loads(result_json)
         assert result["overall_level"] == "not_applicable"
 
-    def test_all_17_obligations_in_findings(self, project_dir):
-        """All 17 Art.9 obligations must appear in findings."""
+    def test_all_16_obligations_in_findings(self, project_dir):
+        """All 16 Art.9 obligations must appear in findings."""
         ctx = ProjectContext.from_json(json.dumps({
             "art9": {
                 "has_risk_docs": False,
@@ -528,13 +546,11 @@ class TestClScanArticle9:
         result = json.loads(result_json)
         finding_ids = {f["obligation_id"] for f in result.get("findings", [])}
 
-        # All 17 obligation IDs (excluding 2 permissions)
-        # ART09-OBL-3 added 2026-03-20 (cross-verification fix: scope-defining clause)
-        # → appears as COVERAGE GAP via gap_findings() since it is manual and has no
-        #   explicit Finding in module.py (gap_findings handles all uncovered obligations)
+        # All 16 obligation IDs (excluding 2 permissions). Art. 9(3) (ART09-OBL-3 until 2026-12-09) is a scope note
+        # of ART09-OBL-2a to -2d, not a record (engine R2-4 (d) D3, Q-061).
         expected_ids = [
             "ART09-OBL-1", "ART09-OBL-2", "ART09-OBL-2a", "ART09-OBL-2b",
-            "ART09-OBL-2c", "ART09-OBL-2d", "ART09-OBL-3", "ART09-OBL-4",
+            "ART09-OBL-2c", "ART09-OBL-2d", "ART09-OBL-4",
             "ART09-OBL-5", "ART09-OBL-5a", "ART09-OBL-5b", "ART09-OBL-5c",
             "ART09-OBL-5d", "ART09-OBL-6", "ART09-OBL-8a", "ART09-OBL-8b",
             "ART09-OBL-9",
@@ -795,7 +811,7 @@ class TestClScanArticle10:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art10": {"has_data_governance_doc": True},
         }))
         result_json = _scan_single_article(10, project_dir, context=ctx)
@@ -970,7 +986,7 @@ class TestClScanArticle11:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art11": {"has_technical_docs": True}
         }))
         result_json = _scan_single_article(11, project_dir, context=ctx)
@@ -1007,8 +1023,9 @@ class TestClScanArticle11:
         assert obl2[0].get("is_informational", False) or \
                "[CONDITIONAL]" in obl2[0].get("description", "")
 
-    def test_annex_i_product_false_skips_obl2(self, project_dir):
-        """is_annex_i_product=False → OBL-2 NOT_APPLICABLE."""
+    def test_annex_i_product_false_keeps_obl2_conditional(self, project_dir):
+        """is_annex_i_product=False (the Art. 6(1) route) does not say the product is outside Section A of Annex I →
+        OBL-2 stays conditional (engine R2-4 XD-150, founder D-026, 2026-12-08)."""
         ctx = ProjectContext.from_json(json.dumps({
             "art11": {"has_technical_docs": True, "is_annex_i_product": False}
         }))
@@ -1016,7 +1033,7 @@ class TestClScanArticle11:
         result = json.loads(result_json)
         obl2 = [f for f in result["findings"] if f["obligation_id"] == "ART11-OBL-2"]
         assert len(obl2) > 0
-        assert obl2[0]["level"] == "not_applicable"
+        assert obl2[0]["level"] == "unable_to_determine"
 
 
 class TestClScanArticle13:
@@ -1095,7 +1112,7 @@ class TestClScanArticle13:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art13": {"has_explainability": True}
         }))
         result_json = _scan_single_article(13, project_dir, context=ctx)
@@ -1199,7 +1216,7 @@ class TestClScanArticle14:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art14": {"has_human_oversight": True}
         }))
         result_json = _scan_single_article(14, project_dir, context=ctx)
@@ -1340,7 +1357,7 @@ class TestClScanArticle15:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art15": {"has_accuracy_testing": True}
         }))
         result_json = _scan_single_article(15, project_dir, context=ctx)
@@ -1545,7 +1562,7 @@ class TestClScanArticle5:
     def test_scope_gate_open_source_still_scans(self, project_dir):
         """Art.5 has prerequisites=[] so open source does NOT skip it."""
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art5": {"has_social_scoring": True}
         }))
         result_json = _scan_single_article(5, project_dir, context=ctx)
@@ -1781,7 +1798,7 @@ class TestClScanArticle17:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art17": {"has_qms_documentation": True}
         }))
         result_json = _scan_single_article(17, project_dir, context=ctx)
@@ -2010,7 +2027,7 @@ class TestClScanArticle26:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art26": {"has_deployment_documentation": True}
         }))
         result_json = _scan_single_article(26, project_dir, context=ctx)
@@ -2098,7 +2115,7 @@ class TestClScanArticle27:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art27": {"has_fria_documentation": True}
         }))
         result_json = _scan_single_article(27, project_dir, context=ctx)
@@ -2199,7 +2216,7 @@ class TestClScanArticle72:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art72": {"has_pmm_system": True}
         }))
         result_json = _scan_single_article(72, project_dir, context=ctx)
@@ -2296,7 +2313,7 @@ class TestClScanArticle43:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art43": {"has_internal_control_assessment": True}
         }))
         result_json = _scan_single_article(43, project_dir, context=ctx)
@@ -2383,7 +2400,7 @@ class TestClScanArticle47:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art47": {"has_doc_declaration": True}
         }))
         result_json = _scan_single_article(47, project_dir, context=ctx)
@@ -2490,7 +2507,7 @@ class TestClScanArticle48:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art48": {"has_ce_marking": True}
         }))
         result_json = _scan_single_article(48, project_dir, context=ctx)
@@ -2573,7 +2590,7 @@ class TestClScanArticle49:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art49": {"has_eu_database_registration": True}
         }))
         result_json = _scan_single_article(49, project_dir, context=ctx)
@@ -2678,14 +2695,20 @@ class TestClScanArticle51:
             assert obl_id in finding_ids, f"{obl_id} not in findings. Found: {sorted(finding_ids)}"
 
     def test_scope_gate_not_ai_system(self, project_dir):
-        """Non-AI system → not_applicable via scope gate."""
+        """Non-AI system and no general-purpose AI model → not_applicable via scope gate. With the model question open
+        Art. 51 stays to check (engine R2-4 XD-002, founder D-026, 2026-12-08)."""
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_ai_system": False},
-            "art51": {"has_systemic_risk_assessment": True}
+            "_scope": {"is_ai_system": False, "is_gpai_provider": False},
+            "art51": {"has_systemic_risk_assessment": True, "is_gpai_model": False}
         }))
         result_json = _scan_single_article(51, project_dir, context=ctx)
         result = json.loads(result_json)
         assert result["overall_level"] == "not_applicable"
+        open_ctx = ProjectContext.from_json(json.dumps({
+            "_scope": {"is_ai_system": False},
+            "art51": {"has_systemic_risk_assessment": True}
+        }))
+        assert json.loads(_scan_single_article(51, project_dir, context=open_ctx))["overall_level"] != "not_applicable"
 
     def test_scope_gate_open_source(self, project_dir):
         """Open-source system → Art. 51 still applies (in _OPEN_SOURCE_APPLICABLE)."""
@@ -2794,9 +2817,11 @@ class TestClScanArticle52:
             assert perm_id not in finding_ids, f"{perm_id} is a permission, should not generate finding"
 
     def test_scope_gate_not_ai_system(self, project_dir):
-        """Non-AI system → not_applicable via scope gate."""
+        """Non-AI system and no general-purpose AI model → not_applicable via scope gate (with the model question open
+        Art. 52 stays to check: engine R2-4 XD-002, founder D-026, 2026-12-08)."""
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_ai_system": False},
+            "_scope": {"is_ai_system": False, "is_gpai_provider": False},
+            "art51": {"is_gpai_model": False},
             "art52": {"has_commission_notification": True}
         }))
         result_json = _scan_single_article(52, project_dir, context=ctx)
@@ -3287,7 +3312,7 @@ class TestClScanArticle73:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art73": {"has_incident_reporting_procedure": True}
         }))
         result_json = _scan_single_article(73, project_dir, context=ctx)
@@ -3378,7 +3403,7 @@ class TestClScanArticle86:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art86": {"has_explanation_mechanism": True}
         }))
         result_json = _scan_single_article(86, project_dir, context=ctx)
@@ -3781,7 +3806,7 @@ class TestClScanArticle8:
 
     def test_scope_gate_open_source(self, project_dir):
         ctx = ProjectContext.from_json(json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            **OSS_ESTABLISHED,
             "art8": {"has_section_2_compliance": True}
         }))
         result_json = _scan_single_article(8, project_dir, context=ctx)

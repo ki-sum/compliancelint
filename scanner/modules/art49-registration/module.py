@@ -13,7 +13,9 @@ ctx.get_article_answers("art49"). No regex or keyword scanning is performed.
 Obligation mapping:
   ART49-OBL-1   → has_eu_database_registration (provider + system registered)
   ART49-OBL-2   → gap_findings (conditional on claims_art6_3_exception, context_skip_field)
-  ART49-OBL-3   → gap_findings (conditional on is_public_authority, context_skip_field)
+  ART49-OBL-3   → gap_findings (conditional on is_public_authority_deployer, context_skip_field)
+  ART49-OBL-5   → gap_findings (Art. 49(5): Annex III point 2 systems registered at national level; the Annex III
+                  points decide it in BaseArticleModule._apply_record_gates)
 """
 
 import os
@@ -123,6 +125,7 @@ class Art49Module(BaseArticleModule):
                 "gap_obligation_ids": [f.obligation_id for f in gap_findings],
             }
 
+        findings = self._apply_record_gates(ctx, findings)
         findings = self._cap_findings(findings)
 
         return ScanResult(

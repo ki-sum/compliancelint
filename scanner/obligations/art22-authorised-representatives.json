@@ -40,7 +40,9 @@
         "level": "partial"
       },
       "scope_limitation": "Only applies to providers established in third countries (non-EU)",
-      "context_skip_field": "is_eu_established_provider"
+      "context_skip_field": "is_eu_established_provider",
+      "context_skip_value": true,
+      "_context_skip_note": "2026-12-08 (engine M-Core R2 review Q-040 / Q-049, founder D-026): context_skip_value true added. The record does not apply when is_eu_established_provider is true (the module already skips it then); without the value the field read 'skip when false', and the Human Gates section generated from it was shown exactly when the duty does not apply."
     },
     {
       "id": "ART22-OBL-2",
@@ -61,7 +63,9 @@
         "level": "manual"
       },
       "scope_limitation": "Only applies to providers established in third countries",
-      "context_skip_field": "is_eu_established_provider"
+      "context_skip_field": "is_eu_established_provider",
+      "context_skip_value": true,
+      "_context_skip_note": "2026-12-08 (engine M-Core R2 review Q-040 / Q-049, founder D-026): context_skip_value true added. The record does not apply when is_eu_established_provider is true (the module already skips it then); without the value the field read 'skip when false', and the Human Gates section generated from it was shown exactly when the duty does not apply."
     },
     {
       "id": "ART22-OBL-3",
@@ -197,7 +201,9 @@
           "correction": "ai-act-backtest-2026-12 (Q-032)"
         }
       ],
-      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the third sentence of Art. 22(3): the content of the mandate the provider issues covers the tasks (a)-(e)."
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the third sentence of Art. 22(3): the content of the mandate the provider issues covers the tasks (a)-(e).",
+      "context_skip_value": true,
+      "_context_skip_note": "2026-12-08 (engine M-Core R2 review Q-040 / Q-049, founder D-026): context_skip_value true added. The record does not apply when is_eu_established_provider is true (the module already skips it then); without the value the field read 'skip when false', and the Human Gates section generated from it was shown exactly when the duty does not apply."
     }
   ],
   "summary": {

@@ -14,6 +14,7 @@ sys.path.insert(0, SCANNER_ROOT)
 
 from core.protocol import BaseArticleModule, ComplianceLevel
 from core.context import ProjectContext
+from conftest import answer_oss_blockers_no
 
 
 def _make_ctx(answers: dict, risk: str = "likely high-risk",
@@ -99,7 +100,7 @@ class TestMutationOpenSource:
     """Flipping is_open_source should change Art.9-15 between scanned/NOT_APPLICABLE."""
 
     def test_open_source_true_exempts_art9(self, tmp_path):
-        answers = _base_answers()
+        answers = answer_oss_blockers_no(_base_answers())  # engine R2-4 XD-010: every blocker answered no
         answers["_scope"]["is_open_source"] = True
         answers["_scope"]["open_source_license"] = "MIT"
         ctx = _make_ctx(answers, risk="minimal-risk")

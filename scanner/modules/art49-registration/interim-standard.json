@@ -49,10 +49,20 @@
       "acceptable_implementations": [
         "Record of the deployer's registration in the EU database with the information of Annex VIII, Section C"
       ]
+    },
+    {
+      "id": "IS-ART49-R04",
+      "obligation_ref": "ART49-OBL-5",
+      "title": "National Registration of Annex III Point 2 Systems",
+      "requirement": "High-risk AI systems referred to in point 2 of Annex III (critical infrastructure) MUST be registered at national level (Article 49(5)); they are excepted from registration in the EU database under Article 49(1) and (3).",
+      "rationale": "Art. 49(5) provides that high-risk AI systems referred to in point 2 of Annex III shall be registered at national level; the procedure is that of the Member State concerned.",
+      "acceptable_implementations": [
+        "Record of the registration at national level made in accordance with the procedure of the Member State concerned"
+      ]
     }
   ],
   "scoring": {
-    "compliant": "The registration that applies is completed with the Annex VIII information: R01 (provider of an Annex III high-risk AI system, Section A), R02 (provider that concluded under Article 6(3) that the system is not high-risk, Section B) or R03 (public-sector deployer, Section C)",
+    "compliant": "The registration that applies is completed: with the Annex VIII information, R01 (provider of an Annex III high-risk AI system, Section A), R02 (provider that concluded under Article 6(3) that the system is not high-risk, Section B) or R03 (public-sector deployer, Section C); or R04 (high-risk AI system referred to in point 2 of Annex III, registration at national level)",
     "partial": "Registration initiated but incomplete",
     "non_compliant": "No registration"
   }

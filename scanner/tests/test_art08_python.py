@@ -78,8 +78,9 @@ class TestArt08ConditionalObligations:
         # Without is_annex_i_product in context → CONDITIONAL (UTD)
         assert obl[0].level == ComplianceLevel.UNABLE_TO_DETERMINE
 
-    def test_obl2_not_applicable_when_not_annex_i(self, art08_module, tmp_path):
-        """OBL-2 → NOT_APPLICABLE when is_annex_i_product=False."""
+    def test_obl2_stays_conditional_when_the_art6_1_route_is_answered_no(self, art08_module, tmp_path):
+        """OBL-2 stays conditional when is_annex_i_product=False: that answer is the Art. 6(1) route, which does not
+        say the product is outside the Section A legislation (engine R2-4 XD-150, founder D-026, 2026-12-08)."""
         ctx = _ctx_with("art8", {
             "has_section_2_compliance": True,
             "is_annex_i_product": False,
@@ -91,7 +92,8 @@ class TestArt08ConditionalObligations:
         result = art08_module.scan(str(tmp_path))
         obl = _find(result, "ART08-OBL-2")
         assert len(obl) > 0
-        assert obl[0].level == ComplianceLevel.NOT_APPLICABLE
+        assert obl[0].level == ComplianceLevel.UNABLE_TO_DETERMINE
+        assert "[CONDITIONAL]" in obl[0].description
 
 
 # ── Structural tests ──

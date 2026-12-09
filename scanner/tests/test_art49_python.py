@@ -103,10 +103,12 @@ class TestArt49Obl3:
         assert obl[0].level == ComplianceLevel.UNABLE_TO_DETERMINE
 
     def test_not_applicable_when_skip_false(self, art49_module, tmp_path):
-        """ART49-OBL-3 → NOT_APPLICABLE when is_public_authority=false."""
+        """ART49-OBL-3 → NOT_APPLICABLE when is_public_authority_deployer=false: Art. 49(3) addresses "deployers that
+        are public authorities ... or persons acting on their behalf", the field of Art. 71(3) (engine R2-4 XD-302 /
+        XD-303, Q-053, founder D-026, 2026-12-08)."""
         ctx = _ctx_with("art49", {
             "has_eu_database_registration": True,
-            "is_public_authority": False,
+            "is_public_authority_deployer": False,
         })
         BaseArticleModule.set_context(ctx)
         result = art49_module.scan(str(tmp_path))
@@ -119,11 +121,11 @@ class TestArt49Obl3:
 
 class TestArt49Structural:
 
-    def test_all_3_obligation_ids_in_json(self, art49_module):
-        """Obligation JSON must have exactly 3 obligations."""
+    def test_all_4_obligation_ids_in_json(self, art49_module):
+        """Obligation JSON must have exactly 4 obligations — Art. 49(5) added (engine R2-4 (d) D2, Q-061, 2026-12-09)."""
         data = art49_module._load_obligations()
         obligations = data.get("obligations", [])
-        assert len(obligations) == 3
+        assert len(obligations) == 4
 
     def test_obligation_coverage_present(self, art49_module, tmp_path):
         """ScanResult must include obligation_coverage metadata."""
@@ -134,7 +136,7 @@ class TestArt49Structural:
         """When AI provides no answers, all obligations → UNABLE_TO_DETERMINE."""
         BaseArticleModule.set_context(_empty_ctx())
         result = art49_module.scan(str(tmp_path))
-        all_ids = ["ART49-OBL-1", "ART49-OBL-2", "ART49-OBL-3"]
+        all_ids = ["ART49-OBL-1", "ART49-OBL-2", "ART49-OBL-3", "ART49-OBL-5"]
         for obl_id in all_ids:
             findings = _find(result, obl_id)
             assert len(findings) > 0, f"{obl_id} not in findings"
@@ -180,11 +182,11 @@ class TestArt49Structural:
         ]
         assert len(non_compliant) > 0
 
-    def test_all_3_obligations_appear_in_findings(self, art49_module, tmp_path):
-        """All 3 obligations must appear in findings (explicit or gap)."""
+    def test_all_4_obligations_appear_in_findings(self, art49_module, tmp_path):
+        """All 4 obligations must appear in findings (explicit or gap)."""
         BaseArticleModule.set_context(_full_true_ctx())
         result = art49_module.scan(str(tmp_path))
         found_ids = {f.obligation_id for f in result.findings}
-        expected_ids = {"ART49-OBL-1", "ART49-OBL-2", "ART49-OBL-3"}
+        expected_ids = {"ART49-OBL-1", "ART49-OBL-2", "ART49-OBL-3", "ART49-OBL-5"}
         missing = expected_ids - found_ids
         assert not missing, f"Missing obligation IDs in findings: {missing}"

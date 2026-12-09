@@ -627,13 +627,37 @@ class BaseArticleModule:
         return ctx
 
     # Articles that apply only to HIGH-RISK AI systems (Chapter III, Section 2)
-    _HIGH_RISK_ONLY_ARTICLES = frozenset({8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 25, 26, 27, 41, 43, 47, 48, 49, 60, 61, 71, 72, 73, 86})
+    # Art. 82 added by the engine's R2 review (R2-4 C3, founder D-026, 2026-12-08): Art. 82(1) "although a high-risk
+    # AI system complies with this Regulation, it nevertheless presents a risk".
+    _HIGH_RISK_ONLY_ARTICLES = frozenset({8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 25, 26, 27, 41, 43, 47, 48, 49, 60, 61, 71, 72, 73, 82, 86})
+
+    # Records of a high-risk-only article that the not-high-risk class does not remove (R2-4 C5, C6; D-026): Art. 49(2)
+    # binds the provider that "has concluded that it is not high-risk according to Article 6(3)"; Art. 25(1)(c) covers
+    # an AI system "which has not been classified as high-risk" whose intended purpose is modified so that it becomes
+    # high-risk. Such an article is scanned and only its other records become not applicable.
+    _HIGH_RISK_GATE_KEEPS = {
+        25: frozenset({"ART25-CLS-1"}),
+        # Art. 41(5) also binds providers of general-purpose AI models (R2-4 XD-017); _record_exclusions decides it.
+        41: frozenset({"ART41-OBL-5"}),
+        49: frozenset({"ART49-OBL-2"}),
+    }
+
+    # Records of an article that is otherwise not high-risk-only and that concern high-risk AI systems only (R2-4 C3):
+    # Art. 111(2) "this Regulation shall apply to operators of high-risk AI systems ...".
+    _HIGH_RISK_ONLY_OBLIGATIONS = frozenset({"ART111-OBL-2"})
 
     # Art. 2(12): a free and open-source AI system that is not placed on the market or put into service as a high-risk
     # AI system and does not fall under Art. 5 or 50 is outside the Regulation. Chapter V (Art. 51-55) concerns
     # general-purpose AI MODELS and is assessed by its own gates, not kept by Art. 2(12). The previous set also kept
     # Art. 4, 5 and 50, which Art. 2(12) does not preserve (o3 Prompt D R10, 2026-10-08).
     _OPEN_SOURCE_APPLICABLE = frozenset({51, 52, 53, 54, 55})
+
+    # The ten Art. 5(1) practices of the answers template (art5).
+    _ART5_PRACTICE_FIELDS = (
+        "has_subliminal_manipulation", "has_exploitation_of_vulnerabilities", "has_ncii_generation",
+        "has_csam_generation", "has_social_scoring", "has_predictive_policing", "has_facial_recognition_scraping",
+        "has_emotion_recognition_workplace", "has_biometric_categorization", "has_real_time_biometric_id",
+    )
 
     _OPEN_SOURCE_REASON = (
         "this AI system is released under a free and open-source licence and, according to the profile, is not "
@@ -677,14 +701,14 @@ class BaseArticleModule:
         lang = ctx.primary_language or "unknown"
 
         # ── General-purpose AI model track (Art. 51-55) ──
-        # Same rule as the dashboard (applicability-triggers.ts deriveAutoNaReasons; o3 output I, I3 and J, J4): when
-        # the subject includes a general-purpose AI model, the AI-system exits below remove the AI-system provisions
-        # only; the model provisions follow the model's own scope answers (o3 output K, K4 — verbatim reasons).
-        art51_answers = ctx.get_article_answers("art51") or {}
-        model_track = 51 <= self._article_number <= 55 and (
-            art51_answers.get("is_gpai_model") is True or scope.get("is_gpai_provider") is True
-        )
-        if model_track:
+        # Same rule as the dashboard (applicability-triggers.ts deriveAutoNaReasons; o3 output I, I3 and J, J4): the
+        # AI-system exits below remove the AI-system provisions only; the model provisions follow the model's own scope
+        # answers (o3 output K, K4 — verbatim reasons). An exit removes the model provisions only when the answers say
+        # there is no model (engine R2-4 XD-002, XD-021, founder D-026, 2026-12-08).
+        model, provider = self._model_answers(ctx)
+        n = self._article_number
+        model_article = 51 <= n <= 55
+        if model_article and (model is True or provider is True):
             if scope.get("gpai_territorial_scope_applies") is False:
                 return self._not_applicable_result(
                     project_path, lang, obl_prefix,
@@ -707,89 +731,28 @@ class BaseArticleModule:
                     ),
                 )
 
-        # ── Art. 3(1): Not an AI system ──
-        if not model_track and scope.get("is_ai_system") is False:
-            reasoning = scope.get("is_ai_system_reasoning", "")
-            return self._not_applicable_result(
-                project_path, lang, obl_prefix,
-                legal_basis="Art. 3(1)",
-                reason=(
-                    f"This project is not an AI system as defined by Art. 3(1) of the "
-                    f"EU AI Act ('a machine-based system that is designed to operate with "
-                    f"varying levels of autonomy and that may exhibit adaptiveness after "
-                    f"deployment and that, for explicit or implicit objectives, infers, "
-                    f"from the input it receives, how to generate outputs'). "
-                    f"Reasoning: {reasoning or 'AI determined this is not an AI system'}."
-                ),
-            )
-
-        # ── Art. 2(1): Territorial scope ──
-        if not model_track and scope.get("territorial_scope_applies") is False:
-            reasoning = scope.get("territorial_scope_reasoning", "")
-            return self._not_applicable_result(
-                project_path, lang, obl_prefix,
-                legal_basis="Art. 2(1)",
-                reason=(
-                    f"The EU AI Act does not apply to this system. Art. 2(1) requires "
-                    f"the provider to place the system on the market or put it into "
-                    f"service in the EU, or the deployer to be in the EU, or the output "
-                    f"to be used in the EU. "
-                    f"Reasoning: {reasoning or 'none provided'}."
-                ),
-            )
-
-        # ── Art. 2(3): Military/defense ──
-        if not model_track and scope.get("is_military_defense") is True:
-            return self._not_applicable_result(
-                project_path, lang, obl_prefix,
-                legal_basis="Art. 2(3)",
-                reason=(
-                    "This AI system is developed or used exclusively for military or "
-                    "defense purposes. Art. 2(3) excludes AI systems placed on the market, "
-                    "put into service, or used exclusively for military purposes from "
-                    "the scope of the EU AI Act."
-                ),
-            )
-
-        # ── Art. 2(6): Research only ──
-        if not model_track and scope.get("is_research_only") is True:
-            return self._not_applicable_result(
-                project_path, lang, obl_prefix,
-                legal_basis="Art. 2(6)",
-                reason=(
-                    "This AI system is used exclusively for scientific research and "
-                    "development and has not been placed on the market or put into "
-                    "service. Art. 2(6) excludes AI systems used solely for R&D "
-                    "purposes before market placement."
-                ),
-            )
+        # ── AI-system exits: Art. 3(1), 2(1), 2(3), 2(6); Art. 2(12) outside Chapter V ──
+        exit_ = self._ai_system_exit(ctx, scope, include_open_source=not model_article)
+        if exit_ is not None:
+            no_model = model is False and provider is False
+            if no_model or not (model_article or n in self._MODEL_RECORDS):
+                legal_basis, reason = exit_
+                return self._not_applicable_result(project_path, lang, obl_prefix, legal_basis=legal_basis, reason=reason)
+            # Otherwise the article is scanned for its model records; _apply_record_gates removes the others.
 
         # ── Chapter V (Art. 51-55): general-purpose AI models ──
         # Acceptance run A2 (2026-10-07): a project whose answers say it is not a GPAI model got Art. 51-53
         # NON_COMPLIANT findings. o3 Prompt D R26 (2026-10-08): "not a GPAI model" gates Art. 51-53 / 55;
         # "not a GPAI provider" gates the provider duties only.
-        # Art. 54 binds the authorised representative for ANOTHER (third-country) provider's model. Founder 2026-10-09:
-        # "this project is not a GPAI model" hides Art. 54 too unless the answers say this organisation IS such a
-        # representative; "not a GPAI provider" alone hides it only when they say it is not one (same rule as the
-        # dashboard's applicability engine).
-        if 51 <= self._article_number <= 55:
-            art51 = ctx.get_article_answers("art51") or {}
-            not_gpai_model = art51.get("is_gpai_model") is False
-            not_gpai_provider = scope.get("is_gpai_provider") is False
-            if self._article_number == 54:
-                representative = scope.get("is_authorised_representative")
-                if not_gpai_model and representative is not True:
-                    return self._not_applicable_result(
-                        project_path, lang, obl_prefix,
-                        legal_basis="Art. 3(63)",
-                        reason=(
-                            "The scope answers state that the model assessed in this project is not a general-purpose "
-                            "AI model within Article 3(63) and do not identify this organisation as the authorised "
-                            "representative of a provider established in a third country for a general-purpose AI "
-                            "model under Article 54."
-                        ),
-                    )
-                if not_gpai_provider and representative is False:
+        # Art. 54 binds the provider of the model (54(1), (2), (4), (6)) and the authorised representative for ANOTHER
+        # (third-country) provider's model (54(3), (5)). The article goes as a whole only when the answers exclude both;
+        # otherwise _apply_record_gates removes the side they exclude, and an unanswered side stays to check (engine
+        # R2-4 XD-005, XD-006, XD-019, founder D-026, 2026-12-08, replacing the founder rule of 2026-10-09).
+        if model_article:
+            not_gpai_model = model is False
+            not_gpai_provider = provider is False
+            if n == 54:
+                if (not_gpai_model or not_gpai_provider) and scope.get("is_authorised_representative") is False:
                     return self._not_applicable_result(
                         project_path, lang, obl_prefix,
                         legal_basis="Art. 54",
@@ -805,7 +768,10 @@ class BaseArticleModule:
                     legal_basis="Art. 3(63)",
                     reason="The scope answers state that this project is not a general-purpose AI model within Article 3(63).",
                 )
-            elif not_gpai_provider:
+            # Art. 51 classifies the model and Art. 52(6) lists it, for its authorised representative too; those
+            # articles go only when the answers also say this organisation is not an authorised representative
+            # (engine R2-4 C8, founder D-026, 2026-12-08); _apply_record_gates removes the provider's duties.
+            elif not_gpai_provider and (n not in (51, 52) or scope.get("is_authorised_representative") is False):
                 return self._not_applicable_result(
                     project_path, lang, obl_prefix,
                     legal_basis="Art. 3(63)",
@@ -816,45 +782,74 @@ class BaseArticleModule:
                     ),
                 )
 
-        # ── Art. 2(12): Open-source exemption ──
-        if self._open_source_carve_out_applies(ctx, scope):
-            if self._article_number not in self._OPEN_SOURCE_APPLICABLE:
-                license_name = (scope.get("open_source_license") or "").strip()
-                # The licence only when the answers name it (it used to read "Licence: unknown").
-                licence = f"Licence: {license_name}. " if license_name else ""
-                return self._not_applicable_result(
-                    project_path, lang, obl_prefix,
-                    legal_basis="Art. 2(12)",
-                    reason=f"{licence}The scope answers state that {self._OPEN_SOURCE_REASON}.",
-                )
-
         return None  # All scope checks passed — proceed with scan
 
+    def _ai_system_exit(self, ctx, scope: dict, include_open_source: bool = True) -> Optional[tuple]:
+        """(legal basis, reason) of the first answer that takes the AI system out of the Regulation — Art. 3(1),
+        2(1), 2(3), 2(6) and, with include_open_source, Art. 2(12) — or None."""
+        if scope.get("is_ai_system") is False:
+            reasoning = scope.get("is_ai_system_reasoning", "")
+            return "Art. 3(1)", (
+                f"This project is not an AI system as defined by Art. 3(1) of the "
+                f"EU AI Act ('a machine-based system that is designed to operate with "
+                f"varying levels of autonomy and that may exhibit adaptiveness after "
+                f"deployment and that, for explicit or implicit objectives, infers, "
+                f"from the input it receives, how to generate outputs'). "
+                f"Reasoning: {reasoning or 'AI determined this is not an AI system'}."
+            )
+        if scope.get("territorial_scope_applies") is False:
+            reasoning = scope.get("territorial_scope_reasoning", "")
+            return "Art. 2(1)", (
+                f"The EU AI Act does not apply to this system. Art. 2(1) requires "
+                f"the provider to place the system on the market or put it into "
+                f"service in the EU, or the deployer to be in the EU, or the output "
+                f"to be used in the EU. "
+                f"Reasoning: {reasoning or 'none provided'}."
+            )
+        if scope.get("is_military_defense") is True:
+            return "Art. 2(3)", (
+                "This AI system is developed or used exclusively for military or "
+                "defense purposes. Art. 2(3) excludes AI systems placed on the market, "
+                "put into service, or used exclusively for military purposes from "
+                "the scope of the EU AI Act."
+            )
+        if scope.get("is_research_only") is True:
+            return "Art. 2(6)", (
+                "This AI system is used exclusively for scientific research and "
+                "development and has not been placed on the market or put into "
+                "service. Art. 2(6) excludes AI systems used solely for R&D "
+                "purposes before market placement."
+            )
+        if include_open_source and self._open_source_carve_out_applies(ctx, scope):
+            license_name = (scope.get("open_source_license") or "").strip()
+            # The licence only when the answers name it (it used to read "Licence: unknown").
+            licence = f"Licence: {license_name}. " if license_name else ""
+            return "Art. 2(12)", f"{licence}The scope answers state that {self._OPEN_SOURCE_REASON}."
+        return None
+
     def _open_source_carve_out_applies(self, ctx, scope: dict) -> bool:
-        """Art. 2(12) applies to an is_open_source=true answer only when no other answer says the system is high-risk,
-        engages in an Art. 5 practice, or falls under Art. 50 — then the exclusion itself does not apply (o3 Prompt D
-        R10: the "yes" is an attestation; contradicting answers are detected). Second legal review (2026-10-09, C2): only an
-        Art. 6 high-risk determination counts — Annex III membership or an Annex I product type alone does not (Art. 6(1)
-        has further conditions; Art. 6(3) can take an Annex III system out of high-risk)."""
+        """Art. 2(12): "This Regulation does not apply to AI systems released under free and open-source licences,
+        unless they are placed on the market or put into service as high-risk AI systems or as an AI system that falls
+        under Article 5 or 50." The exclusion is established only when every one of those is answered no: a class that
+        is neither high-risk nor limited-risk together with art6.is_high_risk false, every Art. 5 practice and every
+        Art. 50 case answered false. An unanswered blocker keeps the obligations to check (engine
+        R2-4 A2 / XD-010, founder D-026, 2026-12-08; before, an unanswered blocker counted as "no")."""
         if scope.get("is_open_source") is not True:
             return False
         risk = (ctx.risk_classification or scope.get("risk_classification") or "").lower().strip()
-        if risk and risk not in self._NOT_HIGH_RISK_VALUES and ("high" in risk or "prohibit" in risk):
+        if risk not in self._NOT_HIGH_RISK_VALUES or "limited" in risk:  # limited-risk = Art. 50
             return False
-        if "limited" in risk:  # limited-risk = Art. 50 transparency obligations
+        if (ctx.get_article_answers("art6") or {}).get("is_high_risk") is not False:
             return False
         art5 = ctx.get_article_answers("art5") or {}
-        if any(v is True for k, v in art5.items() if k.startswith("has_")):
+        if any(art5.get(k) is not False for k in self._ART5_PRACTICE_FIELDS):
             return False
         art50 = ctx.get_article_answers("art50") or {}
-        if any(art50.get(k) is True for k in (
+        if any(art50.get(k) is not False for k in (
             "publishes_public_interest_text",
             "is_chatbot_or_interactive_ai", "is_generating_synthetic_content", "is_emotion_recognition_system",
             "is_biometric_categorization_system", "is_deep_fake_system",
         )):
-            return False
-        art6 = ctx.get_article_answers("art6") or {}
-        if art6.get("is_high_risk") is True:
             return False
         return True
 
@@ -905,15 +900,11 @@ class BaseArticleModule:
         """
         if self._article_number not in self._HIGH_RISK_ONLY_ARTICLES:
             return None  # This article applies to all systems
+        if self._article_number in self._HIGH_RISK_GATE_KEEPS:
+            return None  # Mixed article: _apply_record_gates() removes the other records
 
-        risk = (ctx.risk_classification or "").lower().strip()
-        conf = (ctx.risk_classification_confidence or "").lower().strip()
-
-        if risk not in self._NOT_HIGH_RISK_VALUES:
-            return None  # Unknown or high-risk classification — proceed with scan
-
-        if conf not in ("high", "medium"):
-            return None  # Low confidence — scan anyway, warn user
+        if not self._confirmed_not_high_risk(ctx):
+            return None  # Unknown, high-risk or low-confidence classification — proceed with scan
 
         # Confirmed not-high-risk with medium/high confidence → NOT_APPLICABLE
         obl_prefix = f"ART{self._article_number:02d}"
@@ -953,6 +944,279 @@ class BaseArticleModule:
                 "risk_reasoning": ctx.risk_reasoning or "",
             },
         )
+
+    def _confirmed_not_high_risk(self, ctx) -> bool:
+        """True when the classification says not high-risk with medium or high confidence."""
+        risk = (ctx.risk_classification or "").lower().strip()
+        conf = (ctx.risk_classification_confidence or "").lower().strip()
+        return risk in self._NOT_HIGH_RISK_VALUES and conf in ("high", "medium")
+
+    # ── Record-level scope conditions (engine M-Core R2 review, founder decision D-026, 2026-12-08) ──
+    # Each module applies them to its findings before capping (_apply_record_gates). An answered condition makes the
+    # record not applicable with the reason given; an unanswered one leaves it as the module reported it (to check).
+
+    # Records on general-purpose AI models outside Arts. 51-55: Art. 4a(2), 41(5), 91(5), 92(5), 111(3). An exit of
+    # the AI system (Art. 2(1), 2(3), 2(6), 3(1)) or Art. 2(12) does not remove them while the profile does not say
+    # there is no model (R2-4 XD-002, XD-003, XD-021, C1).
+    _MODEL_RECORDS = {
+        4: frozenset({"ART04a-PERM-2"}),
+        41: frozenset({"ART41-OBL-5"}),
+        91: frozenset({"ART91-OBL-5"}),
+        92: frozenset({"ART92-OBL-5"}),
+        111: frozenset({"ART111-OBL-3"}),
+    }
+    # Duties of the model's provider among them (R2-4 XD-004): Art. 91(5) "The provider of the general-purpose AI model
+    # concerned ...", Art. 92(5), Art. 111(3) "Providers of general-purpose AI models ...".
+    _MODEL_PROVIDER_RECORDS = frozenset({"ART91-OBL-5", "ART92-OBL-5", "ART111-OBL-3"})
+    # Art. 54: the provider's duties 54(1), (2), (4), (6) and the authorised representative's own 54(3), (5)
+    # (R2-4 XD-005, XD-006, XD-019).
+    _ART54_PROVIDER_RECORDS = frozenset({"ART54-OBL-1", "ART54-OBL-2", "ART54-OBL-4", "ART54-EXC-6"})
+    _ART54_REPRESENTATIVE_RECORDS = frozenset({"ART54-OBL-3", "ART54-OBL-5"})
+    # Art. 52(1), (2), (5): the provider's notification and its requests; 52(1) / (2) need Art. 51(1)(a), 52(5) a
+    # designation under 52(4) — none of them without systemic risk (R2-4 C8, Q-059).
+    _ART52_PROVIDER_RECORDS = frozenset({"ART52-OBL-1", "ART52-PERM-2", "ART52-OBL-5", "ART52-PERM-5"})
+    # Art. 27(1)-(3), 49(1), 49(3), 71(3), 86: high-risk AI systems listed in Annex III other than point 2 (R2-4 C15,
+    # (d) D2).
+    _ANNEX_III_NOT_POINT_2_RECORDS = frozenset({
+        "ART27-OBL-1", "ART27-OBL-2", "ART27-OBL-3", "ART49-OBL-1", "ART49-OBL-3", "ART71-OBL-3",
+        "ART86-OBL-1", "ART86-EXC-1", "ART86-EXC-2",
+    })
+
+    @staticmethod
+    def _model_answers(ctx) -> tuple:
+        """(is_gpai_model, is_gpai_provider) as answered: art51.is_gpai_model and _scope.is_gpai_provider."""
+        scope = ctx.get_article_answers("_scope") or {}
+        art51 = ctx.get_article_answers("art51") or {}
+        return art51.get("is_gpai_model"), scope.get("is_gpai_provider")
+
+    def _model_provider_excluded(self, ctx) -> bool:
+        """The answers say this organisation is not the provider of a general-purpose AI model: not a model, or not
+        its provider."""
+        model, provider = self._model_answers(ctx)
+        return model is False or provider is False
+
+    def _model_out_of_scope(self, ctx) -> bool:
+        """The model's own Art. 2 scope answers take it out (Art. 2(1)(a), (f); 2(6), (8)) — for a model answered yes."""
+        scope = ctx.get_article_answers("_scope") or {}
+        model, provider = self._model_answers(ctx)
+        if not (model is True or provider is True):
+            return False
+        return scope.get("gpai_territorial_scope_applies") is False or scope.get("gpai_research_only") is True
+
+    @staticmethod
+    def _annex_iii_points(ctx) -> Optional[list]:
+        """The Annex III points of art6.annex_iii_categories as (point, letter) pairs ("5(b)" -> (5, "b"), "2" ->
+        (2, None)); None when the list is empty (the answers template pre-fills []) or holds an item that is not such a
+        point — then nothing is concluded from it (R2-4 XD-304)."""
+        values = (ctx.get_article_answers("art6") or {}).get("annex_iii_categories") or []
+        if not isinstance(values, list) or not values:
+            return None
+        out = []
+        for item in values:
+            m = re.match(r"^\s*([1-8])(?!\d)\s*(?:\(\s*([a-z])\s*\))?", str(item))
+            if not m:
+                return None
+            out.append((int(m.group(1)), m.group(2)))
+        return out
+
+    def _record_exclusions(self, ctx) -> list:
+        """[(obligation ids, reason)] the answers settle as not applicable, in order (the first reason wins)."""
+        rules: list = []
+        flat = self._answers_flat(ctx)
+        scope = ctx.get_article_answers("_scope") or {}
+
+        # Records about high-risk AI systems when the system is confirmed not high-risk (R2-4 C3, C5, C6).
+        if self._confirmed_not_high_risk(ctx):
+            keeps = self._HIGH_RISK_GATE_KEEPS.get(self._article_number)
+            gated = set(self._HIGH_RISK_ONLY_OBLIGATIONS)
+            if keeps is not None:
+                gated |= {oid for oid in self._article_obligation_ids() if oid not in keeps}
+            rules.append((gated, (
+                f"[NOT APPLICABLE] This obligation concerns high-risk AI systems only. AI classification: "
+                f"'{ctx.risk_classification}' (confidence: {ctx.risk_classification_confidence}), i.e. not "
+                f"high-risk. Reasoning: {ctx.risk_reasoning or 'none provided'}."
+            )))
+
+        # An exit of the AI system, or Art. 2(12), for an article that also holds model records: the article was
+        # scanned for those (_scope_gate); every other record goes with the exit's reason.
+        model_records = self._MODEL_RECORDS.get(self._article_number)
+        exit_ = self._ai_system_exit(ctx, scope)
+        if model_records is not None and exit_ is not None:
+            legal_basis, reason = exit_
+            rules.append((
+                {oid for oid in self._article_obligation_ids() if oid not in model_records},
+                f"[{legal_basis}] {reason}",
+            ))
+
+        # Duties of the model's provider (R2-4 XD-004).
+        if self._model_provider_excluded(ctx) or self._model_out_of_scope(ctx):
+            rules.append((set(self._MODEL_PROVIDER_RECORDS), (
+                "Not applicable: the answers state that this organisation is not the provider of a general-purpose AI "
+                "model within Article 3(63), or that the model is outside the scope of the Regulation (Article 2); "
+                "this provision addresses the provider of the general-purpose AI model."
+            )))
+        if self._model_provider_excluded(ctx):
+            rules.append((set(self._ART52_PROVIDER_RECORDS), (
+                "Not applicable: the answers state that this organisation is not the provider of a general-purpose AI "
+                "model within Article 3(63); Article 52(1), (2) and (5) address the provider."
+            )))
+
+        # Art. 52(1) / (2) need Art. 51(1)(a), Art. 52(5) a designation under Art. 52(4) (Q-059).
+        systemic = (ctx.get_article_answers("art52") or {}).get("is_gpai_with_systemic_risk")
+        if systemic is None:
+            systemic = scope.get("is_gpai_with_systemic_risk")
+        if systemic is False:
+            rules.append((set(self._ART52_PROVIDER_RECORDS), (
+                "Not applicable: Article 52(1) and (2) concern a general-purpose AI model that meets the condition "
+                "referred to in Article 51(1), point (a), and Article 52(5) a model designated as a general-purpose AI "
+                "model with systemic risk; the answers state that the model is not a general-purpose AI model with "
+                "systemic risk."
+            )))
+
+        # Art. 41(5): "Where providers of high-risk AI systems or general-purpose AI models do not comply with the
+        # common specifications ..." — goes only when both addressees are excluded (R2-4 XD-017).
+        high_risk_side_out = exit_ is not None or self._confirmed_not_high_risk(ctx)
+        model, provider = self._model_answers(ctx)
+        model_side_out = (
+            self._model_provider_excluded(ctx) or self._model_out_of_scope(ctx)
+            or (model is False and provider is False and exit_ is not None)
+        )
+        if high_risk_side_out and model_side_out:
+            rules.append(({"ART41-OBL-5"}, (
+                "Not applicable: Article 41(5) addresses providers of high-risk AI systems and providers of "
+                "general-purpose AI models; the answers establish that this organisation is neither."
+            )))
+
+        # Art. 54: the provider's duties and the authorised representative's own (R2-4 XD-005, XD-006, XD-019).
+        if self._model_provider_excluded(ctx):
+            rules.append((set(self._ART54_PROVIDER_RECORDS), (
+                "Not applicable: the answers state that this organisation is not the provider of a general-purpose AI "
+                "model within Article 3(63); Article 54(1), (2), (4) and (6) address the provider."
+            )))
+        if scope.get("is_authorised_representative") is False:
+            rules.append((set(self._ART54_REPRESENTATIVE_RECORDS) | {"ART22-OBL-3"}, (
+                "Not applicable: the answers state that this organisation is not an authorised representative "
+                "(Article 3(5)); Articles 22(3), 54(3) and 54(5) address the authorised representative."
+            )))
+
+        # Art. 53(2) / 54(6): "This exception shall not apply to general-purpose AI models with systemic risks." (C21)
+        if (ctx.get_article_answers("art53") or {}).get("has_systemic_risk") is True:
+            rules.append(({"ART53-EXC-2"}, (
+                "Not applicable: the exception in Article 53(2) does not apply to general-purpose AI models with "
+                "systemic risks; the answers state that the model has systemic risk."
+            )))
+        if (ctx.get_article_answers("art54") or {}).get("has_systemic_risk") is True:
+            rules.append(({"ART54-EXC-6"}, (
+                "Not applicable: the exception in Article 54(6) does not apply where the general-purpose AI model "
+                "presents systemic risks; the answers state that the model has systemic risk."
+            )))
+
+        # Annex III points (art6.annex_iii_categories; nothing concluded from an empty or unreadable list).
+        points = self._annex_iii_points(ctx)
+        if points is not None:
+            numbers = {p for p, _ in points}
+            if 1 not in numbers:
+                rules.append(({"ART43-OBL-1"}, (
+                    "Not applicable: Article 43(1) concerns high-risk AI systems listed in point 1 of Annex III; the "
+                    f"answers place the system in Annex III point(s) {self._points_text(points)}, not point 1."
+                )))
+            if not numbers & {2, 3, 4, 5, 6, 7, 8}:
+                rules.append(({"ART43-OBL-2"}, (
+                    "Not applicable: Article 43(2) concerns high-risk AI systems referred to in points 2 to 8 of "
+                    f"Annex III; the answers place the system in Annex III point(s) {self._points_text(points)} only."
+                )))
+            # A bare "1" may be point 1(a): nothing is concluded from it.
+            if (1, "a") not in points and (1, None) not in points:
+                rules.append(({"ART12-OBL-3a", "ART12-OBL-3b", "ART12-OBL-3c", "ART12-OBL-3d", "ART14-OBL-5",
+                               "ART14-EXC-5b"}, (
+                    "Not applicable: Articles 12(3) and 14(5) concern high-risk AI systems referred to in point 1(a) "
+                    f"of Annex III; the answers place the system in Annex III point(s) {self._points_text(points)}."
+                )))
+            if numbers == {2}:
+                rules.append((set(self._ANNEX_III_NOT_POINT_2_RECORDS), (
+                    "Not applicable: Articles 27(1), 49(1), 49(3) and 86(1) except high-risk AI systems listed in point "
+                    "2 of Annex III (Article 71(3) refers to Article 49(3)); the answers place the system only in that "
+                    "point."
+                )))
+            # Art. 49(5): "High-risk AI systems referred to in point 2 of Annex III shall be registered at national
+            # level." (R2-4 (d) D2)
+            if 2 not in numbers:
+                rules.append(({"ART49-OBL-5"}, (
+                    "Not applicable: Article 49(5) concerns high-risk AI systems referred to in point 2 of Annex III; "
+                    f"the answers place the system in Annex III point(s) {self._points_text(points)}, not point 2."
+                )))
+        if flat.get("is_annex_iii_excluding_point_2") is False:
+            rules.append((set(self._ANNEX_III_NOT_POINT_2_RECORDS), (
+                "Not applicable: Articles 27(1), 49(1), 49(3) and 86(1) concern high-risk AI systems listed in Annex "
+                "III, with the exception of point 2 (Article 71(3) refers to Article 49(3)); the answers state that "
+                "the system is not such a system."
+            )))
+        # Art. 111(1) (Q-059).
+        if flat.get("is_annex_x_legacy_system") is False:
+            rules.append(({"ART111-OBL-1"}, (
+                "Not applicable: Article 111(1) concerns AI systems which are components of the large-scale IT systems "
+                "established by the legal acts listed in Annex X that have been placed on the market or put into "
+                "service before 2 August 2027; the answers state that the system is not such a component."
+            )))
+
+        # Answered conditions of records a module reports in any case (R2-4 XD-152, C10, C16).
+        if (ctx.get_article_answers("art10") or {}).get("uses_model_training") is False:
+            rules.append(({"ART10-OBL-1"}, (
+                "Not applicable: Article 10(1) concerns high-risk AI systems which make use of techniques involving "
+                "the training of AI models with data; the answers state that the system is developed without such "
+                "techniques (Article 10(6) covers it)."
+            )))
+        if flat.get("is_public_law_or_annex_iii_5bc") is False:
+            rules.append(({"ART27-OBL-1", "ART27-OBL-2"}, (
+                "Not applicable: Article 27(1) applies to deployers that are bodies governed by public law, private "
+                "entities providing public services, and deployers of the high-risk AI systems referred to in points "
+                "5(b) and (c) of Annex III; the answers state that this deployer is none of them."
+            )))
+        if flat.get("conducts_real_world_testing") is False:
+            rules.append(({"ART60-OBL-4", "ART60-OBL-7", "ART60-OBL-8", "ART60-OBL-9", "ART61-OBL-1",
+                           "ART61-OBL-2"}, (
+                "Not applicable: Articles 60 and 61 concern the testing of high-risk AI systems in real world "
+                "conditions outside AI regulatory sandboxes; the answers state that no such testing is conducted."
+            )))
+        return rules
+
+    @staticmethod
+    def _points_text(points: list) -> str:
+        return ", ".join(f"{p}({letter})" if letter else str(p) for p, letter in points)
+
+    def _article_obligation_ids(self) -> list:
+        """Ids of this article's records (obligation JSON)."""
+        data = self._load_obligations() or {}
+        return [o.get("id") for o in data.get("obligations", []) if o.get("id")]
+
+    def _apply_record_gates(self, ctx, findings: list) -> list:
+        """Replace the findings of records the answers settle as not applicable (_record_exclusions) with a
+        NOT_APPLICABLE finding and the reason. Every module calls it before capping its findings."""
+        if ctx is None:
+            return findings
+        reasons: dict = {}
+        for oids, reason in self._record_exclusions(ctx):
+            for oid in oids:
+                reasons.setdefault(oid, reason)
+        out = []
+        for f in findings:
+            reason = reasons.get(f.obligation_id or "")
+            if reason is None or f.level == ComplianceLevel.NOT_APPLICABLE:
+                out.append(f)
+                continue
+            out.append(Finding(
+                obligation_id=f.obligation_id,
+                file_path="project-wide",
+                line_number=None,
+                level=ComplianceLevel.NOT_APPLICABLE,
+                confidence=Confidence.HIGH,
+                description=reason,
+                source_quote=f.source_quote,
+                gap_type=f.gap_type,
+                # As the replaced finding: an article whose findings all end up not applicable is not applicable.
+                is_informational=f.is_informational,
+            ))
+        return out
 
     def _ctx_warnings(self, ctx) -> list:
         """Return warning findings for low-confidence or unclear AI classifications.

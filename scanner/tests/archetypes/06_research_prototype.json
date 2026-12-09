@@ -321,7 +321,7 @@
     "art4": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(6)",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 4 AI literacy does not apply to R&D prototypes"
+      "legal_basis": "Art. 2(6): research-only exclusion \u2014 Art. 4 AI literacy does not apply to R&D prototypes"
     },
     "art5": {
       "overall": "not_applicable",
@@ -331,56 +331,56 @@
     "art6": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(6)",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 6 risk classification does not apply to R&D prototypes not placed on market"
+      "legal_basis": "Art. 2(6): research-only exclusion \u2014 Art. 6 risk classification does not apply to R&D prototypes not placed on market"
     },
     "art9": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(6)",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 9 risk management does not apply to R&D prototypes"
+      "legal_basis": "Art. 2(6): research-only exclusion \u2014 Art. 9 risk management does not apply to R&D prototypes"
     },
     "art10": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(6)",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 10 data governance does not apply to R&D prototypes"
+      "legal_basis": "Art. 2(6): research-only exclusion \u2014 Art. 10 data governance does not apply to R&D prototypes"
     },
     "art11": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(6)",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 11 technical documentation does not apply to R&D prototypes"
+      "legal_basis": "Art. 2(6): research-only exclusion \u2014 Art. 11 technical documentation does not apply to R&D prototypes"
     },
     "art12": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(6)",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 12 record-keeping does not apply to R&D prototypes"
+      "legal_basis": "Art. 2(6): research-only exclusion \u2014 Art. 12 record-keeping does not apply to R&D prototypes"
     },
     "art13": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(6)",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 13 transparency does not apply to R&D prototypes"
+      "legal_basis": "Art. 2(6): research-only exclusion \u2014 Art. 13 transparency does not apply to R&D prototypes"
     },
     "art14": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(6)",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 14 human oversight does not apply to R&D prototypes"
+      "legal_basis": "Art. 2(6): research-only exclusion \u2014 Art. 14 human oversight does not apply to R&D prototypes"
     },
     "art15": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(6)",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 15 accuracy/robustness does not apply to R&D prototypes"
+      "legal_basis": "Art. 2(6): research-only exclusion \u2014 Art. 15 accuracy/robustness does not apply to R&D prototypes"
     },
     "art50": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(6)",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 50 transparency obligations do not apply to R&D prototypes"
+      "legal_basis": "Art. 2(6): research-only exclusion \u2014 Art. 50 transparency obligations do not apply to R&D prototypes"
     },
     "art17": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(6)",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 17 quality management does not apply to R&D prototypes"
+      "legal_basis": "Art. 2(6): research-only exclusion \u2014 Art. 17 quality management does not apply to R&D prototypes"
     },
     "art26": {
       "overall": "not_applicable",
-      "legal_basis": "Art. 26: research-only open-source prototype — scope gate excludes"
+      "legal_basis": "Art. 26: research-only open-source prototype \u2014 scope gate excludes"
     },
     "art43": {
       "overall": "not_applicable"
@@ -395,21 +395,20 @@
       "overall": "not_applicable"
     },
     "art51": {
-      "overall": "not_applicable",
-      "reason_contains": "Art. 2(6)"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art53": {
-      "overall": "not_applicable",
-      "reason_contains": "Art. 2(6)",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 53 GPAI provider obligations do not apply to R&D prototypes"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art54": {
-      "overall": "not_applicable",
-      "reason_contains": "research"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art55": {
-      "overall": "not_applicable",
-      "reason_contains": "research"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art27": {
       "overall": "not_applicable"
@@ -446,7 +445,7 @@
     "art22": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(6)",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 22 authorised representative requirements do not apply to R&D prototypes"
+      "legal_basis": "Art. 2(6): research-only exclusion \u2014 Art. 22 authorised representative requirements do not apply to R&D prototypes"
     },
     "art24": {
       "overall": "not_applicable",
@@ -454,7 +453,7 @@
     },
     "art25": {
       "overall": "not_applicable",
-      "legal_basis": "Art. 2(6): research-only exclusion — Art. 25 responsibilities along the AI value chain do not apply to R&D prototypes"
+      "legal_basis": "Art. 2(6): research-only exclusion \u2014 Art. 25 responsibilities along the AI value chain do not apply to R&D prototypes"
     },
     "art8": {
       "overall": "not_applicable",
@@ -465,7 +464,8 @@
       "legal_basis": "Art. 2(6): research-only AI excluded from Art. 23 importer obligations"
     },
     "art41": {
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art60": {
       "overall": "not_applicable"
@@ -483,14 +483,17 @@
       "overall": "not_applicable"
     },
     "art91": {
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art92": {
       "note": "Evaluation cooperation readiness not determined",
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art111": {
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     }
   }
 }

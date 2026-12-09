@@ -152,6 +152,32 @@ def _load_module(article_dir_name: str):
     return mod.create_module()
 
 
+# Art. 2(12): the exclusion is established only when every blocker is answered no — art6.is_high_risk, the ten Art. 5
+# practices and the six Art. 50 fields (engine R2-4 XD-010, founder D-026, 2026-12-08).
+OSS_BLOCKERS_NO = {
+    "art6": {"is_high_risk": False},
+    "art5": {k: False for k in (
+        "has_subliminal_manipulation", "has_exploitation_of_vulnerabilities", "has_ncii_generation",
+        "has_csam_generation", "has_social_scoring", "has_predictive_policing", "has_facial_recognition_scraping",
+        "has_emotion_recognition_workplace", "has_biometric_categorization", "has_real_time_biometric_id",
+    )},
+    "art50": {k: False for k in (
+        "is_chatbot_or_interactive_ai", "is_generating_synthetic_content", "is_emotion_recognition_system",
+        "is_biometric_categorization_system", "is_deep_fake_system", "publishes_public_interest_text",
+    )},
+}
+
+
+def answer_oss_blockers_no(compliance_answers: dict) -> dict:
+    """Answer every Art. 2(12) blocker no (merged into the given answers, returned for convenience)."""
+    for article, fields in OSS_BLOCKERS_NO.items():
+        section = compliance_answers.get(article)
+        if not isinstance(section, dict):
+            section = compliance_answers[article] = {}
+        section.update(fields)
+    return compliance_answers
+
+
 def _ctx_with(article_key: str, answers: dict):
     """Return a ProjectContext with specific compliance answers for one article."""
     from core.context import ProjectContext

@@ -95,7 +95,9 @@ class Art25Module(BaseArticleModule):
                 obligation_id="ART25-CLS-1",
                 file_path="project-wide",
                 line_number=None,
-                level=ComplianceLevel.COMPLIANT,
+                # Art. 25(1) applies "in any of the following circumstances"; without one it does not apply, so the
+                # status is not applicable, not compliant (engine R2-4 C11, founder D-026, 2026-12-08).
+                level=ComplianceLevel.NOT_APPLICABLE,
                 confidence=Confidence.MEDIUM,
                 description=(
                     "No rebranding, substantial modification, or intended purpose change detected. "
@@ -151,8 +153,43 @@ class Art25Module(BaseArticleModule):
         ))
 
         # ── ART25-CLS-3: Product manufacturer = provider (Annex I safety component) ──
-        # Classification rule with context_skip_field: is_safety_component_annex_i
-        if is_safety_component_annex_i is False:
+        # Classification rule with context_skip_field: is_safety_component_annex_i. Art. 25(3) also needs circumstance
+        # (a) or (b) (under the product manufacturer's name or trademark): a connected scan carries the dashboard's
+        # conclusion in considered_provider_art25_3 (engine R2-4 C12, Q-054, founder D-026, 2026-12-08).
+        considered_provider_art25_3 = answers.get("considered_provider_art25_3")
+        if considered_provider_art25_3 is False:
+            findings.append(Finding(
+                obligation_id="ART25-CLS-3",
+                file_path="project-wide",
+                line_number=None,
+                level=ComplianceLevel.NOT_APPLICABLE,
+                confidence=Confidence.HIGH,
+                description=(
+                    "The profile does not establish that this organisation is the manufacturer of a product covered by "
+                    "Section A of Annex I whose high-risk AI system safety component is placed on the market together "
+                    "with the product, or put into service after the product has been placed on the market, under its "
+                    "name or trademark. Art. 25(3) product manufacturer classification does not apply."
+                ),
+                gap_type=GapType.PROCESS,
+                is_informational=True,
+            ))
+        elif considered_provider_art25_3 is True:
+            findings.append(Finding(
+                obligation_id="ART25-CLS-3",
+                file_path="project-wide",
+                line_number=None,
+                level=ComplianceLevel.PARTIAL,
+                confidence=Confidence.HIGH,
+                description=(
+                    "The profile states that the high-risk AI system is a safety component of a product covered by "
+                    "Section A of Annex I and goes out under this product manufacturer's name or trademark. Under Art. "
+                    "25(3), the product manufacturer SHALL be considered the provider and is subject to the "
+                    "obligations under Art. 16."
+                ),
+                gap_type=GapType.PROCESS,
+                is_informational=True,
+            ))
+        elif is_safety_component_annex_i is False:
             findings.append(Finding(
                 obligation_id="ART25-CLS-3",
                 file_path="project-wide",
@@ -252,6 +289,7 @@ class Art25Module(BaseArticleModule):
                 "gap_obligation_ids": [f.obligation_id for f in gap_findings],
             }
 
+        findings = self._apply_record_gates(ctx, findings)
         findings = self._cap_findings(findings)
 
         return ScanResult(

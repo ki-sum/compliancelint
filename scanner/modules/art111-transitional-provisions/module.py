@@ -17,14 +17,14 @@ entirely the AI's responsibility.
 
 Boundary cases:
   - OBL-1 has context_skip_field "is_annex_x_legacy_system". When false,
-    obligation is NOT_APPLICABLE (handled by obligation engine).
+    obligation is NOT_APPLICABLE (BaseArticleModule._apply_record_gates).
   - All obligations are partially automatable — AI can check for documentation
     and timeline tracking, but actual compliance requires human judgment.
 """
 
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 # Add core to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -43,6 +43,11 @@ _CH3 = chapter_iii_dates()
 _CUT_OFF = (f"the date Chapter III applies to them ({long_date(_CH3['annex_iii'])} for Annex III "
             f"systems, {long_date(_CH3['annex_i'])} for Annex I systems)")
 _ART111_4_DEADLINE = long_date(milestone_date("Art. 111(4)"))
+
+
+def _today() -> date:
+    """Current UTC date — module-level so tests can pin it."""
+    return datetime.now(timezone.utc).date()
 
 
 class Art111Module(BaseArticleModule):
@@ -93,7 +98,7 @@ class Art111Module(BaseArticleModule):
         gpai_timeline_evidence = answers.get("gpai_timeline_evidence", "")
 
         # ── ART111-OBL-1: Annex X legacy system transition plan ──
-        # Conditional on is_annex_x_legacy_system (handled by obligation engine gap_findings).
+        # Conditional on is_annex_x_legacy_system (BaseArticleModule._apply_record_gates).
         findings.append(self._finding_from_answer(
             obligation_id="ART111-OBL-1",
             answer=has_transition_plan,
@@ -184,22 +189,24 @@ class Art111Module(BaseArticleModule):
         # ── ART111-OBL-4: Art. 50(2) transitional deadline (informational) ──
         # Founder decision 2026-10-03: handled as from 2 December 2026, when the
         # transitional period is spent; Art. 50(2) itself is evaluated by ART50-OBL-2.
-        findings.append(Finding(
-            obligation_id="ART111-OBL-4",
-            file_path="project-wide",
-            line_number=None,
-            level=ComplianceLevel.NOT_APPLICABLE,
-            confidence=Confidence.HIGH,
-            description=(
-                "Art. 111(4) gives providers of AI systems, including general-purpose AI "
-                "systems, generating synthetic audio, image, video or text content that "
-                "were placed on the market before 2 August 2026 until "
-                f"{_ART111_4_DEADLINE} to comply with Art. 50(2). Compliance with "
-                "Art. 50(2) is assessed under ART50-OBL-2."
-            ),
-            gap_type=GapType.PROCESS,
-            is_informational=True,
-        ))
+        # Before that date the obligation engine decides it from its skip field (engine R2-4 XD-501, 2026-12-08).
+        if _today() >= date.fromisoformat(milestone_date("Art. 111(4)")):
+            findings.append(Finding(
+                obligation_id="ART111-OBL-4",
+                file_path="project-wide",
+                line_number=None,
+                level=ComplianceLevel.NOT_APPLICABLE,
+                confidence=Confidence.HIGH,
+                description=(
+                    "Art. 111(4) gives providers of AI systems, including general-purpose AI "
+                    "systems, generating synthetic audio, image, video or text content that "
+                    "were placed on the market before 2 August 2026 until "
+                    f"{_ART111_4_DEADLINE} to comply with Art. 50(2). Compliance with "
+                    "Art. 50(2) is assessed under ART50-OBL-2."
+                ),
+                gap_type=GapType.PROCESS,
+                is_informational=True,
+            ))
 
         details = {
             "has_transition_plan": has_transition_plan,
@@ -238,6 +245,7 @@ class Art111Module(BaseArticleModule):
                 "gap_obligation_ids": [f.obligation_id for f in gap_findings],
             }
 
+        findings = self._apply_record_gates(ctx, findings)
         findings = self._cap_findings(findings)
 
         return ScanResult(

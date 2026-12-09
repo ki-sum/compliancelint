@@ -131,8 +131,9 @@ class TestArt43ConditionalObligations:
         assert len(obl) > 0
         assert obl[0].level == ComplianceLevel.UNABLE_TO_DETERMINE
 
-    def test_obl3_not_applicable_when_not_annex_i(self, art43_module, tmp_path):
-        """OBL-3 → NOT_APPLICABLE when is_annex_i_product=False."""
+    def test_obl3_stays_conditional_when_the_art6_1_route_is_answered_no(self, art43_module, tmp_path):
+        """OBL-3 stays conditional when is_annex_i_product=False: that answer is the Art. 6(1) route, which does not
+        say the system is outside the Section A legislation (engine R2-4 XD-301, founder D-026, 2026-12-08)."""
         ctx = _ctx_with("art43", {
             "has_internal_control_assessment": True,
             "has_change_management_procedures": True,
@@ -142,7 +143,8 @@ class TestArt43ConditionalObligations:
         result = art43_module.scan(str(tmp_path))
         obl = _find(result, "ART43-OBL-3")
         assert len(obl) > 0
-        assert obl[0].level == ComplianceLevel.NOT_APPLICABLE
+        assert obl[0].level == ComplianceLevel.UNABLE_TO_DETERMINE
+        assert "[CONDITIONAL]" in obl[0].description
 
 
 # ── Structural tests ──

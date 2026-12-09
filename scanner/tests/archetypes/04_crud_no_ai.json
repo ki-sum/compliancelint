@@ -310,66 +310,66 @@
     "art4": {
       "overall": "not_applicable",
       "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — Art. 4 AI literacy only applies to AI systems"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 Art. 4 AI literacy only applies to AI systems"
     },
     "art5": {
       "overall": "not_applicable",
       "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — EU AI Act applies only to AI systems as defined in Art. 3(1)"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 EU AI Act applies only to AI systems as defined in Art. 3(1)"
     },
     "art6": {
       "overall": "not_applicable",
       "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — risk classification under Art. 6 only applies to AI systems"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 risk classification under Art. 6 only applies to AI systems"
     },
     "art9": {
       "overall": "not_applicable",
       "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — Art. 9 risk management only applies to AI systems"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 Art. 9 risk management only applies to AI systems"
     },
     "art10": {
       "overall": "not_applicable",
       "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — Art. 10 data governance only applies to AI systems"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 Art. 10 data governance only applies to AI systems"
     },
     "art11": {
       "overall": "not_applicable",
       "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — Art. 11 technical documentation only applies to AI systems"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 Art. 11 technical documentation only applies to AI systems"
     },
     "art12": {
       "overall": "not_applicable",
       "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — Art. 12 record-keeping only applies to AI systems"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 Art. 12 record-keeping only applies to AI systems"
     },
     "art13": {
       "overall": "not_applicable",
       "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — Art. 13 transparency only applies to AI systems"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 Art. 13 transparency only applies to AI systems"
     },
     "art14": {
       "overall": "not_applicable",
       "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — Art. 14 human oversight only applies to AI systems"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 Art. 14 human oversight only applies to AI systems"
     },
     "art15": {
       "overall": "not_applicable",
       "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — Art. 15 accuracy/robustness only applies to AI systems"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 Art. 15 accuracy/robustness only applies to AI systems"
     },
     "art50": {
       "overall": "not_applicable",
       "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — Art. 50 transparency obligations only apply to AI systems"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 Art. 50 transparency obligations only apply to AI systems"
     },
     "art17": {
       "overall": "not_applicable",
       "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — Art. 17 quality management only applies to AI systems"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 Art. 17 quality management only applies to AI systems"
     },
     "art26": {
       "overall": "not_applicable",
-      "legal_basis": "Art. 26: not an AI system — deployer obligations do not apply"
+      "legal_basis": "Art. 26: not an AI system \u2014 deployer obligations do not apply"
     },
     "art43": {
       "overall": "not_applicable"
@@ -384,21 +384,20 @@
       "overall": "not_applicable"
     },
     "art51": {
-      "overall": "not_applicable",
-      "reason_contains": "Art. 3(1)"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art53": {
-      "overall": "not_applicable",
-      "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — Art. 53 GPAI provider obligations only apply to AI systems"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art54": {
-      "overall": "not_applicable",
-      "reason_contains": "not an AI"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art55": {
-      "overall": "not_applicable",
-      "reason_contains": "not an AI"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art27": {
       "overall": "not_applicable"
@@ -435,7 +434,7 @@
     "art22": {
       "overall": "not_applicable",
       "reason_contains": "Art. 3(1)",
-      "legal_basis": "Art. 3(1): project is not an AI system — Art. 22 authorised representative requirements only apply to AI systems"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 Art. 22 authorised representative requirements only apply to AI systems"
     },
     "art24": {
       "overall": "not_applicable",
@@ -443,7 +442,7 @@
     },
     "art25": {
       "overall": "not_applicable",
-      "legal_basis": "Art. 3(1): project is not an AI system — Art. 25 responsibilities along the AI value chain only apply to AI systems"
+      "legal_basis": "Art. 3(1): project is not an AI system \u2014 Art. 25 responsibilities along the AI value chain only apply to AI systems"
     },
     "art8": {
       "overall": "not_applicable",
@@ -454,7 +453,8 @@
       "legal_basis": "Art. 3(1): project is not an AI system"
     },
     "art41": {
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art60": {
       "overall": "not_applicable"
@@ -472,14 +472,17 @@
       "overall": "not_applicable"
     },
     "art91": {
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art92": {
       "note": "Evaluation cooperation readiness not determined",
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art111": {
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     }
   }
 }

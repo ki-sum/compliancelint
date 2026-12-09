@@ -93,11 +93,11 @@
         "level": "partial"
       },
       "scope_limitation": "Only applies where a product contains an AI system subject to both AI Act and Annex I Union harmonisation legislation",
-      "context_skip_field": "is_annex_i_product",
       "cross_references": [
         "Annex I Section A"
       ],
-      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): The second sentence of Art. 8(2) ('shall have a choice of integrating') grants an option; the atom no longer states it as a SHALL duty."
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): The second sentence of Art. 8(2) ('shall have a choice of integrating') grants an option; the atom no longer states it as a SHALL duty.",
+      "_context_skip_note": "2026-12-08 (engine M-Core R2 review XD-150 / XD-301, founder D-026): context_skip_field is_annex_i_product removed. That answer is the Art. 6(1) route (product or safety component AND third-party conformity assessment); a No to it does not say that the product is outside the Union harmonisation legislation listed in Section A of Annex I, so the record stays conditional until that is established."
     }
   ],
   "summary": {

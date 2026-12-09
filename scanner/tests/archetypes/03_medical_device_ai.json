@@ -419,7 +419,8 @@
       "legal_basis": "Art. 53(1): all compliance_answers fields are null \u2014 cannot determine GPAI provider obligation compliance without evidence"
     },
     "art54": {
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "Art. 54(1), (2), (4), (6) address the model's provider (not a model here); Art. 54(3) / (5) bind an authorised representative under another provider's mandate and stay to check while is_authorised_representative is unanswered (engine R2-4 XD-005 / XD-006, founder D-026, 2026-12-08)"
     },
     "art55": {
       "overall": "not_applicable"
@@ -493,11 +494,13 @@
       "overall": "unable_to_determine"
     },
     "art91": {
-      "overall": "unable_to_determine"
+      "overall": "not_applicable",
+      "legal_basis": "art51.is_gpai_model=false: this organisation is not the provider of a general-purpose AI model, so the model provider's record goes (engine R2-4 XD-004, founder D-026, 2026-12-08)"
     },
     "art92": {
       "note": "Evaluation cooperation readiness not determined",
-      "overall": "unable_to_determine"
+      "overall": "not_applicable",
+      "legal_basis": "art51.is_gpai_model=false: this organisation is not the provider of a general-purpose AI model, so the model provider's record goes (engine R2-4 XD-004, founder D-026, 2026-12-08)"
     },
     "art111": {
       "overall": "unable_to_determine",

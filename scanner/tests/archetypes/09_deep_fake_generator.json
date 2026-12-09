@@ -380,7 +380,7 @@
     },
     "art49": {
       "overall": "not_applicable",
-      "legal_basis": "Art. 49 applies only to high-risk AI systems; risk_classification='not high-risk' with medium confidence"
+      "legal_basis": "Art. 49(1) and (3) apply only to high-risk AI systems and are not applicable for risk_classification='not high-risk' (medium or high confidence); ART49-OBL-2 (Art. 49(2), a provider relying on Art. 6(3)) stays conditional while claims_art6_3_exception is unanswered \u2014 a conditional record does not decide the article's overall level (engine R2-4 C5, founder D-026, 2026-12-08)"
     },
     "art51": {
       "overall": "not_applicable"
@@ -390,7 +390,8 @@
       "legal_basis": "Art. 53(1): all compliance_answers fields are null \u2014 cannot determine GPAI provider obligation compliance without evidence"
     },
     "art54": {
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "Art. 54(1), (2), (4), (6) address the model's provider (not a model here); Art. 54(3) / (5) bind an authorised representative under another provider's mandate and stay to check while is_authorised_representative is unanswered (engine R2-4 XD-005 / XD-006, founder D-026, 2026-12-08)"
     },
     "art55": {
       "overall": "not_applicable"
@@ -437,7 +438,7 @@
     },
     "art25": {
       "overall": "not_applicable",
-      "legal_basis": "Art. 25 applies only to high-risk AI systems under Art. 6; deep fake generator is not high-risk (is_high_risk=false) \u2014 Art. 25 value chain responsibilities do not apply"
+      "legal_basis": "The Art. 25 records about high-risk systems are not applicable for the not-high-risk class; ART25-CLS-1 (Art. 25(1)(c), a system 'which has not been classified as high-risk' made high-risk by a change of purpose) stays to check while has_rebranding_or_modification is unanswered and does not decide the overall level (engine R2-4 C6, founder D-026, 2026-12-08)"
     },
     "art8": {
       "overall": "not_applicable",
@@ -463,14 +464,17 @@
       "overall": "unable_to_determine"
     },
     "art82": {
-      "overall": "unable_to_determine"
+      "overall": "not_applicable",
+      "legal_basis": "Art. 82(1) concerns a high-risk AI system that complies with the Regulation and nevertheless presents a risk; risk_classification='not high-risk' (medium or high confidence) (engine R2-4 C3, D-026)"
     },
     "art91": {
-      "overall": "unable_to_determine"
+      "overall": "not_applicable",
+      "legal_basis": "art51.is_gpai_model=false: this organisation is not the provider of a general-purpose AI model, so the model provider's record goes (engine R2-4 XD-004, founder D-026, 2026-12-08)"
     },
     "art92": {
       "note": "Evaluation cooperation readiness not determined",
-      "overall": "unable_to_determine"
+      "overall": "not_applicable",
+      "legal_basis": "art51.is_gpai_model=false: this organisation is not the provider of a general-purpose AI model, so the model provider's record goes (engine R2-4 XD-004, founder D-026, 2026-12-08)"
     },
     "art111": {
       "overall": "unable_to_determine",

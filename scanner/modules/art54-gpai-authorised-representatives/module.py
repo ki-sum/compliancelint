@@ -94,8 +94,10 @@ class Art54Module(BaseArticleModule):
 
         # Determine if open-source exception applies (Art. 54(6)):
         # Entire article exempt for open-source GPAI without systemic risk
+        # The systemic-risk question answered no — an unanswered one keeps the article to check (engine R2-4 XD-400,
+        # founder D-026, 2026-12-08).
         open_source_exception_applies = (
-            is_open_source_gpai is True and has_systemic_risk is not True
+            is_open_source_gpai is True and has_systemic_risk is False
         )
 
         # Check if third-country obligations apply
@@ -274,6 +276,15 @@ class Art54Module(BaseArticleModule):
                 gap_type=GapType.PROCESS,
             ))
 
+        # Art. 54(6): "The obligation set out in this Article shall not apply to providers of general-purpose AI models
+        # that are released under a free and open-source licence ..." — 54(2) and (4) too (engine R2-4 XD-401).
+        if open_source_exception_applies:
+            findings = self._set_not_applicable(
+                findings, ("ART54-OBL-2", "ART54-OBL-4"),
+                "Open-source GPAI model without systemic risk — Art. 54 obligations are exempted per Art. 54(6) "
+                "open-source exception.",
+            )
+
         # ── ART54-EXC-6: Open-source exception ──
         # Exception type — custom Finding, informational.
         if is_open_source_gpai is True:
@@ -365,6 +376,7 @@ class Art54Module(BaseArticleModule):
                 "gap_obligation_ids": [f.obligation_id for f in gap_findings],
             }
 
+        findings = self._apply_record_gates(ctx, findings)
         findings = self._cap_findings(findings)
 
         return ScanResult(

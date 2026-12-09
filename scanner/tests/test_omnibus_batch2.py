@@ -250,7 +250,9 @@ def test_art43_not_annex_i_keeps_annex_iii_routes(art43_module, tmp_path):
         "is_annex_i_product": False}))
     result = art43_module.scan(str(tmp_path))
     assert _find(result, "ART43-OBL-2")[0].level == ComplianceLevel.NON_COMPLIANT
-    assert _find(result, "ART43-OBL-3")[0].level == ComplianceLevel.NOT_APPLICABLE
+    # The Art. 6(1) route answered no does not say the product is outside the Section A legislation: Art. 43(3) stays
+    # conditional (engine R2-4 XD-301, founder D-026, 2026-12-08).
+    assert _find(result, "ART43-OBL-3")[0].level == ComplianceLevel.UNABLE_TO_DETERMINE
 
 
 def test_art43_annex_i_unknown_keeps_internal_control_finding(art43_module, tmp_path):

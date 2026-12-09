@@ -93,7 +93,7 @@ class Art52Module(BaseArticleModule):
         # ── ART52-OBL-1: Commission notification within 2 weeks ──
         # Art. 52(1): Provider SHALL notify Commission without delay and within
         # 2 weeks after systemic risk threshold is met.
-        # Conditional on is_gpai_with_systemic_risk (handled by obligation engine).
+        # Conditional on is_gpai_with_systemic_risk (BaseArticleModule._apply_record_gates).
         findings.append(self._finding_from_answer(
             obligation_id="ART52-OBL-1",
             answer=has_commission_notification,
@@ -220,6 +220,7 @@ class Art52Module(BaseArticleModule):
                 "gap_obligation_ids": [f.obligation_id for f in gap_findings],
             }
 
+        findings = self._apply_record_gates(ctx, findings)
         findings = self._cap_findings(findings)
 
         return ScanResult(

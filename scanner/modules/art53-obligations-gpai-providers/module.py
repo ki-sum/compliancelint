@@ -107,8 +107,10 @@ class Art53Module(BaseArticleModule):
         # Exception exempts OBL-1a and OBL-1b ONLY when:
         # 1. Model is open-source GPAI (free licence, params/weights public)
         # 2. Model does NOT have systemic risk
+        # 3. The systemic-risk question answered no — an unanswered one keeps 53(1)(a) and (b) to check (engine R2-4
+        #    XD-400, founder D-026, 2026-12-08).
         open_source_exception_applies = (
-            is_open_source_gpai is True and has_systemic_risk is not True
+            is_open_source_gpai is True and has_systemic_risk is False
         )
 
         # ── ART53-OBL-1a: Technical documentation (Annex XI) ──
@@ -358,6 +360,7 @@ class Art53Module(BaseArticleModule):
                 "gap_obligation_ids": [f.obligation_id for f in gap_findings],
             }
 
+        findings = self._apply_record_gates(ctx, findings)
         findings = self._cap_findings(findings)
 
         return ScanResult(

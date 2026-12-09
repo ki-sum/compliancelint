@@ -173,16 +173,10 @@ class Art43Module(BaseArticleModule):
         }
 
         # ── Obligation Engine: enrich findings + identify gaps ──
-        # Art. 43(1) concerns "high-risk AI systems listed in point 1 of Annex III" (acceptance round 2, 2026-10-09;
-        # o3 Prompt G item C3). The point comes from art6.annex_iii_categories ("1(a)", "5(b)" …). An Annex I product
-        # (is_annex_i_product True) already has OBL-1 not applicable under Art. 43(3) with that reason.
-        categories = [str(c).strip() for c in (ctx.get_article_answers("art6") or {}).get("annex_iii_categories") or []]
-        if is_annex_i_product is not True and categories and not any(c.startswith("1") for c in categories):
-            findings = self._set_not_applicable(
-                findings, ("ART43-OBL-1",),
-                "Not applicable: Article 43(1) concerns high-risk AI systems listed in point 1 of Annex III; the "
-                f"answers place the system in Annex III point(s) {', '.join(categories)}, not point 1.",
-            )
+        # Art. 43(1) concerns "high-risk AI systems listed in point 1 of Annex III" and 43(2) points 2 to 8 (acceptance
+        # round 2, 2026-10-09; o3 Prompt G item C3): BaseArticleModule._record_exclusions reads the points of
+        # art6.annex_iii_categories ("1(a)", "5(b)" …) and concludes nothing from an item it cannot read (engine R2-4
+        # XD-304, C13; founder D-026, 2026-12-08).
 
         obligations = self._load_obligations()
         if obligations:
@@ -197,6 +191,7 @@ class Art43Module(BaseArticleModule):
                 "gap_obligation_ids": [f.obligation_id for f in gap_findings],
             }
 
+        findings = self._apply_record_gates(ctx, findings)
         findings = self._cap_findings(findings)
 
         return ScanResult(

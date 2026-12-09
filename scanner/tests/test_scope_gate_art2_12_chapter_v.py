@@ -7,9 +7,11 @@ Legal review of the scope reasons (2026-10-08):
   the exclusion does not apply at all. Chapter V concerns general-purpose AI MODELS and is assessed by its own gates.
 - Chapter V: "not a general-purpose AI model" (art51.is_gpai_model = false) gates the chapter; "not a GPAI provider"
   (_scope.is_gpai_provider = false) gates the provider duties only. Art. 54 binds the authorised representative for
-  another (third-country) provider's model (founder 2026-10-09): "not a GPAI model" hides it unless the answers say
-  this organisation IS such a representative; "not a GPAI provider" hides it only when they say it is not one
-  (_scope.is_authorised_representative) — the same rule as the dashboard's applicability engine.
+  another (third-country) provider's model: its 54(3) / (5) follow _scope.is_authorised_representative alone and stay
+  to check while it is unanswered (engine R2-4 XD-005, XD-006, founder D-026, 2026-12-08, replacing the founder rule
+  of 2026-10-09).
+- Since D-026 the Art. 2(12) exclusion is established only when every blocker is answered no (engine R2-4 XD-010), and
+  Art. 4 is scanned while the general-purpose AI model question is open, for its Art. 4a(2) record (C1).
 """
 import os
 import sys
@@ -72,19 +74,54 @@ def _scan(art: int, answers: dict, tmp_path, risk: str = "minimal-risk"):
         BaseArticleModule.set_context(None)
 
 
+ART5_NONE = {k: False for k in (
+    "has_subliminal_manipulation", "has_exploitation_of_vulnerabilities", "has_ncii_generation", "has_csam_generation",
+    "has_social_scoring", "has_predictive_policing", "has_facial_recognition_scraping",
+    "has_emotion_recognition_workplace", "has_biometric_categorization", "has_real_time_biometric_id",
+)}
+ART50_NONE = {k: False for k in (
+    "is_chatbot_or_interactive_ai", "is_generating_synthetic_content", "is_emotion_recognition_system",
+    "is_biometric_categorization_system", "is_deep_fake_system", "publishes_public_interest_text",
+)}
+
+
 def _oss(**extra):
-    return {"_scope": {"is_open_source": True, "open_source_license": "MIT"}, **extra}
+    """An open-source system with every Art. 2(12) blocker answered no; `extra` sections are merged in."""
+    answers = {
+        "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+        "art5": dict(ART5_NONE), "art50": dict(ART50_NONE), "art6": {"is_high_risk": False},
+    }
+    for key, section in extra.items():
+        answers.setdefault(key, {}).update(section)
+    return answers
 
 
 # ── Art. 2(12) ──
 
-@pytest.mark.parametrize("art", [4, 5, 9, 50])
+@pytest.mark.parametrize("art", [5, 9, 50])
 def test_open_source_excludes_the_ai_system_including_art_4_5_50(art, tmp_path):
     result = _scan(art, _oss(), tmp_path)
     assert result.overall_level == NA
     assert "[Art. 2(12)]" in result.findings[0].description
     assert OSS_REASON in result.findings[0].description
     assert "Title III" not in result.findings[0].description
+
+
+def test_open_source_excludes_art_4(tmp_path):
+    # Without a general-purpose AI model the whole article goes ...
+    no_model = _oss(art51={"is_gpai_model": False}, _scope={"is_gpai_provider": False})
+    result = _scan(4, no_model, tmp_path)
+    assert result.overall_level == NA and "[Art. 2(12)]" in result.findings[0].description
+    # ... with the model question open, Art. 4 is scanned for Art. 4a(2) and ART04-OBL-1 goes with the Art. 2(12) reason.
+    result = _scan(4, _oss(), tmp_path)
+    obl1 = next(f for f in result.findings if f.obligation_id == "ART04-OBL-1")
+    assert obl1.level == NA and OSS_REASON in obl1.description
+
+
+@pytest.mark.parametrize("field", ["is_deep_fake_system", "publishes_public_interest_text"])
+def test_open_source_with_an_art50_case_unanswered_is_not_excluded(field, tmp_path):
+    result = _scan(5, _oss(art50={field: None}), tmp_path)
+    assert result.overall_level != NA
 
 
 def test_open_source_does_not_decide_chapter_v(tmp_path):
@@ -95,8 +132,8 @@ def test_open_source_does_not_decide_chapter_v(tmp_path):
 
 @pytest.mark.parametrize("risk", ["high-risk", "likely high-risk", "prohibited", "limited-risk"])
 def test_open_source_with_a_contradicting_risk_class_is_not_excluded(risk, tmp_path):
-    # Art. 4 applies to every AI system in scope — it must be scanned.
-    assert _scan(4, _oss(), tmp_path, risk=risk).overall_level != NA, risk
+    # Art. 5 applies to every AI system in scope — it must be scanned.
+    assert _scan(5, _oss(), tmp_path, risk=risk).overall_level != NA, risk
     # Art. 9 may still be not applicable for a limited-risk system (high-risk-only gate), but never via Art. 2(12).
     result = _scan(9, _oss(), tmp_path, risk=risk)
     assert result.overall_level != NA or "[Art. 2(12)]" not in result.findings[0].description, risk
@@ -112,7 +149,7 @@ def test_open_source_with_a_contradicting_risk_class_is_not_excluded(risk, tmp_p
     {"art6": {"is_high_risk": True}},
 ])
 def test_open_source_with_an_art5_art50_or_high_risk_answer_is_not_excluded(answers, tmp_path):
-    for art in (4, 5, 50):
+    for art in (5, 50):
         result = _scan(art, _oss(**{k: dict(v) for k, v in answers.items()}), tmp_path)
         assert result.overall_level != NA or "[Art. 2(12)]" not in result.findings[0].description, (art, answers)
 
@@ -125,30 +162,48 @@ def test_open_source_with_an_art5_art50_or_high_risk_answer_is_not_excluded(answ
     {"art6": {"annex_i_product_type": "Medical device"}},
 ])
 def test_open_source_attestation_stands_against_raw_annex_answers(answers, tmp_path):
-    result = _scan(4, _oss(**{k: dict(v) for k, v in answers.items()}), tmp_path)
+    # With art6.is_high_risk answered false (the established profile), the raw annex answers do not contradict it.
+    result = _scan(5, _oss(**{k: dict(v) for k, v in answers.items()}), tmp_path)
     assert result.overall_level == NA
     assert "[Art. 2(12)]" in result.findings[0].description
 
 
 # ── Chapter V ──
 
-@pytest.mark.parametrize("art", [51, 52, 53, 54, 55])
+@pytest.mark.parametrize("art", [51, 52, 53, 55])
 def test_not_a_gpai_model_gates_the_whole_chapter(art, tmp_path):
     result = _scan(art, {"art51": {"is_gpai_model": False}}, tmp_path)
     assert result.overall_level == NA
-    d = result.findings[0].description
-    if art == 54:
-        assert "the model assessed in this project is not a general-purpose AI model within Article 3(63)" in d
-        assert "under Article 54" in d
-    else:
-        assert "not a general-purpose AI model within Article 3(63)" in d
+    assert "not a general-purpose AI model within Article 3(63)" in result.findings[0].description
 
 
-@pytest.mark.parametrize("art", [51, 52, 53, 55])
+def test_not_a_gpai_model_keeps_art54_3_and_5_while_the_representative_question_is_unanswered(tmp_path):
+    # Art. 54(3) / (5) bind the authorised representative under ANOTHER provider's mandate (engine R2-4 XD-006).
+    result = _scan(54, {"art51": {"is_gpai_model": False}}, tmp_path)
+    levels = {f.obligation_id: f.level for f in result.findings}
+    assert levels["ART54-OBL-3"] != NA and levels["ART54-OBL-5"] != NA
+    assert levels["ART54-OBL-1"] == NA and levels["ART54-OBL-2"] == NA  # the provider's duties (XD-005)
+
+
+@pytest.mark.parametrize("art", [53, 55])
 def test_not_a_gpai_provider_gates_the_provider_articles(art, tmp_path):
     result = _scan(art, {"_scope": {"is_gpai_provider": False}}, tmp_path)
     assert result.overall_level == NA
     assert "not a provider within Article 3(3) of a general-purpose AI model within Article 3(63)" in result.findings[0].description
+
+
+# Art. 51 classifies the model and Art. 52(6) lists it, for the model's authorised representative too: they go only when
+# the answers also say this organisation is not an authorised representative (engine R2-4 C8, founder D-026, 2026-12-08).
+@pytest.mark.parametrize("art", [51, 52])
+def test_not_a_gpai_provider_nor_representative_gates_arts_51_and_52(art, tmp_path):
+    result = _scan(art, {"_scope": {"is_gpai_provider": False, "is_authorised_representative": False}}, tmp_path)
+    assert result.overall_level == NA
+    assert "not a provider within Article 3(3) of a general-purpose AI model within Article 3(63)" in result.findings[0].description
+
+
+@pytest.mark.parametrize("art", [51, 52])
+def test_not_a_gpai_provider_keeps_arts_51_and_52_while_the_representative_question_is_open(art, tmp_path):
+    assert _scan(art, {"_scope": {"is_gpai_provider": False}}, tmp_path).overall_level != NA
 
 
 def test_not_a_gpai_provider_keeps_art54_while_the_representative_question_is_unanswered(tmp_path):
@@ -173,7 +228,7 @@ def test_not_a_gpai_model_keeps_art54_for_an_authorised_representative(tmp_path)
     assert result.overall_level != NA
 
 
-def test_not_a_gpai_model_art54_reason_names_the_representative_question(tmp_path):
-    result = _scan(54, {"art51": {"is_gpai_model": False}}, tmp_path)
+def test_not_a_gpai_model_and_not_a_representative_gates_art54(tmp_path):
+    result = _scan(54, {"art51": {"is_gpai_model": False}, "_scope": {"is_authorised_representative": False}}, tmp_path)
     assert result.overall_level == NA
-    assert "do not identify this organisation as the authorised representative" in result.findings[0].description
+    assert "not the authorised representative of a provider established in a third country" in result.findings[0].description

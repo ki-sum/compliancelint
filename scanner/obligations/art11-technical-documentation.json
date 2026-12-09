@@ -298,8 +298,6 @@
       "modality": "shall",
       "addressee": "provider",
       "scope_limitation": "Only applies to products covered by Union harmonisation legislation (Annex I, Section A)",
-      "context_skip_field": "is_annex_i_product",
-      "context_skip_value": false,
       "decomposed_atoms": [
         {
           "atom": "single_documentation_set",
@@ -309,7 +307,8 @@
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "_context_skip_note": "2026-12-08 (engine M-Core R2 review XD-150 / XD-301, founder D-026): context_skip_field is_annex_i_product removed. That answer is the Art. 6(1) route (product or safety component AND third-party conformity assessment); a No to it does not say that the product is outside the Union harmonisation legislation listed in Section A of Annex I, so the record stays conditional until that is established."
     },
     {
       "id": "ART11-EMP-3",

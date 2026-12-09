@@ -21,6 +21,7 @@ sys.path.insert(0, SCANNER_ROOT)
 
 from core.protocol import BaseArticleModule, ComplianceLevel
 from core.context import ProjectContext
+from conftest import OSS_BLOCKERS_NO
 
 
 def _load_module(article_dir_name: str):
@@ -141,7 +142,9 @@ class TestE2EJsonParsing:
     def test_scope_gate_via_json(self, tmp_path):
         """Scope gate should work when passed through JSON string."""
         json_str = json.dumps({
-            "_scope": {"is_open_source": True, "open_source_license": "MIT"},
+            "_scope": {"is_open_source": True, "open_source_license": "MIT", "risk_classification": "minimal-risk",
+                       "risk_classification_confidence": "high"},
+            **OSS_BLOCKERS_NO,  # engine R2-4 XD-010: the exclusion needs every blocker answered no
             "art12": {"has_logging": True},
         })
         result = _e2e_scan("art12-record-keeping", json_str, tmp_path)

@@ -81,7 +81,7 @@
       "modality": "shall",
       "addressee": "deployer",
       "scope_limitation": "Only applies to deployers that are public authorities, Union institutions, bodies, offices or agencies, or persons acting on their behalf, and only for high-risk AI systems listed in Annex III, with the exception of those listed in point 2 of Annex III",
-      "context_skip_field": "is_public_authority",
+      "context_skip_field": "is_public_authority_deployer",
       "context_skip_value": false,
       "decomposed_atoms": [
         {
@@ -92,19 +92,40 @@
       ],
       "automation_assessment": {
         "level": "partial"
-      }
+      },
+      "_context_skip_note": "2026-12-08 (engine M-Core R2 review XD-302 / XD-303, Q-053, founder D-026): context_skip_field is_public_authority -> is_public_authority_deployer. Art. 49(3) addresses \"deployers that are public authorities, Union institutions, bodies, offices or agencies or persons acting on their behalf\"; is_public_authority_deployer is the field of ART71-OBL-3 (Art. 71(3), \"the deployer who is, or who acts on behalf of, a public authority\"), which covers both."
+    },
+    {
+      "id": "ART49-OBL-5",
+      "source": "Art. 49(5)",
+      "source_quote": "High-risk AI systems referred to in point 2 of Annex III shall be registered at national level.",
+      "deontic_type": "obligation",
+      "modality": "shall",
+      "addressee": "provider",
+      "scope_limitation": "Only applies to high-risk AI systems referred to in point 2 of Annex III (critical infrastructure); those systems are excepted from registration in the EU database under Article 49(1) and (3)",
+      "decomposed_atoms": [
+        {
+          "atom": "point_2_national_registration",
+          "description": "High-risk AI systems referred to in point 2 of Annex III must be registered at national level",
+          "requirement": "High-risk AI systems referred to in point 2 of Annex III SHALL be registered at national level"
+        }
+      ],
+      "automation_assessment": {
+        "level": "partial"
+      },
+      "_addressee_note": "2026-12-09 (engine R2-4 (d) D2, Q-061, founder D-026): Art. 49(5) does not name who registers; the record is addressed to the provider, who registers the other high-risk AI systems under Art. 49(1)."
     }
   ],
   "summary": {
-    "total_obligations": 3,
-    "obligation_count": 3,
+    "total_obligations": 4,
+    "obligation_count": 4,
     "addressee_breakdown": {
-      "provider": 2,
+      "provider": 3,
       "deployer": 1
     },
     "automation_breakdown": {
       "full": 0,
-      "partial": 3,
+      "partial": 4,
       "manual": 0
     }
   }

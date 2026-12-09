@@ -79,13 +79,14 @@ class TestArt25Cls1:
         assert len(obl) > 0
         assert obl[0].level == ComplianceLevel.PARTIAL
 
-    def test_rebranding_false_gives_compliant(self, art25_module, tmp_path):
-        """has_rebranding_or_modification=False → ART25-CLS-1 COMPLIANT."""
+    def test_rebranding_false_gives_not_applicable(self, art25_module, tmp_path):
+        """has_rebranding_or_modification=False → ART25-CLS-1 NOT_APPLICABLE: Art. 25(1) applies "in any of the
+        following circumstances", none of which is present (engine R2-4 C11, founder D-026, 2026-12-08)."""
         BaseArticleModule.set_context(_full_false_ctx())
         result = art25_module.scan(str(tmp_path))
         obl = _find(result, "ART25-CLS-1")
         assert len(obl) > 0
-        assert obl[0].level == ComplianceLevel.COMPLIANT
+        assert obl[0].level == ComplianceLevel.NOT_APPLICABLE
 
     def test_rebranding_none_gives_utd(self, art25_module, tmp_path):
         """has_rebranding_or_modification=None → ART25-CLS-1 UTD."""

@@ -45,6 +45,9 @@ class Art82Module(BaseArticleModule):
         na = self._scope_gate(ctx, project_path)
         if na:
             return na
+        na = self._high_risk_only_check(ctx, project_path)
+        if na:
+            return na
 
         index = self._build_index(project_path)
         language = self._detect_language(project_path)
@@ -100,6 +103,7 @@ class Art82Module(BaseArticleModule):
                 "gap_obligation_ids": [f.obligation_id for f in gap_findings],
             }
 
+        findings = self._apply_record_gates(ctx, findings)
         findings = self._cap_findings(findings)
 
         return ScanResult(

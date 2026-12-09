@@ -80,14 +80,18 @@ class TestWizardOverridesContract:
         assert compliance_answers["_scope"]["is_distributor"] is False
         assert compliance_answers["art24"]["is_distributor"] is False
 
+    # euEstablished is the organisation's own establishment: it answers Art. 54(1) ("providers established in third
+    # countries") only when the organisation is the model's provider (engine R2-4 Q-048, founder D-026, 2026-12-08).
+    MODEL_PROVIDER = {"isGpai": True, "gpaiRole": "provider"}
+
     def test_wizard_euEstablished_true_sets_is_eu_established_provider(self):
         """Wizard euEstablished=true → art22.is_eu_established_provider=true
-        AND its inverse art54.is_third_country_provider=false."""
+        AND, for the model's provider, its inverse art54.is_third_country_provider=false."""
         compliance_answers = {
             "art22": {"is_eu_established_provider": None},
             "art54": {"is_third_country_provider": None},
         }
-        wizard = {"euEstablished": True}
+        wizard = {"euEstablished": True, **self.MODEL_PROVIDER}
         _apply_wizard_overrides_to_answers(compliance_answers, wizard)
         assert compliance_answers["art22"]["is_eu_established_provider"] is True
         assert compliance_answers["art54"]["is_third_country_provider"] is False
@@ -97,10 +101,16 @@ class TestWizardOverridesContract:
             "art22": {"is_eu_established_provider": None},
             "art54": {"is_third_country_provider": None},
         }
-        wizard = {"euEstablished": False}
+        wizard = {"euEstablished": False, **self.MODEL_PROVIDER}
         _apply_wizard_overrides_to_answers(compliance_answers, wizard)
         assert compliance_answers["art22"]["is_eu_established_provider"] is False
         assert compliance_answers["art54"]["is_third_country_provider"] is True
+
+    def test_wizard_euEstablished_does_not_answer_art54_for_another_providers_model(self):
+        compliance_answers = {"art54": {"is_third_country_provider": None}}
+        _apply_wizard_overrides_to_answers(compliance_answers, {"euEstablished": True, "isGpai": True,
+                                                                "gpaiRole": "authorised_representative"})
+        assert compliance_answers["art54"]["is_third_country_provider"] is None
 
     def test_wizard_null_field_leaves_AI_answer_untouched(self):
         """Wizard didn't answer (null) → AI answer stays.
@@ -173,7 +183,9 @@ class TestWizardOverridesDoNotBreakHybridHuman:
 class TestPhase2cWizardExpansion:
     """§AT.19 Phase 2c (2026-05-13) — 2 new wizard fields added."""
 
-    def test_isGpaiWithSystemicRisk_overrides_scope_and_art52(self):
+    def test_isGpaiWithSystemicRisk_overrides_scope_and_the_articles_that_read_it(self):
+        # Arts. 52(1) / (5), 53(2), 54(6) and 55 read their own article's systemic-risk answer (engine R2-4 Q-051,
+        # Q-059, founder D-026, 2026-12-08).
         compliance_answers = {
             "_scope": {"is_gpai_with_systemic_risk": True},
             "art52": {"is_gpai_with_systemic_risk": True},
@@ -181,6 +193,8 @@ class TestPhase2cWizardExpansion:
         wizard = {"isGpaiWithSystemicRisk": False}
         _apply_wizard_overrides_to_answers(compliance_answers, wizard)
         assert compliance_answers["_scope"]["is_gpai_with_systemic_risk"] is False
+        for article in ("art53", "art54", "art55"):
+            assert compliance_answers[article]["has_systemic_risk"] is False, article
         assert compliance_answers["art52"]["is_gpai_with_systemic_risk"] is False
 
     def test_claimsArt63Exception_overrides_scope_and_art49(self):
@@ -201,56 +215,44 @@ class TestPhase2cWizardExpansion:
 
 
 class TestAnnexIIICategoryDerivations:
-    """§AT.19 Phase 2c — annexIIICategory enum derives _scope.is_biometric_system.
-
-    The user wizard answer "annex_iii_pt1_biometrics" (Annex III §1)
-    structurally implies the system is a biometric system, which gates
-    6 ART12 obligations' NA decisions. Pre-Phase-2c, AI had to guess
-    is_biometric_system — high variance. Now derived from wizard.
+    """Engine R2-4 Q-045 / Q-046 (founder D-026, 2026-12-08): _scope.is_biometric_system means Annex III point 1(a),
+    remote biometric identification, so it follows the use cases (annexIIIUseCases "pt1_a"), not the whole area of
+    point 1; and the Art. 50(3) fields follow the deployer's own Art. 50(3) answer, not the Annex III category (the
+    area covers remote biometric identification, which is neither an emotion recognition nor a biometric
+    categorisation system, and Art. 50(3) also covers such systems outside Annex III).
     """
 
-    def test_annex_iii_pt1_biometrics_sets_is_biometric_system_true(self):
+    def test_point_1_a_use_case_sets_is_biometric_system_true(self):
         compliance_answers = {}
-        wizard = {"annexIIICategory": "annex_iii_pt1_biometrics"}
-        _apply_wizard_overrides_to_answers(compliance_answers, wizard)
+        _apply_wizard_overrides_to_answers(compliance_answers, {"annexIIIUseCases": ["pt1_a"]})
         assert compliance_answers["_scope"]["is_biometric_system"] is True
 
-    def test_other_annex_value_sets_is_biometric_system_false(self):
-        """Picking a non-biometric Annex III category (e.g. recruitment)
-        structurally rules out biometric system."""
+    def test_other_point_1_use_case_sets_is_biometric_system_false(self):
         compliance_answers = {}
-        wizard = {"annexIIICategory": "annex_iii_pt4_employment"}
-        _apply_wizard_overrides_to_answers(compliance_answers, wizard)
+        _apply_wizard_overrides_to_answers(compliance_answers, {"annexIIIUseCases": ["pt1_b"]})
         assert compliance_answers["_scope"]["is_biometric_system"] is False
 
-    def test_not_annex_iii_sets_is_biometric_system_false(self):
+    def test_no_use_case_sets_is_biometric_system_false(self):
         compliance_answers = {}
-        wizard = {"annexIIICategory": "not_annex_iii"}
-        _apply_wizard_overrides_to_answers(compliance_answers, wizard)
+        _apply_wizard_overrides_to_answers(compliance_answers, {"annexIIIUseCases": []})
         assert compliance_answers["_scope"]["is_biometric_system"] is False
 
-    def test_null_annex_leaves_is_biometric_system_untouched(self):
+    def test_the_annex_iii_category_alone_sets_nothing(self):
+        compliance_answers = {"_scope": {"is_biometric_system": True}, "art50": {"is_emotion_recognition_system": True}}
+        _apply_wizard_overrides_to_answers(compliance_answers, {"annexIIICategory": "annex_iii_pt4_employment"})
+        assert compliance_answers["_scope"]["is_biometric_system"] is True
+        assert compliance_answers["art50"]["is_emotion_recognition_system"] is True
+
+    def test_null_use_cases_leave_is_biometric_system_untouched(self):
         compliance_answers = {"_scope": {"is_biometric_system": True}}
-        wizard = {"annexIIICategory": None}
-        _apply_wizard_overrides_to_answers(compliance_answers, wizard)
+        _apply_wizard_overrides_to_answers(compliance_answers, {"annexIIIUseCases": None})
         # null means wizard not answered → AI's prior True stays
         assert compliance_answers["_scope"]["is_biometric_system"] is True
 
-    def test_art50_narrower_booleans_auto_derived_phase2f(self):
-        """§AT.19 Phase 2f: art50.is_emotion_recognition_system +
-        is_biometric_categorization_system NOW auto-derived from
-        annex_iii_pt1_biometrics. Same enum covers all three
-        (remote biometric ID + categorisation + emotion recognition)."""
-        compliance_answers = {"art50": {"is_emotion_recognition_system": None}}
-        wizard = {"annexIIICategory": "annex_iii_pt1_biometrics"}
-        _apply_wizard_overrides_to_answers(compliance_answers, wizard)
-        assert compliance_answers["art50"]["is_emotion_recognition_system"] is True
-        assert compliance_answers["art50"]["is_biometric_categorization_system"] is True
-
-    def test_non_biometric_annex_sets_art50_narrower_to_false(self):
-        compliance_answers = {}
-        wizard = {"annexIIICategory": "annex_iii_pt4_employment"}
-        _apply_wizard_overrides_to_answers(compliance_answers, wizard)
+    def test_art50_3_answer_no_sets_both_fields_false(self):
+        compliance_answers = {"art50": {"is_emotion_recognition_system": True}}
+        _apply_wizard_overrides_to_answers(compliance_answers,
+                                           {"deploysEmotionRecognitionOrBiometricCategorisation": False})
         assert compliance_answers["art50"]["is_emotion_recognition_system"] is False
         assert compliance_answers["art50"]["is_biometric_categorization_system"] is False
 
@@ -274,7 +276,8 @@ class TestPhase2fDefensiveShape:
         override creates a fresh dict — preserves intent that user did
         not fill that article, but wizard scope still pins."""
         compliance_answers = {"art23": None}
-        wizard = {"isImporter": True}
+        # The importer of a high-risk system: identity and high-risk answer together (engine R2-4 Q-050).
+        wizard = {"isImporter": True, "isHighRiskImporter": True}
         _apply_wizard_overrides_to_answers(compliance_answers, wizard)
         assert isinstance(compliance_answers["art23"], dict)
         assert compliance_answers["art23"]["is_importer"] is True

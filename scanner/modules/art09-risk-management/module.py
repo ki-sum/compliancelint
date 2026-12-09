@@ -14,7 +14,7 @@ Obligation mapping:
   ART09-OBL-2b  → has_risk_docs (intended use + misuse evaluation)
   ART09-OBL-2c  → UNABLE_TO_DETERMINE always (post-market monitoring feedback)
   ART09-OBL-2d  → has_risk_code_patterns (adopt risk measures)
-  ART09-OBL-3   → handled by gap_findings (scope-definition clause, manual)
+  (Art. 9(3) is a scope note of ART09-OBL-2a to -2d in the obligation JSON, not a record; Q-061, 2026-12-09)
   ART09-OBL-4   → UNABLE_TO_DETERMINE always (combined effects — manual)
   ART09-OBL-5   → UNABLE_TO_DETERMINE always (residual risk acceptable — manual)
   ART09-OBL-5a  → has_risk_code_patterns (eliminate risks by design)
@@ -399,6 +399,7 @@ class Art09Module(BaseArticleModule):
                 "gap_obligation_ids": [f.obligation_id for f in gap_findings],
             }
 
+        findings = self._apply_record_gates(ctx, findings)
         findings = self._cap_findings(findings)
 
         return ScanResult(

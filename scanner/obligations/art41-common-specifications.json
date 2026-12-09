@@ -45,7 +45,9 @@
         "level": "partial"
       },
       "scope_limitation": "Only applies when common specifications have been adopted and the provider does not comply with them",
-      "context_skip_field": "follows_common_specifications"
+      "context_skip_field": "follows_common_specifications",
+      "context_skip_value": true,
+      "_context_skip_note": "2026-12-08 (engine M-Core R2 review Q-040 / Q-049, founder D-026): context_skip_value true added. The record does not apply when follows_common_specifications is true (the module already skips it then); without the value the field read 'skip when false', and the Human Gates section generated from it was shown exactly when the duty does not apply."
     }
   ],
   "summary": {

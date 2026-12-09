@@ -35,10 +35,16 @@ def test_an_obligations_context_field_is_a_field_of_its_article():
 def test_every_field_the_dashboard_settings_pin_passes_the_gate_silently():
     """All wizard answers set → every (article, field) the scanner pins. None is reported as unknown."""
     wizard = {key: True for key in server._WIZARD_TO_SCANNER_FIELDS}
-    wizard["euEstablished"] = False  # also pins art54.is_third_country_provider (inverse)
+    # The derived ones (engine R2-4, 2026-12-08): the model provider and art54.is_third_country_provider (Q-047,
+    # Q-048), the importer / distributor of a high-risk system (Q-050), point 1(a) (Q-046), Art. 50(3) (Q-044).
+    wizard.update({
+        "gpaiRole": "provider", "euEstablished": False, "isAuthorisedRepresentative": True,
+        "isImporter": True, "isHighRiskImporter": True, "isDistributor": True, "isHighRiskDistributor": True,
+        "annexIIIUseCases": ["pt1_a"], "deploysEmotionRecognitionOrBiometricCategorisation": False,
+    })
     answers = server._apply_wizard_overrides_to_answers({}, wizard)
     pinned_articles = sorted(k for k in answers if k != "_scope")
-    assert {"art49", "art52", "art54"} <= set(pinned_articles), pinned_articles
+    assert {"art23", "art24", "art49", "art50", "art53", "art54", "art55"} <= set(pinned_articles), pinned_articles
 
     for article in pinned_articles:
         assert _unknown(_coerce_article_fields(article, dict(answers[article]))[1]) == [], article

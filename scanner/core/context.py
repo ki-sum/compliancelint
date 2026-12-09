@@ -137,7 +137,8 @@ _BOOL_FIELDS: dict = {
     "art4":  ["has_ai_literacy_measures"],
     "art16": ["has_section_2_compliance", "has_provider_identification", "has_qms"],
     "art22": ["is_eu_established_provider", "has_authorised_representative", "has_representative_enablement"],
-    "art25": ["has_rebranding_or_modification", "has_provider_cooperation_documentation", "is_safety_component_annex_i"],
+    "art25": ["has_rebranding_or_modification", "has_provider_cooperation_documentation", "is_safety_component_annex_i",
+              "considered_provider_art25_3"],
     "art26": ["has_deployment_documentation", "has_human_oversight_assignment", "has_operational_monitoring"],
     "art27": ["has_fria_documentation", "has_fria_versioning"],
     "art41": ["follows_common_specifications", "has_alternative_justification"],
@@ -406,6 +407,14 @@ with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 # Art. 50(4) second subparagraph had no answer field, so ART50-OBL-4b — and with it Art. 50(5) — could never be
 # settled, and the Art. 2(12) contradiction check missed that Art. 50 case (acceptance round 2, 2026-10-09).
+# Art. 25(3)(a) / (b) (engine R2-4 C12, Q-054, founder D-026, 2026-12-08).
+_FIELD_DESCRIPTIONS.setdefault("art25", {})["considered_provider_art25_3"] = (
+    "true if this organisation manufactures a product covered by the Union harmonisation legislation listed in "
+    "Section A of Annex I, the high-risk AI system is a safety component of that product, and the AI system is placed "
+    "on the market together with the product under the product manufacturer's name or trademark, or put into service "
+    "under its name or trademark after the product has been placed on the market (Art. 25(3)(a), (b)); false if not; "
+    "null if you cannot determine it from the project."
+)
 _FIELD_DESCRIPTIONS.setdefault("art50", {})["publishes_public_interest_text"] = (
     "true if the system generates or manipulates text that is published with the purpose of informing the public on "
     "matters of public interest (Art. 50(4), second subparagraph); false if it does not; null if you cannot determine "

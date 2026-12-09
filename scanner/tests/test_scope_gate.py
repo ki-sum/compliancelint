@@ -16,6 +16,7 @@ sys.path.insert(0, SCANNER_ROOT)
 
 from core.protocol import BaseArticleModule, ComplianceLevel
 from core.context import ProjectContext
+from conftest import answer_oss_blockers_no
 
 
 def _make_ctx(scope: dict = None, risk: str = "likely high-risk",
@@ -153,6 +154,7 @@ class TestScopeGateOpenSource:
             "is_open_source": True,
             "open_source_license": "Apache-2.0",
         }, risk="minimal-risk")
+        answer_oss_blockers_no(ctx.compliance_answers)
         mod = _load_module(article_dir)
         BaseArticleModule.set_context(ctx)
         BaseArticleModule.set_config(None)
@@ -237,7 +239,7 @@ class TestScopeGatePartialScope:
     """Partial _scope (only some fields) → only check what's provided."""
 
     def test_partial_scope_only_checks_provided(self, tmp_path):
-        # Only is_open_source=true, nothing else in _scope (risk class not high-risk)
+        # Only is_open_source=true in _scope (risk class not high-risk), the Art. 2(12) blockers unanswered
         ctx = _make_ctx(scope={"is_open_source": True, "open_source_license": "GPL-3.0"}, risk="minimal-risk")
         mod = _load_module("art09-risk-management")
         BaseArticleModule.set_context(ctx)
@@ -245,9 +247,11 @@ class TestScopeGatePartialScope:
         result = mod.scan(str(tmp_path))
         BaseArticleModule.set_context(None)
 
-        # NOT_APPLICABLE through the Art. 2(12) scope gate
+        # NOT_APPLICABLE through the high-risk-only check, not through Art. 2(12): an unanswered Art. 5 / 50 / 6 answer
+        # does not establish the exclusion (engine R2-4 XD-010, founder D-026, 2026-12-08)
         assert result.overall_level == ComplianceLevel.NOT_APPLICABLE
-        assert "[Art. 2(12)]" in result.findings[0].description
+        assert "[Art. 2(12)]" not in result.findings[0].description
+        assert "applies only to high-risk AI systems" in result.findings[0].description
 
     def test_partial_scope_no_exemption_for_unset(self, tmp_path):
         # Only user_role set, nothing else → should proceed

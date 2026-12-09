@@ -58,7 +58,13 @@ def _scan(article_dir: str, scope: dict, art51: dict, tmp_path):
         BaseArticleModule.set_context(None)
 
 
-@pytest.mark.parametrize("article_dir", GPAI_ARTICLES)
+# Art. 54 also binds the authorised representative for ANOTHER provider's model: its 54(3) / (5) follow the
+# representative answer and stay to check while it is unanswered (engine R2-4 XD-005 / XD-006, founder D-026,
+# 2026-12-08) — test_art54_keeps_the_representatives_duties_while_that_question_is_open below.
+PROVIDER_ARTICLES = [a for a in GPAI_ARTICLES if a != "art54-gpai-authorised-representatives"]
+
+
+@pytest.mark.parametrize("article_dir", PROVIDER_ARTICLES)
 def test_not_gpai_provider_scope_makes_chapter_v_not_applicable(article_dir, tmp_path):
     result = _scan(article_dir, {"is_gpai_provider": False}, {"is_gpai_model": False}, tmp_path)
     assert result.overall_level == ComplianceLevel.NOT_APPLICABLE
@@ -66,9 +72,21 @@ def test_not_gpai_provider_scope_makes_chapter_v_not_applicable(article_dir, tmp
     assert "Art. 3(63)" in result.findings[0].description
 
 
-@pytest.mark.parametrize("article_dir", GPAI_ARTICLES)
+@pytest.mark.parametrize("article_dir", PROVIDER_ARTICLES)
 def test_art51_not_gpai_model_answer_alone_is_enough(article_dir, tmp_path):
     result = _scan(article_dir, {}, {"is_gpai_model": False}, tmp_path)
+    assert result.overall_level == ComplianceLevel.NOT_APPLICABLE
+
+
+def test_art54_keeps_the_representatives_duties_while_that_question_is_open(tmp_path):
+    for scope, art51 in (({"is_gpai_provider": False}, {"is_gpai_model": False}), ({}, {"is_gpai_model": False})):
+        result = _scan("art54-gpai-authorised-representatives", scope, art51, tmp_path)
+        levels = {f.obligation_id: f.level for f in result.findings}
+        assert levels["ART54-OBL-1"] == ComplianceLevel.NOT_APPLICABLE
+        assert levels["ART54-OBL-3"] != ComplianceLevel.NOT_APPLICABLE
+        assert levels["ART54-OBL-5"] != ComplianceLevel.NOT_APPLICABLE
+    result = _scan("art54-gpai-authorised-representatives",
+                   {"is_gpai_provider": False, "is_authorised_representative": False}, {"is_gpai_model": False}, tmp_path)
     assert result.overall_level == ComplianceLevel.NOT_APPLICABLE
 
 

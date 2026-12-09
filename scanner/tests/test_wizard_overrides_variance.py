@@ -158,7 +158,9 @@ class TestVarianceEliminatedByWizardOverride:
                 "art23": {"is_importer": ai_default},
                 "art24": {"is_distributor": ai_default},
                 "art51": {"is_gpai_model": ai_default},
-                "art54": {"is_third_country_provider": ai_default},
+                # art54.is_third_country_provider is not pinned for an organisation that is not the model's provider:
+                # euEstablished is its own establishment, not the model provider's (engine R2-4 Q-048, 2026-12-08).
+                # Not a model here, so the Art. 54 provider records are not applicable whatever the AI answers.
             }
             _apply_wizard_overrides_to_answers(answers, wizard)
             scope_snaps.append(self._scope_snapshot(answers))
@@ -200,6 +202,7 @@ class TestNoCrashOnMalformedInputs:
         wizard = {
             "isGpai": False,
             "isImporter": True,
+            "isHighRiskImporter": True,  # importer of a high-risk system (engine R2-4 Q-050)
             "isQuantumBiasDetector": True,  # future field
             "neverHeardOfThisField": "string value",
         }

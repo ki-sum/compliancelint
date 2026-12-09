@@ -28,7 +28,11 @@ from core.protocol import BaseArticleModule
 # These MUST match BaseArticleModule._HIGH_RISK_ONLY_ARTICLES in protocol.py.
 # Future: read from module metadata to avoid duplication.
 # When adding a new regulation, add its scope sets here (e.g. _GDPR_CONTROLLER_ONLY).
-_HIGH_RISK_ONLY = frozenset({8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 25, 26, 27, 41, 43, 47, 48, 49, 60, 61, 71, 72, 73, 86})
+_HIGH_RISK_ONLY = frozenset({8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 25, 26, 27, 41, 43, 47, 48, 49, 60, 61, 71, 72, 73, 82, 86})
+
+# High-risk-only articles with a record the not-high-risk class does not remove (Art. 49(2), Art. 25(1)(c)): the
+# article stays in the list and the module removes its other records.
+_HIGH_RISK_GATE_KEEPS = frozenset(BaseArticleModule._HIGH_RISK_GATE_KEEPS)
 
 # GPAI model provider obligations (Art. 51-55)
 _GPAI_ONLY = frozenset({51, 52, 53, 54, 55})
@@ -152,7 +156,7 @@ def compute_applicable_articles(scope: dict) -> tuple[set[str], dict[str, str]]:
         art_key = f"art{art_num}"
 
         # High-risk only articles (only filter when SaaS settings confirm)
-        if saas_active and art_num in _HIGH_RISK_ONLY:
+        if saas_active and art_num in _HIGH_RISK_ONLY and art_num not in _HIGH_RISK_GATE_KEEPS:
             if is_not_high_risk:
                 skipped[art_key] = f"Art. {art_num} applies only to high-risk AI systems. Scope: '{risk}'"
                 continue

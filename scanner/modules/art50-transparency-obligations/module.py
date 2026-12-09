@@ -329,6 +329,12 @@ class Art50Module(BaseArticleModule):
                     "Not applicable: Article 50(5) governs how the information referred to in paragraphs 1 to 4 is "
                     "provided; none of paragraphs 1 to 4 applies to this system.",
                 )
+                findings = self._set_not_applicable(
+                    findings, ("ART50-OBL-6",),
+                    "Not applicable: Article 50(6) preserves the requirements and obligations set out in Chapter III and "
+                    "other transparency obligations laid down in Union or national law from being affected by Article "
+                    "50(1) to (4); none of paragraphs 1 to 4 applies to this system.",
+                )
             details["obligation_coverage"] = {
                 "total_obligations": len(engine.obligations),
                 "covered_by_scan": len(engine.obligations) - len(gap_findings),
@@ -336,6 +342,7 @@ class Art50Module(BaseArticleModule):
                 "gap_obligation_ids": [f.obligation_id for f in gap_findings],
             }
 
+        findings = self._apply_record_gates(ctx, findings)
         findings = self._cap_findings(findings)
 
         return ScanResult(

@@ -141,8 +141,6 @@
       "modality": "shall",
       "addressee": "provider",
       "scope_limitation": "Only applies to Annex I product systems",
-      "context_skip_field": "is_annex_i_product",
-      "context_skip_value": false,
       "decomposed_atoms": [
         {
           "atom": "sectoral_assessment",
@@ -207,7 +205,8 @@
           "correction": "ai-act-backtest-2026-12 (Q-032)"
         }
       ],
-      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the sixth sentence of Art. 43(3): the condition on the option without a third party. | CORRECTION 2026-12-08 (Q-037, engine re-check of the 2026-12 back-test corrections): Option atom states the sectoral condition ('provided that that manufacturer has applied harmonised standards ...')."
+      "_correction_note": "CORRECTION 2026-12-07 (ai-act-backtest-2026-12 (Q-032)): Quote extended to the sixth sentence of Art. 43(3): the condition on the option without a third party. | CORRECTION 2026-12-08 (Q-037, engine re-check of the 2026-12 back-test corrections): Option atom states the sectoral condition ('provided that that manufacturer has applied harmonised standards ...').",
+      "_context_skip_note": "2026-12-08 (engine M-Core R2 review XD-150 / XD-301, founder D-026): context_skip_field is_annex_i_product removed. That answer is the Art. 6(1) route (product or safety component AND third-party conformity assessment); a No to it does not say that the product is outside the Union harmonisation legislation listed in Section A of Annex I, so the record stays conditional until that is established."
     },
     {
       "id": "ART43-OBL-4",

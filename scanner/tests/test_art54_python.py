@@ -216,13 +216,15 @@ class TestArt54Exc6:
         assert len(obl) > 0
         assert obl[0].level == ComplianceLevel.COMPLIANT
 
-    def test_open_source_with_systemic_risk_non_compliant(self, art54_module, tmp_path):
-        """Open-source WITH systemic risk → ART54-EXC-6 NON_COMPLIANT."""
+    def test_open_source_with_systemic_risk_not_applicable(self, art54_module, tmp_path):
+        """Open-source WITH systemic risk → ART54-EXC-6 NOT_APPLICABLE: the Art. 54(6) exception does not apply to models
+        with systemic risks, so the exception record is not applicable — the obligations themselves stay (engine R2-4
+        C21, founder D-026, 2026-12-08; it used to read NON_COMPLIANT)."""
         BaseArticleModule.set_context(_open_source_systemic_risk_ctx())
         result = art54_module.scan(str(tmp_path))
         obl = _find(result, "ART54-EXC-6")
         assert len(obl) > 0
-        assert obl[0].level == ComplianceLevel.NON_COMPLIANT
+        assert obl[0].level == ComplianceLevel.NOT_APPLICABLE
 
     def test_not_open_source_gives_na(self, art54_module, tmp_path):
         """Not open-source → ART54-EXC-6 NOT_APPLICABLE."""

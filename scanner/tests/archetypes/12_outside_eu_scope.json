@@ -345,66 +345,66 @@
     "art4": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 4 AI literacy does not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion \u2014 Art. 4 AI literacy does not apply to systems outside EU territorial scope"
     },
     "art5": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): EU AI Act applies only to providers placing on/putting into service in the EU market, and deployers within the EU — territorial_scope_applies=false, system has no EU nexus"
+      "legal_basis": "Art. 2(1): EU AI Act applies only to providers placing on/putting into service in the EU market, and deployers within the EU \u2014 territorial_scope_applies=false, system has no EU nexus"
     },
     "art6": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 6 risk classification does not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion \u2014 Art. 6 risk classification does not apply to systems outside EU territorial scope"
     },
     "art9": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 9 risk management does not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion \u2014 Art. 9 risk management does not apply to systems outside EU territorial scope"
     },
     "art10": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 10 data governance does not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion \u2014 Art. 10 data governance does not apply to systems outside EU territorial scope"
     },
     "art11": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 11 technical documentation does not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion \u2014 Art. 11 technical documentation does not apply to systems outside EU territorial scope"
     },
     "art12": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 12 record-keeping does not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion \u2014 Art. 12 record-keeping does not apply to systems outside EU territorial scope"
     },
     "art13": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 13 transparency does not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion \u2014 Art. 13 transparency does not apply to systems outside EU territorial scope"
     },
     "art14": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 14 human oversight does not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion \u2014 Art. 14 human oversight does not apply to systems outside EU territorial scope"
     },
     "art15": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 15 accuracy/robustness does not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion \u2014 Art. 15 accuracy/robustness does not apply to systems outside EU territorial scope"
     },
     "art50": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 50 transparency obligations do not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion \u2014 Art. 50 transparency obligations do not apply to systems outside EU territorial scope"
     },
     "art17": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 17 quality management does not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion \u2014 Art. 17 quality management does not apply to systems outside EU territorial scope"
     },
     "art26": {
       "overall": "not_applicable",
-      "legal_basis": "Art. 26: outside EU territorial scope — deployer obligations do not apply"
+      "legal_basis": "Art. 26: outside EU territorial scope \u2014 deployer obligations do not apply"
     },
     "art43": {
       "overall": "not_applicable"
@@ -419,21 +419,20 @@
       "overall": "not_applicable"
     },
     "art51": {
-      "overall": "not_applicable",
-      "reason_contains": "Art. 2(1)"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art53": {
-      "overall": "not_applicable",
-      "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 53 GPAI provider obligations do not apply to systems outside EU territorial scope"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art54": {
-      "overall": "not_applicable",
-      "reason_contains": "Art. 2(1)"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art55": {
-      "overall": "not_applicable",
-      "reason_contains": "Art. 2(1)"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art27": {
       "overall": "not_applicable"
@@ -470,26 +469,27 @@
     "art22": {
       "overall": "not_applicable",
       "reason_contains": "Art. 2(1)",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 22 authorised representative requirements do not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion \u2014 Art. 22 authorised representative requirements do not apply to systems outside EU territorial scope"
     },
     "art24": {
       "overall": "not_applicable",
-      "legal_basis": "Art. 2(1): territorial scope exclusion—Art. 24 distributor obligations do not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion\u2014Art. 24 distributor obligations do not apply to systems outside EU territorial scope"
     },
     "art25": {
       "overall": "not_applicable",
-      "legal_basis": "Art. 2(1): territorial scope exclusion — Art. 25 responsibilities along the AI value chain do not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion \u2014 Art. 25 responsibilities along the AI value chain do not apply to systems outside EU territorial scope"
     },
     "art8": {
       "overall": "not_applicable",
-      "legal_basis": "Art. 2(1): AI system outside EU territorial scope — Art. 8 does not apply"
+      "legal_basis": "Art. 2(1): AI system outside EU territorial scope \u2014 Art. 8 does not apply"
     },
     "art23": {
       "overall": "not_applicable",
-      "legal_basis": "Art. 2(1): territorial scope exclusion—Art. 23 importer obligations do not apply to systems outside EU territorial scope"
+      "legal_basis": "Art. 2(1): territorial scope exclusion\u2014Art. 23 importer obligations do not apply to systems outside EU territorial scope"
     },
     "art41": {
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art60": {
       "overall": "not_applicable"
@@ -507,14 +507,17 @@
       "overall": "not_applicable"
     },
     "art91": {
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art92": {
       "note": "Outside EU scope",
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     },
     "art111": {
-      "overall": "not_applicable"
+      "overall": "unable_to_determine",
+      "legal_basis": "AI-system exit with the general-purpose AI model question unanswered: the model records stay to check (engine R2-4 XD-002 / XD-021 / XD-003, founder D-026, 2026-12-08)"
     }
   }
 }

@@ -129,6 +129,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -152,6 +156,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -176,7 +184,11 @@
           "article": 72,
           "context": "Post-market monitoring system"
         }
-      ]
+      ],
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
+      }
     },
     {
       "id": "ART09-OBL-2d",
@@ -199,25 +211,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
-      }
-    },
-    {
-      "id": "ART09-OBL-3",
-      "source": "Art. 9(3)",
-      "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information.",
-      "deontic_type": "obligation",
-      "modality": "shall",
-      "addressee": "provider",
-      "note": "Scope-limiting clause: the RMS need only address risks that are reasonably mitigable through design or provision of technical information. Not all conceivable risks fall within scope.",
-      "decomposed_atoms": [
-        {
-          "atom": "rms_scope_limited_to_mitigable_risks",
-          "description": "RMS scope is limited to reasonably mitigable risks",
-          "requirement": "The RMS SHALL concern only risks which may be reasonably mitigated or eliminated through design or provision of adequate technical information"
-        }
-      ],
-      "automation_assessment": {
-        "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -502,23 +499,24 @@
     }
   ],
   "summary": {
-    "total_obligations": 19,
-    "obligation_count": 17,
+    "total_obligations": 18,
+    "obligation_count": 16,
     "permission_count": 2,
     "addressee_breakdown": {
-      "provider": 18,
+      "provider": 17,
       "deployer": 0,
       "commission": 0
     },
     "automation_breakdown": {
       "full": 0,
-      "partial": 17,
+      "partial": 16,
       "manual": 2
     },
     "scope_notes": {
       "general_obligations": "ART09-OBL-1 through ART09-OBL-8b — apply to ALL high-risk AI systems",
       "conditional": "ART09-OBL-9 — applies only when system may affect children or vulnerable groups",
-      "permissions": "ART09-PERM-7, ART09-PERM-10 — permissions (may), not obligations (shall)"
+      "permissions": "ART09-PERM-7, ART09-PERM-10 — permissions (may), not obligations (shall)",
+      "art9_3": "Art. 9(3) limits the risks of Art. 9(2)(a)-(d) to those that may be reasonably mitigated or eliminated; it is a scope note of ART09-OBL-2a to -2d, not a record of its own (engine R2-4 (d) D3, Q-061, founder D-026, 2026-12-09)"
     }
   }
 }

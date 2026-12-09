@@ -352,8 +352,8 @@ class TestArt09ManualObligations:
         """Manual obligations always UTD even with all-true answers."""
         BaseArticleModule.set_context(_full_true_ctx())
         result = art09_module.scan(str(tmp_path))
-        manual_ids = [
-            "ART09-OBL-2c", "ART09-OBL-3", "ART09-OBL-4",
+        manual_ids = [  # Art. 9(3) is a scope note, no longer a record (engine R2-4 (d) D3, 2026-12-09)
+            "ART09-OBL-2c", "ART09-OBL-4",
             "ART09-OBL-5", "ART09-OBL-5c", "ART09-OBL-5d",
         ]
         for obl_id in manual_ids:
@@ -367,8 +367,8 @@ class TestArt09ManualObligations:
         """Manual obligations always UTD even with all-false answers."""
         BaseArticleModule.set_context(_full_false_ctx())
         result = art09_module.scan(str(tmp_path))
-        manual_ids = [
-            "ART09-OBL-2c", "ART09-OBL-3", "ART09-OBL-4",
+        manual_ids = [  # Art. 9(3) is a scope note, no longer a record (engine R2-4 (d) D3, 2026-12-09)
+            "ART09-OBL-2c", "ART09-OBL-4",
             "ART09-OBL-5", "ART09-OBL-5c", "ART09-OBL-5d",
         ]
         for obl_id in manual_ids:
@@ -429,11 +429,13 @@ class TestArt09Obl9Conditional:
 
 class TestArt09Structural:
 
-    def test_all_19_obligation_ids_in_json(self, art09_module):
-        """Obligation JSON must have exactly 19 obligations."""
+    def test_all_18_obligation_ids_in_json(self, art09_module):
+        """Obligation JSON must have exactly 18 obligations — Art. 9(3) is a scope note of ART09-OBL-2a to -2d, not a
+        record (engine R2-4 (d) D3, Q-061, 2026-12-09)."""
         data = art09_module._load_obligations()
         obligations = data.get("obligations", [])
-        assert len(obligations) == 19
+        assert len(obligations) == 18
+        assert "ART09-OBL-3" not in {o["id"] for o in obligations}
 
     def test_obligation_coverage_present(self, art09_module, tmp_path):
         """ScanResult must include obligation_coverage metadata."""

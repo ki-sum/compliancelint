@@ -297,7 +297,7 @@ You can ask any AI to review your code. But here's the difference:
 | Art. 5 | Prohibited AI practices | 10 |
 | Art. 6 | Risk classification | 8 |
 | Art. 8 | Compliance with requirements | 2 |
-| Art. 9 | Risk management system | 19 |
+| Art. 9 | Risk management system | 18 |
 | Art. 10 | Data governance | 10 |
 | Art. 11 | Technical documentation | 9 |
 | Art. 12 | Record-keeping (logging) | 11 |
@@ -320,7 +320,7 @@ You can ask any AI to review your code. But here's the difference:
 | Art. 43 | Conformity assessment | 4 |
 | Art. 47 | EU declaration of conformity | 4 |
 | Art. 48 | CE marking | 7 |
-| Art. 49 | Registration | 3 |
+| Art. 49 | Registration | 4 |
 | Art. 50 | Transparency obligations | 10 |
 | Art. 51 | GPAI classification (systemic risk) | 3 |
 | Art. 52 | Classification notification procedure | 5 |
