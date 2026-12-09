@@ -4,13 +4,16 @@
 `is_generating_synthetic_content` had no description, so an assistant could count generated source code as synthetic
 text and get the CRITICAL marking action. It now follows the Commission's non-binding Guidelines C(2026) 5054,
 paragraph 68: source code, short labels, machine-to-machine and non-final closed-loop outputs do not count, while
-substantive natural-language answers, documents and images do; the statutory exceptions apply.
+substantive natural-language answers, documents and images do; the statutory exceptions apply. Since RDG A5 (engine
+Q-035, founder 2026-12-09) the description quotes Art. 50(2) and point 68 of the adopted Guidelines C(2026) 7702
+instead of our own summary of them.
 
 `has_content_watermarking` keeps its meaning ("a marking mechanism was identified", evidence for review): requiring a
 detector for "yes" would turn marks without a detector into "no" and the wrong "Mark ... outputs" action. Instead the
 evidence names, per mechanism, how an exposed person can detect the mark, or says that no means was found; a flag,
 field, manifest or log alone proves nothing. `marking_evidence` records gaps and negative findings too.
 """
+import json
 import os
 import sys
 
@@ -19,27 +22,6 @@ sys.path.insert(0, SCANNER_ROOT)
 sys.path.insert(0, os.path.dirname(__file__))
 
 from test_art50_evidence_fields import _analyze  # noqa: E402
-
-SYNTHETIC_CONTENT_DESCRIPTION = (
-    'true if the AI system generates or substantially manipulates at least one in-scope synthetic audio, image, '
-    'video or text output intended to be perceived, interpreted, verified or acted upon by natural persons for the '
-    "purposes of Article 50(2). Apply the Commission's non-binding Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005), point 68, as "
-    'interpretative guidance. Do not count: short sequences such as single words, brief image captions, alt-text, '
-    'UI labels or icon-scale graphics; source code in programming, scripting, markup, query or configuration '
-    'languages intended to be interpreted, compiled or executed by software, including comments and contextual '
-    'information integral to that code, and technical artefacts such as SDKs, SQL, infrastructure-as-code, YAML or '
-    'JSON configuration, schemas, scripts, machine-readable specifications, APIs and software libraries; '
-    'exclusively machine-to-machine outputs processed without human exposure; or non-final outputs used only in '
-    'closed-loop production workflows. Do not automatically exclude substantive human-readable content merely '
-    'because it is carried in JSON or markup, or because it relates to programming. Apply the Article 50(2) '
-    "exceptions for assistive standard editing, no substantial alteration of the deployer's input or its semantics,"
-    ' and legally authorised criminal-law-enforcement uses where applicable. A coding assistant whose only output '
-    'is excluded source code answers false; one that also produces substantive natural-language answers, standalone'
-    ' documentation, images or other in-scope human-facing content answers true. For true, name the in-scope output'
-    ' types and paths in marking_evidence. Answer false if the evidence establishes that there are no in-scope '
-    'outputs; null if the available project evidence is insufficient to determine this. This field assesses output '
-    'scope, not the identity of the legally responsible provider or the applicable compliance date.'
-)
 
 MARKING_DESCRIPTION = (
     'true if at least one in-scope synthetic audio, image, video or text output type or path has an identifiable '
@@ -78,15 +60,42 @@ def _descs(tmp_path):
     return _analyze(tmp_path)["compliance_answers_field_descriptions"]["art50"]
 
 
-def test_the_scope_question_is_described(tmp_path):
-    assert _descs(tmp_path)["is_generating_synthetic_content"] == SYNTHETIC_CONTENT_DESCRIPTION
+def _source(path):
+    with open(os.path.join(SCANNER_ROOT, path), encoding="utf-8") as f:
+        return json.load(f)
 
 
-def test_source_code_only_is_out_of_scope_but_chat_answers_are_not(tmp_path):
+ART50_2_QUOTE = next(o["source_quote"] for o in _source("obligations/art50-transparency-obligations.json")["obligations"]
+                     if o["id"] == "ART50-OBL-2")
+POINT_68_ATOMS = [a["verbatim_text"] for a in
+                  _source("interpretive-materials/C2026-5054-art50-guidelines-2026-07-20.json")["content"]["guidance_atoms"]
+                  if a["paragraph_ref"] == 68]
+
+
+def test_the_scope_question_quotes_article_50_2_and_point_68(tmp_path):
+    # RDG A5 (engine Q-035, founder 2026-12-09): the description quotes the Act and the Guidelines instead of our own
+    # reading of them.
     d = _descs(tmp_path)["is_generating_synthetic_content"]
-    assert "A coding assistant whose only output is excluded source code answers false" in d
-    assert "substantive natural-language answers, standalone documentation, images" in d
-    assert "non-binding Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005), point 68" in d
+    assert d.startswith(
+        "true if the AI system generates or manipulates synthetic audio, image, video or text content within Article "
+        "50(2); false if the evidence establishes that it produces no such output; null if the available project "
+        "evidence is insufficient to determine this."
+    )
+    assert ART50_2_QUOTE in d
+    assert "This obligation shall not apply to the extent the AI systems perform an assistive function for standard "            "editing or do not substantially alter the input data provided by the deployer or the semantics thereof, or "            "where authorised by law to detect, prevent, investigate or prosecute criminal offences." in d
+    assert "non-binding Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005), point 68:" in d
+    assert "In particular, the following content should be considered to fall outside the scope of Article 50(2) AI Act:" in d
+    assert len(POINT_68_ATOMS) == 4
+    for atom in POINT_68_ATOMS:
+        assert atom in d
+    assert "For true, name the in-scope output types and paths in marking_evidence." in d
+
+
+def test_the_scope_question_carries_no_own_reading(tmp_path):
+    d = _descs(tmp_path)["is_generating_synthetic_content"]
+    for own in ("A coding assistant whose only output", "Do not automatically exclude", "Do not count:",
+                "answers true", "as interpretative guidance"):
+        assert own not in d, own
 
 
 def test_the_marking_answer_asks_for_the_means_of_detection(tmp_path):

@@ -27,6 +27,34 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - The Commission Guidelines on Article 50 are cited as published in the Official Journal of the European Union:
   C(2026) 7702 (C series, C/2026/6005, 12 November 2026), which replaces the version of 20 July 2026 (C(2026) 5054
   final) with the same 155 points. The guidance quotes follow the published text.
+- An unanswered question no longer makes an obligation not applicable, and each obligation goes only when the answers
+  rule out its own addressee or condition: high-risk-only obligations within otherwise general articles (Art. 49(2),
+  25(1)(c) and 41(5) stay for a system that is not high-risk; Art. 82 and 111(2) go), the Annex III points (Art. 43(1)
+  and (2), 12(3) and 14(5) need the lettered point; Art. 27, 49(1), 49(3), 71(3) and 86 do not concern point 2),
+  Art. 111(1) components of the Annex X systems, and Art. 2(12), which needs every blocker answered no.
+- General-purpose AI models: Art. 52(1) and (2) follow the high-impact-capability condition of Art. 51(1)(a) and
+  Art. 52(5) a designation by the Commission (new answer `art52.systemic_risk_grounds`); Art. 51 and 52(6) stay for the
+  authorised representative; Art. 54 is split into the provider's and the representative's duties; Art. 91(5) and
+  92(5) stay for the provider or its representative.
+- New obligation ART49-OBL-5: high-risk AI systems referred to in point 2 of Annex III are registered at national level
+  (Art. 49(5)); addressed to providers and deployers, as the paragraph names no registrant. Art. 9(3) is no longer an
+  obligation of its own but a scope note on every Art. 9 obligation ("The risks referred to in this Article shall
+  concern only ..."). Still 255 obligations (Art. 9: 18, Art. 49: 4).
+- Connected scans take the dashboard's answers on Art. 50, the role for the model, importer and distributor, systemic
+  risk, the risk class and Art. 25(3). New answer `art25.considered_provider_art25_3`.
+- Reasons reworded to state the facts the answers establish: Art. 25(1) and 25(3), Art. 43(2), Art. 50(6) (imposes no
+  duty of its own), Art. 111(4) (the transitional period ended on 2 December 2026; Art. 50(2) is assessed on its own).
+- The descriptions of `risk_classification` and `art50.is_generating_synthetic_content` quote the Regulation and the
+  Guidelines (Art. 5(1), 6(1) to (3), 50(2) and point 68) instead of summarising them; the values 'limited-risk' and
+  'minimal-risk' are named as ComplianceLint's labels. The Art. 50(1) exception for an obvious interaction quotes
+  Art. 50(1) and point 45 of the Guidelines.
+- All 304 guidance quotes of the Art. 50 Guidelines are byte-equal to the Official Journal text (51 still had the
+  quotation marks of the July PDF; wording unchanged).
+
+### Added
+- Every scan result and action plan starts with `results_basis`: "These results map the answers your own AI assistant
+  gave to pre-written rules. No person has reviewed your case; classification answers (for example the risk class) are
+  your answers." Status values and labels are unchanged.
 
 ## [1.3.13] — 2026-10-30
 

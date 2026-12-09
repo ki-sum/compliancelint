@@ -28,10 +28,10 @@
     "lifecycle": {
       "revision_style": "snapshot_only",
       "living_subsection": null,
-      "current_version": "1.2",
+      "current_version": "1.3",
       "supersedes": "C(2026) 5054 final",
       "superseded_by": null,
-      "revision_note": "1.1 (2026-12-08): source switched to the OJ publication C/2026/6005; atoms follow the OJ text. 1.2 (2026-12-08, o3 output AE E1): the published text is Commission document C(2026) 7702 (Cellar immc:C(2026)7702/4960350); C(2026) 5054 final of 20 July 2026 is the earlier version with the same 155 points."
+      "revision_note": "1.1 (2026-12-08): source switched to the OJ publication C/2026/6005; atoms follow the OJ text. 1.2 (2026-12-08, o3 output AE E1): the published text is Commission document C(2026) 7702 (Cellar immc:C(2026)7702/4960350); C(2026) 5054 final of 20 July 2026 is the earlier version with the same 155 points. 1.3 (2026-12-09): 51 atoms re-taken from the OJ text (quotation marks of the PDF extract replaced by the OJ characters); wording unchanged."
     },
     "related_docs": [
       {
@@ -46,8 +46,8 @@
       }
     ],
     "three_locks_status": {
-      "source_lock": "passed_304_of_304_verbatim_oj_2026_12_08",
-      "source_lock_notes": "The layer-2 verbatim verifier, run against the OJ extract (extract_path): all 304 atoms VERBATIM_OK. The OJ XHTML has no page breaks, so the 20 cross-page misses of the PDF extract are gone.",
+      "source_lock": "passed_304_of_304_byte_verbatim_oj_2026_12_09",
+      "source_lock_notes": "Every atom's verbatim_text is taken from its numbered point of the OJ extract (extract_path) and checked byte for byte: 304 of 304. Two changes to the OJ characters: no-break spaces are plain spaces, and the footnote markers are left out (removed in their running order 1 to 50, so references such as 'Article 50(2) and (4)' are kept).",
       "logic_lock": "pending",
       "consensus_lock": "passed_chatgpt_web_2026_08_10",
       "consensus_lock_notes": "ChatGPT-web (Plus) independently ran 8-question checklist on all 155 paragraphs across 9 per-section chats. Result: 90% action agreement (atom-vs-skip) + atom-count parity within 6%. Zero hallucinations. Post-diff refinement added 19 atoms where ChatGPT was more granular (285 → 304).",
@@ -57,6 +57,12 @@
           "source_lock_notes": "Verifier confirmed 268/285 atoms byte-verbatim in extract file. Remaining 17 atoms are long multi-sentence atoms crossing page boundaries where pdfplumber interleaved footnote text mid-body. Text IS verbatim in the source PDF (SHA256 30861fc5...) — this is an extract-preprocessing limitation, not a hallucination. To be resolved by verifier v2 (paragraph-scoped matching).",
           "superseded_on": "2026-12-08",
           "correction": "Q-038: OJ publication C/2026/6005"
+        },
+        {
+          "source_lock": "passed_304_of_304_verbatim_oj_2026_12_08",
+          "source_lock_notes": "The layer-2 verbatim verifier, run against the OJ extract (extract_path): all 304 atoms VERBATIM_OK. The OJ XHTML has no page breaks, so the 20 cross-page misses of the PDF extract are gone.",
+          "superseded_on": "2026-12-09",
+          "correction": "the 2026-12-08 check treated quotation marks and no-break spaces as equal; 51 atoms still had the quotation marks of the PDF extract"
         }
       ]
     },
@@ -74,7 +80,7 @@
       }
     ],
     "source_format": "OJ XHTML from Cellar (publications.europa.eu/resource/celex/52026XC06005)",
-    "oj_differences": "Compared point by point with the Service Desk PDF of 20 July 2026 (2026-12-08): same 155 numbered points, same numbering, editorial changes only - point 24 'paragraph 27 below' -> 'point 27 below'; point 31 '3.2.1.'; point 68 '(JSON) configuration. schemas' -> '(JSON), configuration schemas'; point 116 list colons and the last example starts 'real product' (the 'A' is missing in the OJ text); points 124 and 138 colons; point 131 '6.2.3)'; point 143 'point above' -> 'points 36 and 40 above'; footnotes in OJ citation style (ELI links, 'p. 1'), footnote 3 without '2022/C 247/01'. No change of substance.",
+    "oj_differences": "Compared point by point with the Service Desk PDF of 20 July 2026 (2026-12-08): same 155 numbered points, same numbering, editorial changes only - point 24 'paragraph 27 below' -> 'point 27 below'; point 31 '3.2.1.'; point 68 '(JSON) configuration. schemas' -> '(JSON), configuration schemas'; point 116 list colons and the last example starts 'real product' (the 'A' is missing in the OJ text); points 124 and 138 colons; point 131 '6.2.3)'; point 143 'point above' -> 'points 36 and 40 above'; footnotes in OJ citation style (ELI links, 'p. 1'), footnote 3 without '2022/C 247/01'. No change of substance. Independent comparison of 2026-12-09 (draft body, tables and footnotes separated by font size): also point 36 closes a parenthesis ('manner)'), point 152 writes '3 %', list items are numbered (i) to (iv) instead of 'i.' to 'iv.', quotation marks are single typographic quotation marks, footnote 23 cites p. 2 instead of 'pp. 22'. No change of substance.",
     "_doc_id_history": [
       {
         "doc_id": "C(2026) 5054 final",
@@ -373,7 +379,7 @@
         "attaches_to_obligation": "ART50-OBL-1",
         "paragraph_ref": 11,
         "section_ref": "2.3",
-        "verbatim_text": "Providers must ensure their interactive or generative AI systems have transparency embedded into the system's design and operation and ensure all relevant transparency obligations in Articles 50(1), (2) and (5) AI Act are met at the latest when those systems are placed on the market or put into service.",
+        "verbatim_text": "Providers must ensure their interactive or generative AI systems have transparency embedded into the system’s design and operation and ensure all relevant transparency obligations in Articles 50(1), (2) and (5) AI Act are met at the latest when those systems are placed on the market or put into service.",
         "atom_type": "definition_clarification"
       },
       {
@@ -405,7 +411,7 @@
         "attaches_to_obligation": "ART50-OBL-3",
         "paragraph_ref": 12,
         "section_ref": "2.3",
-        "verbatim_text": "The `authority' over an AI system should be understood as assuming responsibility over the decision to deploy the system and over the manner of the actual use of the system (including its outputs). It does not necessarily require technical control over the operation of the AI system, so long as the deployer takes the decision for what purposes and how to use the AI system (including in decentralised workflows and group corporate structures).",
+        "verbatim_text": "The ‘authority’ over an AI system should be understood as assuming responsibility over the decision to deploy the system and over the manner of the actual use of the system (including its outputs). It does not necessarily require technical control over the operation of the AI system, so long as the deployer takes the decision for what purposes and how to use the AI system (including in decentralised workflows and group corporate structures).",
         "atom_type": "definition_clarification"
       },
       {
@@ -469,7 +475,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 16,
         "section_ref": "2.3",
-        "verbatim_text": "Without being responsible and liable under the AI Act, those actors may nevertheless play an important role in the value chain to preserve the trust and integrity of the information ecosystem. They are, therefore, strongly encouraged to preserve the marking and labelling implemented pursuant to Article 50 AI Act and implement proportionate and technically feasible measures to enable natural persons to detect the AI-generated or manipulated content, without prejudice to the responsibility of providers and deployers of generative AI systems or any obligations or liability under Regulation (EU) 2022/2065 (the Digital Services Act or `DSA') or other applicable Union or national law.",
+        "verbatim_text": "Without being responsible and liable under the AI Act, those actors may nevertheless play an important role in the value chain to preserve the trust and integrity of the information ecosystem. They are, therefore, strongly encouraged to preserve the marking and labelling implemented pursuant to Article 50 AI Act and implement proportionate and technically feasible measures to enable natural persons to detect the AI-generated or manipulated content, without prejudice to the responsibility of providers and deployers of generative AI systems or any obligations or liability under Regulation (EU) 2022/2065 (the Digital Services Act or ‘DSA’) or other applicable Union or national law.",
         "atom_type": "definition_clarification"
       },
       {
@@ -477,7 +483,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 17,
         "section_ref": "2.3",
-        "verbatim_text": "Other actors acting in their professional capacity and disseminating content (even if not directly engaged under Article 50 AI Act) are also encouraged to take proportionate and appropriate measures, so that the natural persons ultimately exposed to the content are effectively informed and able to detect its artificially generated or manipulated origin. In addition, these parties may be required to label the respective deep fakes or text publications on matters of public interest under other applicable legal or deontological rules (e.g. a broadcaster labelling and showing as part of a TV-programme a deep fake created by a private person). However, the mere fact that an actor labels content or uses labelled content does not mean that the latter qualifies as a `deployer' within the meaning of the AI Act. The AI Act does not extend or affect the legal responsibility of those actors under the applicable legal frameworks, if they do not qualify at the same time as providers or deployers of AI systems.",
+        "verbatim_text": "Other actors acting in their professional capacity and disseminating content (even if not directly engaged under Article 50 AI Act) are also encouraged to take proportionate and appropriate measures, so that the natural persons ultimately exposed to the content are effectively informed and able to detect its artificially generated or manipulated origin. In addition, these parties may be required to label the respective deep fakes or text publications on matters of public interest under other applicable legal or deontological rules (e.g. a broadcaster labelling and showing as part of a TV-programme a deep fake created by a private person). However, the mere fact that an actor labels content or uses labelled content does not mean that the latter qualifies as a ‘deployer’ within the meaning of the AI Act. The AI Act does not extend or affect the legal responsibility of those actors under the applicable legal frameworks, if they do not qualify at the same time as providers or deployers of AI systems.",
         "atom_type": "scope_exclusion"
       },
       {
@@ -595,7 +601,7 @@
         "attaches_to_obligation": "ART50-OBL-1",
         "paragraph_ref": 26,
         "section_ref": "2.6",
-        "verbatim_text": "Article 50 AI Act applies to certain AI systems, which includes general-purpose AI systems (`GPAI systems'), such as chatbots supporting direct interaction with natural persons or AI systems capable of synthetic content generation or manipulation (including deep fakes).",
+        "verbatim_text": "Article 50 AI Act applies to certain AI systems, which includes general-purpose AI systems (‘GPAI systems’), such as chatbots supporting direct interaction with natural persons or AI systems capable of synthetic content generation or manipulation (including deep fakes).",
         "atom_type": "scope_extension"
       },
       {
@@ -643,7 +649,7 @@
         "attaches_to_obligation": "ART50-OBL-1",
         "paragraph_ref": 30,
         "section_ref": "3.1.1",
-        "verbatim_text": "Direct interaction: The interaction between the AI system and the natural persons must be direct. This typically involves real-time or near real-time interaction (including through capabilities of the system to write and send messages to natural persons or otherwise interact with the physical or virtual environment that can be perceived by natural persons). Direct interaction excludes indirect or mediated human interaction where a natural person is exposed to AI outputs without directly interacting with the system (for example, if customer service representatives use AI assistance tools to help them communicate with natural persons or if the AI output is not made available to the person by the AI system itself, but by another person disseminating the content). However, the mere possibility for humans to intervene or review the AI system's outputs should not be used to circumvent the application of the disclosure requirement under Article 50(1) AI Act. Cases of products and services blending AI-generated responses with human-curated content fall within the scope of Article 50(1) AI Act and require disclosure for the specific outputs in the interaction that are AI-generated, unless those AI outputs have been properly reviewed and sent by humans as the main interlocutors with the natural persons.",
+        "verbatim_text": "Direct interaction: The interaction between the AI system and the natural persons must be direct. This typically involves real-time or near real-time interaction (including through capabilities of the system to write and send messages to natural persons or otherwise interact with the physical or virtual environment that can be perceived by natural persons). Direct interaction excludes indirect or mediated human interaction where a natural person is exposed to AI outputs without directly interacting with the system (for example, if customer service representatives use AI assistance tools to help them communicate with natural persons or if the AI output is not made available to the person by the AI system itself, but by another person disseminating the content). However, the mere possibility for humans to intervene or review the AI system’s outputs should not be used to circumvent the application of the disclosure requirement under Article 50(1) AI Act. Cases of products and services blending AI-generated responses with human-curated content fall within the scope of Article 50(1) AI Act and require disclosure for the specific outputs in the interaction that are AI-generated, unless those AI outputs have been properly reviewed and sent by humans as the main interlocutors with the natural persons.",
         "atom_type": "definition_clarification"
       },
       {
@@ -755,7 +761,7 @@
         "attaches_to_obligation": "ART50-OBL-1",
         "paragraph_ref": 33,
         "section_ref": "3.1.2",
-        "verbatim_text": "While the mechanism to inform should be embedded in the design and development of the system and in the way the system interacts with the natural persons, notification should be provided during the operation of the AI system and at the latest at the time of the first interaction with the natural person (as required in Article 50(5) AI Act, see Section 7 below). Providers are responsible for ensuring that, after the AI system's placement on the market or putting into service, natural persons interacting with the AI system are effectively and consistently informed throughout the lifecycle of the AI system, as placed on the market or put into service by that provider.",
+        "verbatim_text": "While the mechanism to inform should be embedded in the design and development of the system and in the way the system interacts with the natural persons, notification should be provided during the operation of the AI system and at the latest at the time of the first interaction with the natural person (as required in Article 50(5) AI Act, see Section 7 below). Providers are responsible for ensuring that, after the AI system’s placement on the market or putting into service, natural persons interacting with the AI system are effectively and consistently informed throughout the lifecycle of the AI system, as placed on the market or put into service by that provider.",
         "atom_type": "definition_clarification"
       },
       {
@@ -903,7 +909,7 @@
         "attaches_to_obligation": "ART50-OBL-1",
         "paragraph_ref": 43,
         "section_ref": "3.2.1",
-        "verbatim_text": "This standard draws on established EU consumer protection law regarding the notion of `average consumer' and should be interpreted consistently, while taking into account the specific and varied contexts and uses of AI systems directly interacting with natural persons and the objectives pursued by Article 50(1) AI Act.",
+        "verbatim_text": "This standard draws on established EU consumer protection law regarding the notion of ‘average consumer’ and should be interpreted consistently, while taking into account the specific and varied contexts and uses of AI systems directly interacting with natural persons and the objectives pursued by Article 50(1) AI Act.",
         "atom_type": "definition_clarification"
       },
       {
@@ -911,7 +917,7 @@
         "attaches_to_obligation": "ART50-OBL-1",
         "paragraph_ref": 44,
         "section_ref": "3.2.1",
-        "verbatim_text": "Conceiving such `an average' natural person comprises two steps. First, providers should consider the audience with whom the AI system is intended and reasonably likely to interact. Second, the provider should examine how reasonably well-informed, observant and circumspect an average member of that audience is, taking into account the circumstances and the context of use.",
+        "verbatim_text": "Conceiving such ‘an average’ natural person comprises two steps. First, providers should consider the audience with whom the AI system is intended and reasonably likely to interact. Second, the provider should examine how reasonably well-informed, observant and circumspect an average member of that audience is, taking into account the circumstances and the context of use.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1054,7 +1060,7 @@
         "attaches_to_obligation": "ART50-OBL-1",
         "paragraph_ref": 47,
         "section_ref": "3.2.2",
-        "verbatim_text": "`Authorised by law' is to be understood to comprise Union law, as well as Member States' national law adopted in compliance with Union law. The law authorising the use of the AI system must clearly specify the purposes and circumstances of permitted use and provide for appropriate safeguards to protect the rights and freedoms of third parties. Considering the technology neutral approach of the AI Act, it is not necessary to identify or authorise specific AI systems by law where the use of the AI system is generally envisaged within the scope of the legally authorised activity and complies with the applicable legal framework.",
+        "verbatim_text": "‘Authorised by law’ is to be understood to comprise Union law, as well as Member States’ national law adopted in compliance with Union law. The law authorising the use of the AI system must clearly specify the purposes and circumstances of permitted use and provide for appropriate safeguards to protect the rights and freedoms of third parties. Considering the technology neutral approach of the AI Act, it is not necessary to identify or authorise specific AI systems by law where the use of the AI system is generally envisaged within the scope of the legally authorised activity and complies with the applicable legal framework.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1125,7 +1131,7 @@
         "attaches_to_obligation": "ART50-OBL-1",
         "paragraph_ref": 51,
         "section_ref": "3.3",
-        "verbatim_text": "The DSA also includes transparency requirements for online platforms' recommender systems, including a requirement to explain the main ranking parameters. These obligations are complementary to the transparency obligations laid down in Article 50(1) AI Act, since they have a different scope and purpose and concern systems that, in principle, do not interact directly with users within the meaning of Article 50(1) AI Act.",
+        "verbatim_text": "The DSA also includes transparency requirements for online platforms’ recommender systems, including a requirement to explain the main ranking parameters. These obligations are complementary to the transparency obligations laid down in Article 50(1) AI Act, since they have a different scope and purpose and concern systems that, in principle, do not interact directly with users within the meaning of Article 50(1) AI Act.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1236,7 +1242,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 61,
         "section_ref": "4.1.2",
-        "verbatim_text": "AI systems generating or manipulating 3-D images, 3-D videos and 3-D audio, as well as virtual, augmented or mixed reality, fall within the scope of Article 50(2) AI Act. `Virtual reality' covers AI technologies that enable users to experience and interact with a computer-generated environment simulating physical presence and that allow real-time user interaction with that environment. As virtual and augmented reality is made up of a time-based sequence of images, optionally synchronised with audio, that represents visual change over time, it can be regarded as `video' content. Relevant `output' to be marked is the final form of the individual AI-generated asset with special exceptions for the real-time ephemeral interactive sessions under point 88 below. Digital artefacts used to generate 3-D images, 3-D videos and 3-D audio content such as a points cloud a 3D mesh are not required to be marked.",
+        "verbatim_text": "AI systems generating or manipulating 3-D images, 3-D videos and 3-D audio, as well as virtual, augmented or mixed reality, fall within the scope of Article 50(2) AI Act. ‘Virtual reality’ covers AI technologies that enable users to experience and interact with a computer-generated environment simulating physical presence and that allow real-time user interaction with that environment. As virtual and augmented reality is made up of a time-based sequence of images, optionally synchronised with audio, that represents visual change over time, it can be regarded as ‘video’ content. Relevant ‘output’ to be marked is the final form of the individual AI-generated asset with special exceptions for the real-time ephemeral interactive sessions under point 88 below. Digital artefacts used to generate 3-D images, 3-D videos and 3-D audio content such as a points cloud a 3D mesh are not required to be marked.",
         "atom_type": "scope_extension"
       },
       {
@@ -1244,7 +1250,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 62,
         "section_ref": "4.1.2",
-        "verbatim_text": "Digital twins that provide a virtual replica of persons, physical objects or systems, integrating multiple data types, also fall within the scope of Article 50(2) AI Act, if they are AI generated or manipulated and take the form of audio, image, video or text, unless they fall within the exceptions and qualify as `industrial applications' or `business-to-business applications' under point 87 below or real-time ephemeral content under point 88 below.",
+        "verbatim_text": "Digital twins that provide a virtual replica of persons, physical objects or systems, integrating multiple data types, also fall within the scope of Article 50(2) AI Act, if they are AI generated or manipulated and take the form of audio, image, video or text, unless they fall within the exceptions and qualify as ‘industrial applications’ or ‘business-to-business applications’ under point 87 below or real-time ephemeral content under point 88 below.",
         "atom_type": "scope_extension"
       },
       {
@@ -1283,7 +1289,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 65,
         "section_ref": "4.1.3",
-        "verbatim_text": "Furthermore, an AI system's output that merely reproduces existing content or enables the presentation or arrangement of already existing content is not covered by Article 50(2) AI Act. This may be the case, e.g., for music playlists or other recommender systems that only select or rank existing content based on user preferences or activity, without creating anything new or manipulating the content itself. The same applies to AI systems used in internal analytical processes that extract and structure data, but do not summarise it.",
+        "verbatim_text": "Furthermore, an AI system’s output that merely reproduces existing content or enables the presentation or arrangement of already existing content is not covered by Article 50(2) AI Act. This may be the case, e.g., for music playlists or other recommender systems that only select or rank existing content based on user preferences or activity, without creating anything new or manipulating the content itself. The same applies to AI systems used in internal analytical processes that extract and structure data, but do not summarise it.",
         "atom_type": "scope_exclusion"
       },
       {
@@ -1291,7 +1297,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 66,
         "section_ref": "4.1.3",
-        "verbatim_text": "The same is true for an AI system's input and output that constitutes mere observations and recordings of data from physical or virtual environments, that is not AI-generated or manipulated (e.g. by robots or other AI-enabled sensors) or data transmissions by AI systems without any alteration. This covers a variety of AI systems' inputs and outputs, in particular in industrial settings such as manufacturing data for robots observing data; consumption recorded by AI-enabled smart meters, grid frequency and voltage measurements; and recording of GPS location data from vehicles, etc.",
+        "verbatim_text": "The same is true for an AI system’s input and output that constitutes mere observations and recordings of data from physical or virtual environments, that is not AI-generated or manipulated (e.g. by robots or other AI-enabled sensors) or data transmissions by AI systems without any alteration. This covers a variety of AI systems’ inputs and outputs, in particular in industrial settings such as manufacturing data for robots observing data; consumption recorded by AI-enabled smart meters, grid frequency and voltage measurements; and recording of GPS location data from vehicles, etc.",
         "atom_type": "scope_exclusion"
       },
       {
@@ -1346,7 +1352,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 69,
         "section_ref": "4.2",
-        "verbatim_text": "Article 50(2) AI Act sets out a transparency obligation for providers of generative AI systems falling within the scope of that provision comprising two distinct, but inherently interlinked elements. First, providers must ensure that the outputs of the AI system are marked in a machine-readable format. Second, providers must ensure that the outputs are detectable as artificially generated or manipulated content. For every marking solution deployed, providers should ensure that corresponding means for detection are available (as outlined below) to enable natural persons exposed to the content and other relevant actors to identify and distinguish the AI system's artificially generated content from other content. A technical solution is to be understood as a combination of techniques for marking and means for detection that the provider has implemented to fulfil the transparency obligation under Article 50(2) AI Act.",
+        "verbatim_text": "Article 50(2) AI Act sets out a transparency obligation for providers of generative AI systems falling within the scope of that provision comprising two distinct, but inherently interlinked elements. First, providers must ensure that the outputs of the AI system are marked in a machine-readable format. Second, providers must ensure that the outputs are detectable as artificially generated or manipulated content. For every marking solution deployed, providers should ensure that corresponding means for detection are available (as outlined below) to enable natural persons exposed to the content and other relevant actors to identify and distinguish the AI system’s artificially generated content from other content. A technical solution is to be understood as a combination of techniques for marking and means for detection that the provider has implemented to fulfil the transparency obligation under Article 50(2) AI Act.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1394,7 +1400,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 74,
         "section_ref": "4.2.1",
-        "verbatim_text": "Providers may implement the marking solution for the outputs at different stages of the value chain (e.g. post hoc after content generation at the level of the AI system, at the level of the underlying AI model or integrated in the AI system's inference process). They may rely on the marking solution implemented by an upstream model provider or a third party providing the solution (e.g. as an open standard or a specialised service) to the extent that the marking solution is compliant with Article 50(2) AI Act. Such reliance is without prejudice to the responsibility of the provider of the AI system to demonstrate compliance with Article 50(2) AI Act.",
+        "verbatim_text": "Providers may implement the marking solution for the outputs at different stages of the value chain (e.g. post hoc after content generation at the level of the AI system, at the level of the underlying AI model or integrated in the AI system’s inference process). They may rely on the marking solution implemented by an upstream model provider or a third party providing the solution (e.g. as an open standard or a specialised service) to the extent that the marking solution is compliant with Article 50(2) AI Act. Such reliance is without prejudice to the responsibility of the provider of the AI system to demonstrate compliance with Article 50(2) AI Act.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1418,7 +1424,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 77,
         "section_ref": "4.2.2",
-        "verbatim_text": "Article 50(5) AI Act further specifies that the information referred to under Article 50(2) AI Act should be provided to the natural persons exposed to the content in a clear and distinguishable manner at the latest at the time of the first interaction or exposure. This information is notably the result of the detection, which indicates whether content is AI-generated or manipulated and not the AI-generated or manipulated content itself. `At the time of first exposure' should be understood as the moment at which natural persons are willing to verify the origin of a specific piece of content and access the detection solution to obtain the detection results.",
+        "verbatim_text": "Article 50(5) AI Act further specifies that the information referred to under Article 50(2) AI Act should be provided to the natural persons exposed to the content in a clear and distinguishable manner at the latest at the time of the first interaction or exposure. This information is notably the result of the detection, which indicates whether content is AI-generated or manipulated and not the AI-generated or manipulated content itself. ‘At the time of first exposure’ should be understood as the moment at which natural persons are willing to verify the origin of a specific piece of content and access the detection solution to obtain the detection results.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1457,7 +1463,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 79,
         "section_ref": "4.2.3",
-        "verbatim_text": "- Robustness refers to the capability of the technical solution to accurately identify and distinguish AI-generated or manipulated content produced by the provider's AI system from other content under varying conditions, covering both common alterations and adversarial attacks.",
+        "verbatim_text": "- Robustness refers to the capability of the technical solution to accurately identify and distinguish AI-generated or manipulated content produced by the provider’s AI system from other content under varying conditions, covering both common alterations and adversarial attacks.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1481,7 +1487,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 81,
         "section_ref": "4.2.3",
-        "verbatim_text": "`Technically feasible' solutions within the meaning of Article 50(2) AI Act are solutions that are capable of being implemented for the modalities covered in the scope of the provision, using currently available technology, methods, and engineering practices, within the specific technical architecture and operational environment concerned. The provider is not obliged to make use of a technical solution that is not yet developed or available on the market, or that is technically unfeasible for implementation. Technical feasibility is an objective notion that is not dependent on the specific resources and capabilities of individual providers.",
+        "verbatim_text": "‘Technically feasible’ solutions within the meaning of Article 50(2) AI Act are solutions that are capable of being implemented for the modalities covered in the scope of the provision, using currently available technology, methods, and engineering practices, within the specific technical architecture and operational environment concerned. The provider is not obliged to make use of a technical solution that is not yet developed or available on the market, or that is technically unfeasible for implementation. Technical feasibility is an objective notion that is not dependent on the specific resources and capabilities of individual providers.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1497,7 +1503,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 83,
         "section_ref": "4.2.3",
-        "verbatim_text": "The `state of the art' is to be understood as a developed stage of technical capability at a given time as regards products, processes and services, based on the relevant consolidated findings of science, technology and experience and which is accepted as good practice in technology. The state of the art does not necessarily imply the latest scientific research still in an experimental stage or with insufficient technological maturity. Providers must continuously adapt their marking and detection solutions in a timely and proportionate manner as the technology and state of the art evolves.",
+        "verbatim_text": "The ‘state of the art’ is to be understood as a developed stage of technical capability at a given time as regards products, processes and services, based on the relevant consolidated findings of science, technology and experience and which is accepted as good practice in technology. The state of the art does not necessarily imply the latest scientific research still in an experimental stage or with insufficient technological maturity. Providers must continuously adapt their marking and detection solutions in a timely and proportionate manner as the technology and state of the art evolves.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1521,7 +1527,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 86,
         "section_ref": "4.2.3",
-        "verbatim_text": "There may therefore be narrowly defined cases where a technical solution based on less robust metadata markings is sufficient for the purpose of complying with Article 50(2) AI Act, taking into account the specificities of the AI system's outputs if they pose inherently lower risks of deception, manipulation or negative effects on the information ecosystem. This is specifically the case where a generative AI system is embedded in physical products generating outputs in a technically controlled and closed environment that is mainly instructive in nature (e.g., an AI system embedded in navigation systems in vehicles) to the extent effective technical measures are embedded in the product to prevent the output from leaving the product environment, for example by being captured or exported and disseminated externally.",
+        "verbatim_text": "There may therefore be narrowly defined cases where a technical solution based on less robust metadata markings is sufficient for the purpose of complying with Article 50(2) AI Act, taking into account the specificities of the AI system’s outputs if they pose inherently lower risks of deception, manipulation or negative effects on the information ecosystem. This is specifically the case where a generative AI system is embedded in physical products generating outputs in a technically controlled and closed environment that is mainly instructive in nature (e.g., an AI system embedded in navigation systems in vehicles) to the extent effective technical measures are embedded in the product to prevent the output from leaving the product environment, for example by being captured or exported and disseminated externally.",
         "atom_type": "sufficient_pattern"
       },
       {
@@ -1709,7 +1715,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 92,
         "section_ref": "4.3",
-        "verbatim_text": "- Synthesis of realistic speech in a specific person's voice, or generation of realistic video depicting events that did not occur; altering the body shape or the skin colour of a person; extreme lightening, darkening, colour and contrast changes that change the meaning, intent and messaging of the content;",
+        "verbatim_text": "- Synthesis of realistic speech in a specific person’s voice, or generation of realistic video depicting events that did not occur; altering the body shape or the skin colour of a person; extreme lightening, darkening, colour and contrast changes that change the meaning, intent and messaging of the content;",
         "atom_type": "example_violation"
       },
       {
@@ -1733,7 +1739,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 95,
         "section_ref": "4.4",
-        "verbatim_text": "Recital 136 AI Act further highlights the particular relevance of the transparency obligations under Article 50(1), (2) and (4) AI Act to facilitate the effective implementation of the DSA. This applies in particular as regards the obligations of providers of very large online platforms (`VLOPs') or very large online search engines (`VLOSEs') to diligently identify, analyse, assess and mitigate systemic risks that may arise from the dissemination of content that has been artificially generated or manipulated, in particular the risk of the actual or foreseeable negative effects on democratic processes, civic discourse and electoral processes, including through disinformation (Articles 34 and 35 DSA). Machine-readable marks may enable those providers to detect content that is AI-generated or manipulated and to provide appropriate labelling and disclosures, thus diminishing the risk of AI-generated disinformation across their services.",
+        "verbatim_text": "Recital 136 AI Act further highlights the particular relevance of the transparency obligations under Article 50(1), (2) and (4) AI Act to facilitate the effective implementation of the DSA. This applies in particular as regards the obligations of providers of very large online platforms (‘VLOPs’) or very large online search engines (‘VLOSEs’) to diligently identify, analyse, assess and mitigate systemic risks that may arise from the dissemination of content that has been artificially generated or manipulated, in particular the risk of the actual or foreseeable negative effects on democratic processes, civic discourse and electoral processes, including through disinformation (Articles 34 and 35 DSA). Machine-readable marks may enable those providers to detect content that is AI-generated or manipulated and to provide appropriate labelling and disclosures, thus diminishing the risk of AI-generated disinformation across their services.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1773,7 +1779,7 @@
         "attaches_to_obligation": "ART50-OBL-3",
         "paragraph_ref": 101,
         "section_ref": "5.1.1",
-        "verbatim_text": "Article 3(39) AI Act defines an `emotion recognition system' as `an AI system for the purpose of identifying or inferring emotions or intentions of natural persons on the basis of their biometric data'. The detailed explanation of this notion provided in the Commission guidelines on the classification of high-risk AI systems, including the practical examples set out therein, are equally relevant in the context of Article 50(3) AI Act.",
+        "verbatim_text": "Article 3(39) AI Act defines an ‘emotion recognition system’ as ‘an AI system for the purpose of identifying or inferring emotions or intentions of natural persons on the basis of their biometric data’. The detailed explanation of this notion provided in the Commission guidelines on the classification of high-risk AI systems, including the practical examples set out therein, are equally relevant in the context of Article 50(3) AI Act.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1789,7 +1795,7 @@
         "attaches_to_obligation": "ART50-OBL-3",
         "paragraph_ref": 103,
         "section_ref": "5.1.2",
-        "verbatim_text": "Article 3(40) AI Act defines a `biometric categorisation system' as `an AI system for the purpose of assigning natural persons to specific categories on the basis of their biometric data, unless it is ancillary to another commercial service and strictly necessary for objective technical reasons'. The detailed explanation of this notion provided in the Commission guidelines on the classification of high-risk AI systems, including its specific elements as well as the practical examples set out therein, are equally relevant in the context of Article 50(3) AI Act.",
+        "verbatim_text": "Article 3(40) AI Act defines a ‘biometric categorisation system’ as ‘an AI system for the purpose of assigning natural persons to specific categories on the basis of their biometric data, unless it is ancillary to another commercial service and strictly necessary for objective technical reasons’. The detailed explanation of this notion provided in the Commission guidelines on the classification of high-risk AI systems, including its specific elements as well as the practical examples set out therein, are equally relevant in the context of Article 50(3) AI Act.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1805,7 +1811,7 @@
         "attaches_to_obligation": "ART50-OBL-3",
         "paragraph_ref": 105,
         "section_ref": "5.1.3",
-        "verbatim_text": "The scope of the information to be provided: Deployers are required to inform natural persons concerned that they are exposed to an emotion recognition system or to a biometric categorisation system, which is being operated. The AI Act does not require including information about the reasons for the system's operation, or if the system also processes information for purposes other than emotion recognition or biometric categorisation, which are required to be disclosed under Union data protection law (see Section 5.3.).",
+        "verbatim_text": "The scope of the information to be provided: Deployers are required to inform natural persons concerned that they are exposed to an emotion recognition system or to a biometric categorisation system, which is being operated. The AI Act does not require including information about the reasons for the system’s operation, or if the system also processes information for purposes other than emotion recognition or biometric categorisation, which are required to be disclosed under Union data protection law (see Section 5.3.).",
         "atom_type": "definition_clarification"
       },
       {
@@ -1829,7 +1835,7 @@
         "attaches_to_obligation": "ART50-OBL-3",
         "paragraph_ref": 107,
         "section_ref": "5.1.3",
-        "verbatim_text": "- A centrally placed pop-up with an onboarding message before a computer game is launched indicating that the player's face is recorded, capturing their emotions.",
+        "verbatim_text": "- A centrally placed pop-up with an onboarding message before a computer game is launched indicating that the player’s face is recorded, capturing their emotions.",
         "atom_type": "example_compliance"
       },
       {
@@ -1837,7 +1843,7 @@
         "attaches_to_obligation": "ART50-OBL-3",
         "paragraph_ref": 107,
         "section_ref": "5.1.3",
-        "verbatim_text": "- A visible notice at each possible entrance to an exhibition room with information that visitors' facial images are captured when entering the room to assign them to a specific age group.",
+        "verbatim_text": "- A visible notice at each possible entrance to an exhibition room with information that visitors’ facial images are captured when entering the room to assign them to a specific age group.",
         "atom_type": "example_compliance"
       },
       {
@@ -1892,7 +1898,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 113,
         "section_ref": "6.1.1",
-        "verbatim_text": "Resemblance: Article 3(60) AI Act specifies that AI-generated or manipulated image, audio or video content must `resemble' existing subjects to constitute a deep fake. Recital 134 AI Act adds that such resemblance should be `appreciable'. AI-generated or manipulated image, audio or video content appreciably resembles a subject if there is a high level of similarity between the deep fake content and the subject (including any of its recognisable elements) being simulated by the deep fake. The content does not need to be identical to the subject. Whether the level of resemblance is appreciable is a case-by-case assessment to be done by the deployer based on an objective comparison between the simulated subject and the deep fake content, based on, among others, the extent to which characteristic or distinctive features are represented by the deep fake.",
+        "verbatim_text": "Resemblance: Article 3(60) AI Act specifies that AI-generated or manipulated image, audio or video content must ‘resemble’ existing subjects to constitute a deep fake. Recital 134 AI Act adds that such resemblance should be ‘appreciable’. AI-generated or manipulated image, audio or video content appreciably resembles a subject if there is a high level of similarity between the deep fake content and the subject (including any of its recognisable elements) being simulated by the deep fake. The content does not need to be identical to the subject. Whether the level of resemblance is appreciable is a case-by-case assessment to be done by the deployer based on an objective comparison between the simulated subject and the deep fake content, based on, among others, the extent to which characteristic or distinctive features are represented by the deep fake.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1908,7 +1914,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 113,
         "section_ref": "6.1.1",
-        "verbatim_text": "Persons, objects, places, entities or events: Article 3(60) AI Act specifies that AI-generated or manipulated image, audio or video content should resemble existing `persons, objects, places, entities or events' to constitute a deep fake. `Persons' is to be understood as realistic, human beings (including digital replicas of real persons, realistic AI-generated human avatars or personas, and personal characteristics or expressions, such as image, voice, behaviour, performances etc.). `Objects' is to be understood as realistic, inanimate material items, including buildings, artworks, machinery, consumer goods etc. `Places' is to be understood as realistic locations. `Entities' is to be understood as realistic, non-human but animate beings including animals or other biological lifeforms. `Events' is to be understood as realistic scenes or situations that can involve persons, objects, places and entities (e.g. evoking historical events or the depiction of professional or consumer services).",
+        "verbatim_text": "Persons, objects, places, entities or events: Article 3(60) AI Act specifies that AI-generated or manipulated image, audio or video content should resemble existing ‘persons, objects, places, entities or events’ to constitute a deep fake. ‘Persons’ is to be understood as realistic, human beings (including digital replicas of real persons, realistic AI-generated human avatars or personas, and personal characteristics or expressions, such as image, voice, behaviour, performances etc.). ‘Objects’ is to be understood as realistic, inanimate material items, including buildings, artworks, machinery, consumer goods etc. ‘Places’ is to be understood as realistic locations. ‘Entities’ is to be understood as realistic, non-human but animate beings including animals or other biological lifeforms. ‘Events’ is to be understood as realistic scenes or situations that can involve persons, objects, places and entities (e.g. evoking historical events or the depiction of professional or consumer services).",
         "atom_type": "definition_clarification"
       },
       {
@@ -1916,7 +1922,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 113,
         "section_ref": "6.1.1",
-        "verbatim_text": "False appearance to a person to be authentic or truthful: Fourth, Article 3(60) AI Act specifies that the AI-generated or manipulated image, audio or video content resembling existing persons, objects, places, entities or events 'would falsely appear to a person to be authentic or truthful'. This criterion relates to the essential characteristic of deep fake content and its capacity to potentially deceive or mislead a person regarding the content's authenticity or truthfulness.Content authenticity refers to whether the content is genuinely what it purports to be in terms of its source or creation process (including e.g. the involvement of real human beings or animals and their actual behaviour or actions, the actual appearance or use of objects or the delivery of services, the accurate unfolding or course of an event). Truthfulness pertains to the veracity of the content (e.g. factual correctness of the representations in the deep fake).",
+        "verbatim_text": "False appearance to a person to be authentic or truthful: Fourth, Article 3(60) AI Act specifies that the AI-generated or manipulated image, audio or video content resembling existing persons, objects, places, entities or events ‘would falsely appear to a person to be authentic or truthful’. This criterion relates to the essential characteristic of deep fake content and its capacity to potentially deceive or mislead a person regarding the content’s authenticity or truthfulness.Content authenticity refers to whether the content is genuinely what it purports to be in terms of its source or creation process (including e.g. the involvement of real human beings or animals and their actual behaviour or actions, the actual appearance or use of objects or the delivery of services, the accurate unfolding or course of an event). Truthfulness pertains to the veracity of the content (e.g. factual correctness of the representations in the deep fake).",
         "atom_type": "definition_clarification"
       },
       {
@@ -1924,7 +1930,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 114,
         "section_ref": "6.1.1",
-        "verbatim_text": "Whether content `falsely appears to a person to be authentic or truthful' should be assessed as a whole, taking into account the level of resemblance, the potential substantive message of the content, the intended and foreseeable deployment contexts, the environment in which the content is presented, and the intended and reasonably foreseeable audience composition and their expectations. However, this assessment is objective and does not require the intention of the deployer to deceive or mislead the natural persons exposed to the content for it to constitute a deepfake.",
+        "verbatim_text": "Whether content ‘falsely appears to a person to be authentic or truthful’ should be assessed as a whole, taking into account the level of resemblance, the potential substantive message of the content, the intended and foreseeable deployment contexts, the environment in which the content is presented, and the intended and reasonably foreseeable audience composition and their expectations. However, this assessment is objective and does not require the intention of the deployer to deceive or mislead the natural persons exposed to the content for it to constitute a deepfake.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1940,7 +1946,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 114,
         "section_ref": "6.1.1",
-        "verbatim_text": "For image and video content, it is acknowledged that a high degree of photorealism renders it more likely that such content should be considered a deep fake (as it likely resembles existing subjects), but photorealism alone is not determinative for the assessment. What should still be assessed, is whether such content is capable of deceiving or misleading a person regarding the content's authenticity or truthfulness while taking into account, among others, the intended and foreseeable deployment context.",
+        "verbatim_text": "For image and video content, it is acknowledged that a high degree of photorealism renders it more likely that such content should be considered a deep fake (as it likely resembles existing subjects), but photorealism alone is not determinative for the assessment. What should still be assessed, is whether such content is capable of deceiving or misleading a person regarding the content’s authenticity or truthfulness while taking into account, among others, the intended and foreseeable deployment context.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1963,7 +1969,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 116,
         "section_ref": "6.1.1",
-        "verbatim_text": "In a similar vein, AI-supported manipulation of insignificant substantive or technical aspects of pre-existing content may be of minor relevance for a person's assessment of the authenticity or truthfulness of the content, not rendering the resulting content to become a deep fake. This could include, for example, editing background details (e.g. removing passerby), lighting adjustments, adapting audio parameters, colour correction, noise reduction or removal, improving accessibility or file compression, cosmetic adjustments and enhancements. Whether the manipulation will fall into this category depends on the context and the impact on the persons' perception of the content's authenticity or truthfulness in the specific case. For example, AI-powered colour correction, background extensions of existing content, adjustments or replacements of backgrounds for clearly aesthetic purposes, compositions and arrangements of existing products, or re-scaling of images applied in product advertisements or packaging is likely to have only a minor impact on a person's perception of the authenticity and truthfulness of the advertisement and the product. Conversely, substantial AI-powered editing of background details of journalistic images beyond standard technical, editorial practices may negatively affect a person's perception of the content's authenticity and truthfulness.",
+        "verbatim_text": "In a similar vein, AI-supported manipulation of insignificant substantive or technical aspects of pre-existing content may be of minor relevance for a person’s assessment of the authenticity or truthfulness of the content, not rendering the resulting content to become a deep fake. This could include, for example, editing background details (e.g. removing passerby), lighting adjustments, adapting audio parameters, colour correction, noise reduction or removal, improving accessibility or file compression, cosmetic adjustments and enhancements. Whether the manipulation will fall into this category depends on the context and the impact on the persons’ perception of the content’s authenticity or truthfulness in the specific case. For example, AI-powered colour correction, background extensions of existing content, adjustments or replacements of backgrounds for clearly aesthetic purposes, compositions and arrangements of existing products, or re-scaling of images applied in product advertisements or packaging is likely to have only a minor impact on a person’s perception of the authenticity and truthfulness of the advertisement and the product. Conversely, substantial AI-powered editing of background details of journalistic images beyond standard technical, editorial practices may negatively affect a person’s perception of the content’s authenticity and truthfulness.",
         "atom_type": "definition_clarification"
       },
       {
@@ -1979,7 +1985,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 116,
         "section_ref": "6.1.1",
-        "verbatim_text": "- AI-generated audio involving voice cloning of a newspaper podcast's regular presenters and a guest interlocutor discussing some news events.",
+        "verbatim_text": "- AI-generated audio involving voice cloning of a newspaper podcast’s regular presenters and a guest interlocutor discussing some news events.",
         "atom_type": "example_violation"
       },
       {
@@ -2018,7 +2024,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 116,
         "section_ref": "6.1.1",
-        "verbatim_text": "- An AI-generated image of a product in advertisement or packaging that can affect the audience's perception and mislead as to the actual product appearance, characteristics or use (e.g. making the product appear not identical to the real product, more appealing or with improved quality than in real life).",
+        "verbatim_text": "- An AI-generated image of a product in advertisement or packaging that can affect the audience’s perception and mislead as to the actual product appearance, characteristics or use (e.g. making the product appear not identical to the real product, more appealing or with improved quality than in real life).",
         "atom_type": "example_violation"
       },
       {
@@ -2105,7 +2111,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 117,
         "section_ref": "6.1.2",
-        "verbatim_text": "Article 50(4), first subparagraph, AI Act obliges deployers of AI systems that generate or manipulate image, audio or video content constituting a deep fake to `disclose that the deep fake content has been artificially generated or manipulated'. Recital 134 AI Act clarifies that deployers using AI systems to generate or manipulate deep fake content should clearly and distinguishably disclose that such content has been artificially created or manipulated by labelling the AI output accordingly and disclosing its artificial origin. Labelling or disclosure methods applied in accordance with Article 50(4), first subparagraph, AI Act should be understandable and perceivable by natural persons (e.g. with visible or audible labels), without them needing to rely on any specific technical tools or performing dedicated actions.",
+        "verbatim_text": "Article 50(4), first subparagraph, AI Act obliges deployers of AI systems that generate or manipulate image, audio or video content constituting a deep fake to ‘disclose that the deep fake content has been artificially generated or manipulated’. Recital 134 AI Act clarifies that deployers using AI systems to generate or manipulate deep fake content should clearly and distinguishably disclose that such content has been artificially created or manipulated by labelling the AI output accordingly and disclosing its artificial origin. Labelling or disclosure methods applied in accordance with Article 50(4), first subparagraph, AI Act should be understandable and perceivable by natural persons (e.g. with visible or audible labels), without them needing to rely on any specific technical tools or performing dedicated actions.",
         "atom_type": "definition_clarification"
       },
       {
@@ -2177,7 +2183,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 121,
         "section_ref": "6.1.3",
-        "verbatim_text": "The above content categories may also apply to programme(s) that should be understood as an individual item within a schedule or catalogue, established by a media service provider, that is comparable in form and content to television broadcasting. The reference to `works' in the context of Article 50(4) AI Act has no bearing on whether the content qualifies for protection under Union law on copyright and related rights.",
+        "verbatim_text": "The above content categories may also apply to programme(s) that should be understood as an individual item within a schedule or catalogue, established by a media service provider, that is comparable in form and content to television broadcasting. The reference to ‘works’ in the context of Article 50(4) AI Act has no bearing on whether the content qualifies for protection under Union law on copyright and related rights.",
         "atom_type": "definition_clarification"
       },
       {
@@ -2201,7 +2207,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 122,
         "section_ref": "6.1.3",
-        "verbatim_text": "In addition, the condition that content should `evidently' fall in one of the above content categories excludes content from the scope of those content categories if its nature is exclusively informative or commercial and is recognisable as such (e.g. news reporting). In this respect, some kinds of content (e.g. advertisements or documentaries) containing deep fakes might be regarded as evidently creative or fictional works in certain, specific situations, but not in others, since the assessment is case-specific. When the deep fake combines multiple characters (e.g. informative and creative), the informative character should always prevail and require compliance with the standard labelling requirements.",
+        "verbatim_text": "In addition, the condition that content should ‘evidently’ fall in one of the above content categories excludes content from the scope of those content categories if its nature is exclusively informative or commercial and is recognisable as such (e.g. news reporting). In this respect, some kinds of content (e.g. advertisements or documentaries) containing deep fakes might be regarded as evidently creative or fictional works in certain, specific situations, but not in others, since the assessment is case-specific. When the deep fake combines multiple characters (e.g. informative and creative), the informative character should always prevail and require compliance with the standard labelling requirements.",
         "atom_type": "exception_narrowing"
       },
       {
@@ -2217,7 +2223,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 124,
         "section_ref": "6.1.3",
-        "verbatim_text": "Appropriate safeguards for the rights and freedoms of third parties: Recital 134 AI Act clarifies that compliance with the attenuated transparency obligation and the use of artistic, creative, satirical or fictional deep fakes must be `subject to appropriate safeguards for the rights and freedoms of third parties'. Therefore, deployers need to ensure that the rights and freedoms of third parties (including e.g. their right to the protection of personal data or intellectual property rights) are adequately safeguarded and respected, when creating or publishing deep fakes, even if the deep fake is to be considered artistic, creative, satirical or fictional. Reliance on the attenuated transparency obligation cannot be a justification for failing to respect the fundamental rights of individuals or rightsholders under Union law on intellectual property or Union data protection law.",
+        "verbatim_text": "Appropriate safeguards for the rights and freedoms of third parties: Recital 134 AI Act clarifies that compliance with the attenuated transparency obligation and the use of artistic, creative, satirical or fictional deep fakes must be ‘subject to appropriate safeguards for the rights and freedoms of third parties’. Therefore, deployers need to ensure that the rights and freedoms of third parties (including e.g. their right to the protection of personal data or intellectual property rights) are adequately safeguarded and respected, when creating or publishing deep fakes, even if the deep fake is to be considered artistic, creative, satirical or fictional. Reliance on the attenuated transparency obligation cannot be a justification for failing to respect the fundamental rights of individuals or rightsholders under Union law on intellectual property or Union data protection law.",
         "atom_type": "definition_clarification"
       },
       {
@@ -2296,7 +2302,7 @@
         "attaches_to_obligation": "ART50-OBL-4",
         "paragraph_ref": 126,
         "section_ref": "6.1.5",
-        "verbatim_text": "The transparency obligation under Article 50(4), first subparagraph, AI Act will interact with the obligations of providers of VLOPs and VLOSEs to identify and mitigate systemic risks pursuant to Articles 34 and 35 DSA, in particular, Article 35(1)(k) DSA. The latter provision lists, among the possible risk-mitigation measures that providers of VLOPs and VLOSEs may adopt, measures ensuring that `an item of information, whether it constitutes a generated or manipulated image, audio or video that appreciably resembles existing persons, objects, places or other entities or events and falsely appears to a person to be authentic or truthful is distinguishable through prominent markings when presented on their online interfaces'. In addition, providers of VLOPs and VLOSEs may also provide an easy-to-use functionality which enables recipients of the service to indicate such information. While this DSA provision seems similar to Article 50(4) AI Act, it is complementary to it and contains two important distinctions:",
+        "verbatim_text": "The transparency obligation under Article 50(4), first subparagraph, AI Act will interact with the obligations of providers of VLOPs and VLOSEs to identify and mitigate systemic risks pursuant to Articles 34 and 35 DSA, in particular, Article 35(1)(k) DSA. The latter provision lists, among the possible risk-mitigation measures that providers of VLOPs and VLOSEs may adopt, measures ensuring that ‘an item of information, whether it constitutes a generated or manipulated image, audio or video that appreciably resembles existing persons, objects, places or other entities or events and falsely appears to a person to be authentic or truthful is distinguishable through prominent markings when presented on their online interfaces’. In addition, providers of VLOPs and VLOSEs may also provide an easy-to-use functionality which enables recipients of the service to indicate such information. While this DSA provision seems similar to Article 50(4) AI Act, it is complementary to it and contains two important distinctions:",
         "atom_type": "definition_clarification"
       },
       {
@@ -2389,7 +2395,7 @@
         "attaches_to_obligation": "ART50-OBL-4b",
         "paragraph_ref": 131,
         "section_ref": "6.2.1",
-        "verbatim_text": "On matters of public interest: The text should inform the public `on matters of public interest'. In general, such matters should be understood to cover those relevant to society at large, whether at a local, national, Union or international level, and meriting public debate or scrutiny. In that regard, texts should be considered to address public interest matters if they cover topics on politics and democratic processes, public administration and services, the administration of justice and law enforcement, the protection of fundamental rights, public security, public health, environmental protection, consumer safety, and any economic, financial, political, scientific, or cultural development that may be relevant subject of public debate. Matters that may be considered to be of public interest can evolve over time and across contexts.",
+        "verbatim_text": "On matters of public interest: The text should inform the public ‘on matters of public interest’. In general, such matters should be understood to cover those relevant to society at large, whether at a local, national, Union or international level, and meriting public debate or scrutiny. In that regard, texts should be considered to address public interest matters if they cover topics on politics and democratic processes, public administration and services, the administration of justice and law enforcement, the protection of fundamental rights, public security, public health, environmental protection, consumer safety, and any economic, financial, political, scientific, or cultural development that may be relevant subject of public debate. Matters that may be considered to be of public interest can evolve over time and across contexts.",
         "atom_type": "definition_clarification"
       },
       {
@@ -2397,7 +2403,7 @@
         "attaches_to_obligation": "ART50-OBL-4b",
         "paragraph_ref": 131,
         "section_ref": "6.2.1",
-        "verbatim_text": "- AI-generated summary of a human-authored article on a newspaper's website discussing a recent decision by a town council.",
+        "verbatim_text": "- AI-generated summary of a human-authored article on a newspaper’s website discussing a recent decision by a town council.",
         "atom_type": "example_violation"
       },
       {
@@ -2413,7 +2419,7 @@
         "attaches_to_obligation": "ART50-OBL-4b",
         "paragraph_ref": 131,
         "section_ref": "6.2.1",
-        "verbatim_text": "- AI-manipulated corporate reports published on a listed company's website containing investor information.",
+        "verbatim_text": "- AI-manipulated corporate reports published on a listed company’s website containing investor information.",
         "atom_type": "example_violation"
       },
       {
@@ -2421,7 +2427,7 @@
         "attaches_to_obligation": "ART50-OBL-4b",
         "paragraph_ref": 131,
         "section_ref": "6.2.1",
-        "verbatim_text": "- AI-generated message on a meteorological institute's social media profile warning citizens about stormy weather and related precautionary measures.",
+        "verbatim_text": "- AI-generated message on a meteorological institute’s social media profile warning citizens about stormy weather and related precautionary measures.",
         "atom_type": "example_violation"
       },
       {
@@ -2437,7 +2443,7 @@
         "attaches_to_obligation": "ART50-OBL-4b",
         "paragraph_ref": 131,
         "section_ref": "6.2.1",
-        "verbatim_text": "- AI-manipulated text that is part of a company's advertisement or product descriptions (not including any claims related to e.g. health, consumer safety or sustainability).",
+        "verbatim_text": "- AI-manipulated text that is part of a company’s advertisement or product descriptions (not including any claims related to e.g. health, consumer safety or sustainability).",
         "atom_type": "scope_exclusion"
       },
       {
@@ -2525,7 +2531,7 @@
         "attaches_to_obligation": "ART50-OBL-4b",
         "paragraph_ref": 138,
         "section_ref": "6.2.3",
-        "verbatim_text": "- AI-generated sustainability reports published on a listed company's website having undergone human review by professionals in relevant functions (e.g. compliance).",
+        "verbatim_text": "- AI-generated sustainability reports published on a listed company’s website having undergone human review by professionals in relevant functions (e.g. compliance).",
         "atom_type": "example_compliance"
       },
       {
@@ -2565,7 +2571,7 @@
         "attaches_to_obligation": "ART50-OBL-4b",
         "paragraph_ref": 140,
         "section_ref": "6.2.5",
-        "verbatim_text": "For Union media law, editorial responsibility is a crucial concept defined in Article 2(8) of Regulation (EU) 2024/1083 (the European Media Freedom Act or EMFA). In that context, `editorial responsibility' means `the exercise of effective control both over the selection of programmes or press publications and over their organisation, for the purposes of the provision of a media service, regardless of the existence of liability under national law for the service provided'. In certain situations, this definition may overlap with the notion of editorial responsibility used in Article 50(4), second subparagraph, AI Act, in particular where the deployers of the AI system also qualify as media service providers under the EMFA. Editorial responsibility within the meaning of Article 50(4) AI Act should therefore be interpreted in line with the existing media acquis, notwithstanding the fact that it remains a distinct concept that may also apply in broader contexts and to other deployers, so long as they assume editorial responsibility for the text publication. Media service providers may rely on their existing editorial processes and standards to benefit from the exception under Article 50(4), second paragraph, AI Act.",
+        "verbatim_text": "For Union media law, editorial responsibility is a crucial concept defined in Article 2(8) of Regulation (EU) 2024/1083 (the European Media Freedom Act or EMFA). In that context, ‘editorial responsibility’ means ‘the exercise of effective control both over the selection of programmes or press publications and over their organisation, for the purposes of the provision of a media service, regardless of the existence of liability under national law for the service provided’. In certain situations, this definition may overlap with the notion of editorial responsibility used in Article 50(4), second subparagraph, AI Act, in particular where the deployers of the AI system also qualify as media service providers under the EMFA. Editorial responsibility within the meaning of Article 50(4) AI Act should therefore be interpreted in line with the existing media acquis, notwithstanding the fact that it remains a distinct concept that may also apply in broader contexts and to other deployers, so long as they assume editorial responsibility for the text publication. Media service providers may rely on their existing editorial processes and standards to benefit from the exception under Article 50(4), second paragraph, AI Act.",
         "atom_type": "definition_clarification"
       },
       {
@@ -2755,7 +2761,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 61,
         "section_ref": "4.1.2",
-        "verbatim_text": "`Virtual reality' covers AI technologies that enable users to experience and interact with a computer-generated environment simulating physical presence and that allow real-time user interaction with that environment.",
+        "verbatim_text": "‘Virtual reality’ covers AI technologies that enable users to experience and interact with a computer-generated environment simulating physical presence and that allow real-time user interaction with that environment.",
         "atom_type": "definition_clarification"
       },
       {
@@ -2763,7 +2769,7 @@
         "attaches_to_obligation": "ART50-OBL-2",
         "paragraph_ref": 61,
         "section_ref": "4.1.2",
-        "verbatim_text": "As virtual and augmented reality is made up of a time-based sequence of images, optionally synchronised with audio, that represents visual change over time, it can be regarded as `video' content.",
+        "verbatim_text": "As virtual and augmented reality is made up of a time-based sequence of images, optionally synchronised with audio, that represents visual change over time, it can be regarded as ‘video’ content.",
         "atom_type": "definition_clarification"
       },
       {

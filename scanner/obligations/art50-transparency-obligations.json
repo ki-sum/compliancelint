@@ -112,13 +112,19 @@
       "exceptions": [
         {
           "condition": "obvious_from_circumstances",
-          "description": "Disclosure is not required when it is 'obvious from the circumstances and context of use' that the person is interacting with an AI system",
-          "note": "This exception should be interpreted narrowly \u2014 most conversational AI interactions are NOT obviously AI-driven",
+          "description": "Disclosure is not required where it is obvious 'from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use' that the person is interacting with an AI system (Art. 50(1), first sentence)",
+          "note": "Commission Guidelines C(2026) 7702 (Official Journal of the European Union, C/2026/6005), point 45: 'The exception should be interpreted restrictively given that it deprives natural persons from the protection and the right to be informed with clear and distinguishable disclosures that they are interacting with AI systems.' Point 45 lists the factors of the assessment and examples where the exception applies and where it does not.",
           "_history": [
             {
               "burden_of_proof": "The deployer bears the burden of demonstrating that AI interaction is obvious from context",
               "superseded_on": "2026-12-07",
               "correction": "ai-act-backtest-2026-12 (Q-032)"
+            },
+            {
+              "description": "Disclosure is not required when it is 'obvious from the circumstances and context of use' that the person is interacting with an AI system",
+              "note": "This exception should be interpreted narrowly \u2014 most conversational AI interactions are NOT obviously AI-driven",
+              "superseded_on": "2026-12-09",
+              "correction": "quotation marks around words that are not the wording of Art. 50(1); the note stated our own reading instead of the Guidelines"
             }
           ]
         },
