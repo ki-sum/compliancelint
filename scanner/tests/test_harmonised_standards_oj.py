@@ -209,7 +209,14 @@ def test_obligation_related_standards_named():
     s17 = _json(os.path.join(OBLIGATIONS, "art17-quality-management.json"))["_metadata"]["related_standards"]
     assert any(s.startswith("EN 18286:2026") for s in s17["published"])
     s05 = _json(os.path.join(OBLIGATIONS, "art05-prohibited-practices.json"))["_metadata"]["related_standards"]
-    assert any("C(2025) 884" in s for s in s05["published"])
+    # Engine check of 2026-12-09: C(2025) 884 only approved the draft; the guidelines are C(2025) 5052 final.
+    assert any("C(2025) 5052 final, 29 July 2025" in s for s in s05["published"])
+    assert not any("884" in s for s in s05["published"])
+    # The GPAI Code of Practice was published on 10 July 2025 (2 May 2025 is the Art. 56(9) deadline).
+    for f in ("art53-obligations-gpai-providers.json", "art55-gpai-systemic-risk.json"):
+        std = _json(os.path.join(OBLIGATIONS, f))["_metadata"]["related_standards"]
+        assert any("General-Purpose AI Code of Practice (published on 10 July 2025" in s for s in std["published"]), f
+        assert not any("Code of Practice" in s for s in std["upcoming"]), f
     s09 = _json(os.path.join(OBLIGATIONS, "art09-risk-management.json"))["_metadata"]["related_standards"]
     assert any("C(2025) 3871" in s for s in s09["upcoming"])
 

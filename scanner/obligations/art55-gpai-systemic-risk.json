@@ -16,11 +16,10 @@
     "related_standards": {
       "published": [
         "ISO/IEC 23894:2023 -- AI risk management",
-        "NIST AI 600-1 -- AI Risk Management Framework: GPAI Profile"
+        "NIST AI 600-1 -- AI Risk Management Framework: GPAI Profile",
+        "General-Purpose AI Code of Practice (published on 10 July 2025; assessed as an adequate voluntary tool by the Commission and the Board on 1 August 2025)"
       ],
-      "upcoming": [
-        "EU AI Office Code of Practice for GPAI (published 2025-05-02)"
-      ]
+      "upcoming": []
     }
   },
   "obligations": [

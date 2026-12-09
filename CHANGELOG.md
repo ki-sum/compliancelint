@@ -53,6 +53,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
   Art. 50(1) and point 45 of the Guidelines.
 - All 304 guidance quotes of the Art. 50 Guidelines are byte-equal to the Official Journal text (51 still had the
   quotation marks of the July PDF; wording unchanged).
+- Related-standards citations: the Commission Guidelines on prohibited AI practices are C(2025) 5052 final of 29 July
+  2025 (C(2025) 884 only approved the draft), and the General-Purpose AI Code of Practice is listed as published on
+  10 July 2025 and assessed adequate on 1 August 2025 (Art. 53, 55; it was still listed as upcoming with the Art. 56(9)
+  deadline of 2 May 2025 as its date).
 
 ### Added
 - Every scan result and action plan starts with `results_basis`: "These results map the answers given by your own AI
