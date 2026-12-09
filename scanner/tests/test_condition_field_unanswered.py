@@ -35,7 +35,9 @@ def _gap(prefix: str, article_key: str, obligation_id: str, answers):
 CASES = [
     # (obligation file prefix, answers key, obligation id, condition field, value that makes it not applicable)
     ("art49-", "art49", "ART49-OBL-2", "claims_art6_3_exception", False),
-    ("art52-", "art52", "ART52-OBL-1", "is_gpai_with_systemic_risk", False),
+    # The Art. 52 example (is_gpai_with_systemic_risk) left on 2026-12-09: Art. 52 follows art52.systemic_risk_grounds
+    # (o3 AF C2, engine note); ART10-OBL-6 shows the same three states.
+    ("art10-", "art10", "ART10-OBL-6", "uses_model_training", True),
     ("art48-", "art48", "ART48-OBL-4a", "has_notified_body_assessment", False),
 ]
 

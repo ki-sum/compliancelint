@@ -29,7 +29,9 @@ def _unknown(log):
 def test_an_obligations_context_field_is_a_field_of_its_article():
     # ART49-OBL-2 (Art. 6(3) exception registration) and the Art. 52 obligations (systemic-risk GPAI).
     assert _unknown(_coerce_article_fields("art49", {"claims_art6_3_exception": False})[1]) == []
-    assert _unknown(_coerce_article_fields("art52", {"is_gpai_with_systemic_risk": True})[1]) == []
+    assert _unknown(_coerce_article_fields("art52", {"systemic_risk_grounds": ["high_impact_capabilities"]})[1]) == []
+    # 2026-12-09: no Art. 52 record reads is_gpai_with_systemic_risk any more (the Art. 51(1) grounds decide).
+    assert _unknown(_coerce_article_fields("art52", {"is_gpai_with_systemic_risk": True})[1]) == ["art52.is_gpai_with_systemic_risk"]
 
 
 def test_every_field_the_dashboard_settings_pin_passes_the_gate_silently():

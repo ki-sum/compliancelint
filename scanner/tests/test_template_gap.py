@@ -210,8 +210,11 @@ def test_the_two_applicability_answers_of_art49_and_art52_are_in_the_template():
     template = _build_answers_template()
     assert "claims_art6_3_exception" in template["art49"]
     assert template["art49"]["claims_art6_3_exception"] is None
-    assert "is_gpai_with_systemic_risk" in template["art52"]
-    assert template["art52"]["is_gpai_with_systemic_risk"] is None
+    # 2026-12-09 (o3 AF C2, engine note): the Art. 52 records follow the Art. 51(1) grounds; the general systemic-risk
+    # answer is no longer asked under art52.
+    assert "is_gpai_with_systemic_risk" not in template["art52"]
+    assert template["art52"]["systemic_risk_grounds"] is None
     # Wording of the legal review of 2026-10-12 (item J17), which writes "Article".
     assert "Article 6(3)" in _FIELD_DESCRIPTIONS["art49"]["claims_art6_3_exception"]
-    assert "Article 51(1)" in _FIELD_DESCRIPTIONS["art52"]["is_gpai_with_systemic_risk"]
+    assert "is_gpai_with_systemic_risk" not in _FIELD_DESCRIPTIONS["art52"]
+    assert "Art. 51(1)" in _FIELD_DESCRIPTIONS["art52"]["systemic_risk_grounds"]

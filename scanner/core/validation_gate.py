@@ -19,7 +19,7 @@ Design principles:
 import difflib
 from typing import Any
 
-from core.context import _AUX_FIELDS, _BOOL_FIELDS, _LIST_FIELDS, _NUMBER_FIELDS, _parse_number
+from core.context import _AUX_FIELDS, _BOOL_FIELDS, _LIST_FIELDS, _NULLABLE_LIST_FIELDS, _NUMBER_FIELDS, _parse_number
 from core.obligation_lookup import context_fields_for_article
 from core.protocol import BaseArticleModule
 
@@ -343,7 +343,7 @@ def _coerce_string_to_article_dict(article_key: str, value: str) -> dict | None:
         for field_name in _BOOL_FIELDS.get(article_key, []):
             result[field_name] = None
         for field_name in _LIST_FIELDS.get(article_key, []):
-            result[field_name] = []
+            result[field_name] = None if field_name in _NULLABLE_LIST_FIELDS.get(article_key, []) else []
         return result
 
     # "NON_COMPLIANT - ..." → all bools = False (conservative)
@@ -352,7 +352,7 @@ def _coerce_string_to_article_dict(article_key: str, value: str) -> dict | None:
         for field_name in _BOOL_FIELDS.get(article_key, []):
             result[field_name] = False
         for field_name in _LIST_FIELDS.get(article_key, []):
-            result[field_name] = []
+            result[field_name] = None if field_name in _NULLABLE_LIST_FIELDS.get(article_key, []) else []
         return result
 
     # "COMPLIANT - ..." → all bools = True
@@ -361,7 +361,7 @@ def _coerce_string_to_article_dict(article_key: str, value: str) -> dict | None:
         for field_name in _BOOL_FIELDS.get(article_key, []):
             result[field_name] = True
         for field_name in _LIST_FIELDS.get(article_key, []):
-            result[field_name] = []
+            result[field_name] = None if field_name in _NULLABLE_LIST_FIELDS.get(article_key, []) else []
         return result
 
     return None
@@ -403,6 +403,8 @@ def _coerce_article_fields(article_key: str, fields: dict) -> tuple[dict, list[d
     for field_name in _LIST_FIELDS.get(article_key, []):
         if field_name in result and not isinstance(result[field_name], list):
             val = result[field_name]
+            if val is None and field_name in _NULLABLE_LIST_FIELDS.get(article_key, []):
+                continue  # null = cannot be determined, [] = none of them (decision 1)
             result[field_name] = [val] if val else []
             log.append({
                 "action": "to_list",
@@ -580,6 +582,8 @@ def _validate_article_fields(article_key: str, fields: dict) -> tuple[list[Valid
             # List fields are optional — empty list is fine
             continue
         val = fields[field_name]
+        if val is None and field_name in _NULLABLE_LIST_FIELDS.get(article_key, []):
+            continue  # null = cannot be determined (decision 1)
         if not isinstance(val, list):
             errors.append(ValidationError(
                 article=article_key,
@@ -659,7 +663,8 @@ def _build_article_schema_hint(article_key: str) -> dict:
     for field_name in _BOOL_FIELDS.get(article_key, []):
         hint[field_name] = "true | false | null"
     for field_name in _LIST_FIELDS.get(article_key, []):
-        hint[field_name] = '["evidence text", ...]'
+        nullable = field_name in _NULLABLE_LIST_FIELDS.get(article_key, [])
+        hint[field_name] = '[...] | null' if nullable else '["evidence text", ...]'
     for field_name in _NUMBER_FIELDS.get(article_key, []):
         hint[field_name] = "number | null"
     return hint

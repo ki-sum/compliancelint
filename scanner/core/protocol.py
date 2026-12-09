@@ -1068,6 +1068,13 @@ class BaseArticleModule:
                     "general-purpose AI model within Article 3(63) nor a representative of such a provider; Articles "
                     "91(5) and 92(5) address the provider or its representative."
                 )))
+            elif self._model_answers(ctx)[0] is False:
+                # Engine XD-602 (2026-12-09): no general-purpose AI model, so no "model concerned" about which
+                # information can be requested (as review F4 for the Art. 51 records).
+                rules.append((set(self._MODEL_PROVIDER_OR_REPRESENTATIVE_RECORDS), (
+                    "Not applicable: the answers state that there is no general-purpose AI model within Article 3(63); "
+                    "Articles 91(5) and 92(5) concern the information about the general-purpose AI model concerned."
+                )))
         if self._model_provider_excluded(ctx):
             rules.append((set(self._ART52_PROVIDER_RECORDS), (
                 "Not applicable: the answers state that this organisation is not the provider of a general-purpose AI "

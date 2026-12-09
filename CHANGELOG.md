@@ -35,7 +35,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - General-purpose AI models: Art. 52(1) and (2) follow the high-impact-capability condition of Art. 51(1)(a) and
   Art. 52(5) a designation by the Commission (new answer `art52.systemic_risk_grounds`); Art. 51 and 52(6) stay for the
   authorised representative; Art. 54 is split into the provider's and the representative's duties; Art. 91(5) and
-  92(5) stay for the provider or its representative.
+  92(5) stay for the provider or its representative, and go when there is no general-purpose AI model (no "model
+  concerned"). An unanswered `art52.systemic_risk_grounds` stays null (the answers template and the type coercion
+  used to turn it into [], which reads "meets neither"). The general answer `art52.is_gpai_with_systemic_risk` is no
+  longer asked; the Art. 52 records no longer name it as their condition.
 - New obligation ART49-OBL-5: high-risk AI systems referred to in point 2 of Annex III are registered at national level
   (Art. 49(5)); addressed to providers and deployers, as the paragraph names no registrant. Art. 9(3) is no longer an
   obligation of its own but a scope note on every Art. 9 obligation ("The risks referred to in this Article shall

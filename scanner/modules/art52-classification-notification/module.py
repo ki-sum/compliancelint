@@ -20,7 +20,8 @@ Obligation mapping:
   ART52-OBL-6  → UNABLE_TO_DETERMINE always (Commission obligation, not provider)
 
 Boundary cases:
-  - OBL-1 is a provider obligation with context_skip_field "is_gpai_with_systemic_risk".
+  - OBL-1 is a provider obligation; it, PERM-2, OBL-5 and PERM-5 follow art52.systemic_risk_grounds (the Art. 51(1)
+    grounds, BaseArticleModule._record_exclusions; o3 output AF, C2).
     Uses _finding_from_answer() — has the provider notified the Commission?
   - PERM-2 is a permission (MAY) — not enforceable. Always UTD with informational note.
   - OBL-5 is a manual provider obligation — reassessment request content cannot be
@@ -93,7 +94,7 @@ class Art52Module(BaseArticleModule):
         # ── ART52-OBL-1: Commission notification within 2 weeks ──
         # Art. 52(1): Provider SHALL notify Commission without delay and within
         # 2 weeks after systemic risk threshold is met.
-        # Conditional on is_gpai_with_systemic_risk (BaseArticleModule._apply_record_gates).
+        # Conditional on the Art. 51(1)(a) ground in art52.systemic_risk_grounds (BaseArticleModule._apply_record_gates).
         findings.append(self._finding_from_answer(
             obligation_id="ART52-OBL-1",
             answer=has_commission_notification,

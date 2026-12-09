@@ -462,13 +462,12 @@
       "overall": "unable_to_determine"
     },
     "art91": {
-      "overall": "unable_to_determine",
-      "legal_basis": "Art. 91(5) / 92(5): \"The provider of the general-purpose AI model concerned, or its representative shall supply the information requested\" — not the provider (art51.is_gpai_model=false), but whether this organisation is a representative of such a provider is unanswered, so the record stays to check (decision 1; o3 output AF, C3, 2026-12-09)"
+      "overall": "not_applicable",
+      "legal_basis": "Art. 91(5) / 92(5): \"The provider of the general-purpose AI model concerned, or its representative shall supply the information requested\" — the answers state that there is no general-purpose AI model (art51.is_gpai_model=false), so there is no model concerned (engine XD-602, 2026-12-09; as review F4 for the Art. 51 records)"
     },
     "art92": {
-      "note": "Evaluation cooperation readiness not determined",
-      "overall": "unable_to_determine",
-      "legal_basis": "Art. 91(5) / 92(5): \"The provider of the general-purpose AI model concerned, or its representative shall supply the information requested\" — not the provider (art51.is_gpai_model=false), but whether this organisation is a representative of such a provider is unanswered, so the record stays to check (decision 1; o3 output AF, C3, 2026-12-09)"
+      "overall": "not_applicable",
+      "legal_basis": "Art. 91(5) / 92(5): \"The provider of the general-purpose AI model concerned, or its representative shall supply the information requested\" — the answers state that there is no general-purpose AI model (art51.is_gpai_model=false), so there is no model concerned (engine XD-602, 2026-12-09; as review F4 for the Art. 51 records)"
     },
     "art111": {
       "overall": "unable_to_determine",

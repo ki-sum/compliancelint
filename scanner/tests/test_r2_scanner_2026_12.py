@@ -562,3 +562,52 @@ def test_ag_a2_grounds_description_names_the_presumption_and_the_external_design
     assert f"Art. 51(2): \"{presumption}\"" in d
     assert ("A designation is a decision of the Commission, not a fact of the project: that no designation appears in "
             "the project files does not show that there is none (answer null if you cannot determine it).") in d
+
+
+def test_xd602_no_general_purpose_ai_model_no_model_concerned(tmp_path):
+    # Engine XD-602 (2026-12-09): Art. 91(5) / 92(5) concern "the general-purpose AI model concerned"; with the model
+    # answered no there is none, whatever the representative answer (as review F4 for the Art. 51 records).
+    for rep in (None, True):
+        no_model = _ctx(scope={"is_gpai_provider": False, "is_authorised_representative": rep}, art51={"is_gpai_model": False})
+        r91 = _scan("art91-documentation-duty", no_model, tmp_path)
+        r92 = _scan("art92-cooperation-with-evaluations", no_model, tmp_path)
+        assert _level(r91, "ART91-OBL-5") == NA, rep
+        assert _level(r92, "ART92-OBL-5") == NA, rep
+        assert "no general-purpose AI model" in _description(r91, "ART91-OBL-5")
+    open_model = _ctx(scope={"is_gpai_provider": False, "is_authorised_representative": None}, art51={"is_gpai_model": None})
+    assert _level(_scan("art91-documentation-duty", open_model, tmp_path), "ART91-OBL-5") != NA
+
+
+def test_art52_records_carry_no_general_systemic_risk_skip():
+    # Engine note 2026-12-09: the records still named is_gpai_with_systemic_risk as context_skip_field — the reading
+    # o3 AF C2 rejected; Art. 52(1) / (2) / (5) follow art52.systemic_risk_grounds (record gates).
+    for o in _obligations("art52-classification-notification.json")["obligations"]:
+        assert o.get("context_skip_field") != "is_gpai_with_systemic_risk", o["id"]
+
+
+def test_grounds_unanswered_keeps_art52_to_check(tmp_path):
+    # Decision 1: "null if you cannot determine it" must not become [] ("meets neither") on the way in - the answers
+    # template pre-filled [] and the list coercion turned null into [] (found 2026-12-09 by the template test).
+    from core.context import _build_answers_template
+    assert _build_answers_template()["art52"]["systemic_risk_grounds"] is None
+    model_provider = _ctx(scope={"is_gpai_provider": True}, art51={"is_gpai_model": True},
+                          art52={"systemic_risk_grounds": None})
+    result = _scan("art52-classification-notification", model_provider, tmp_path)
+    assert _level(result, "ART52-OBL-1") != NA and _level(result, "ART52-OBL-5") != NA
+
+
+def test_the_validation_gate_keeps_null_grounds():
+    from core.validation_gate import _coerce_article_fields
+    fields, log = _coerce_article_fields("art52", {"systemic_risk_grounds": None})
+    assert fields["systemic_risk_grounds"] is None
+    assert not [e for e in log if e["action"] == "to_list"]
+    assert _coerce_article_fields("art52", {"systemic_risk_grounds": "high_impact_capabilities"})[0]["systemic_risk_grounds"] == ["high_impact_capabilities"]
+
+
+def test_the_validation_gate_accepts_null_grounds():
+    # Found by the full run (2026-12-09): cl_scan_all refused art52 with grounds null as a format error.
+    from core.validation_gate import run_gate
+    gate = run_gate({"art52": {"systemic_risk_grounds": None, "has_commission_notification": None}})
+    assert "art52" not in gate.invalid_articles
+    gate = run_gate({"art52": "NOT_APPLICABLE"})
+    assert gate.coerced_answers["art52"]["systemic_risk_grounds"] is None  # a whole-article string concludes no grounds

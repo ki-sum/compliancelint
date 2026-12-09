@@ -26,6 +26,12 @@ from dataclasses import dataclass, field, asdict
 from typing import Optional
 
 
+# List fields whose null means "cannot be determined" while [] is an answer ("none of them"): the template asks with
+# null and null stays null (decision 1: an unanswered question never makes a record not applicable). 2026-12-09.
+_NULLABLE_LIST_FIELDS: dict = {
+    "art52": ["systemic_risk_grounds"],
+}
+
 # Fields that must be lists (never strings) per article — used by get_article_answers()
 _LIST_FIELDS: dict = {
     "art8":  ["section_2_evidence"],
@@ -401,11 +407,11 @@ _TEMPLATE_GAP_FIELDS: dict = {
         "art22": ["has_mandate_authority_contact"],
         "art25": ["has_third_party_written_agreement", "has_open_source_exception"],
         "art26": ["has_log_retention", "has_affected_persons_notification"],
-        # Applicability answers of ART49-OBL-2 and of the conditional Art. 52 records. Until 2026-10-12 only the
-        # dashboard's settings supplied them, so without a dashboard those records could not be decided.
+        # Applicability answer of ART49-OBL-2. Until 2026-10-12 only the dashboard's settings supplied it, so without a
+        # dashboard that record could not be decided. (The Art. 52 records follow art52.systemic_risk_grounds since
+        # 2026-12-09.)
         "art49": ["claims_art6_3_exception"],
         "art51": ["has_systemic_risk_assessment", "has_commission_designation"],
-        "art52": ["is_gpai_with_systemic_risk"],
         "art53": ["has_copyright_policy", "has_training_data_summary", "training_data_summary_public",
                   "is_open_source_gpai", "has_systemic_risk"],
         "art54": ["is_open_source_gpai", "has_systemic_risk"],
@@ -730,6 +736,8 @@ class ProjectContext:
         for field in _LIST_FIELDS.get(article_key, []):
             if field in result and not isinstance(result[field], list):
                 val = result[field]
+                if val is None and field in _NULLABLE_LIST_FIELDS.get(article_key, []):
+                    continue
                 result[field] = [val] if val else []
 
         # Coerce bool fields: string → bool/None, int → bool
@@ -774,7 +782,7 @@ def _build_answers_template() -> dict:
         for field_name in _BOOL_FIELDS.get(art_key, []):
             fields[field_name] = None
         for field_name in _LIST_FIELDS.get(art_key, []):
-            fields[field_name] = []
+            fields[field_name] = None if field_name in _NULLABLE_LIST_FIELDS.get(art_key, []) else []
         for field_name in _NUMBER_FIELDS.get(art_key, []):
             fields[field_name] = None
         # Free-text slots the module reads (evidence, reasoning, descriptions) — the ones with a description;

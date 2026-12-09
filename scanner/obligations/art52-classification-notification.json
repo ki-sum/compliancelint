@@ -27,8 +27,7 @@
       "modality": "shall",
       "addressee": "provider",
       "scope_limitation": "Only applies to providers of GPAI models meeting systemic risk threshold",
-      "context_skip_field": "is_gpai_with_systemic_risk",
-      "context_skip_value": false,
+      "_context_skip_note": "2026-12-09 (o3 output AF, C2; engine note): context_skip_field is_gpai_with_systemic_risk removed. Art. 52(1) and (2) follow the high-impact-capability condition of Art. 51(1)(a) and Art. 52(5) a designation under Art. 52(4), decided from art52.systemic_risk_grounds by the record gates; a general systemic-risk answer does not exclude 52(1), as Art. 52(2) lets a model meeting 51(1)(a) be argued not to present systemic risk.",
       "decomposed_atoms": [
         {
           "atom": "commission_notification",
@@ -53,8 +52,7 @@
       "modality": "may",
       "addressee": "provider",
       "scope_limitation": "Only applies to providers who have notified under Art. 52(1)",
-      "context_skip_field": "is_gpai_with_systemic_risk",
-      "context_skip_value": false,
+      "_context_skip_note": "2026-12-09 (o3 output AF, C2; engine note): context_skip_field is_gpai_with_systemic_risk removed. Art. 52(1) and (2) follow the high-impact-capability condition of Art. 51(1)(a) and Art. 52(5) a designation under Art. 52(4), decided from art52.systemic_risk_grounds by the record gates; a general systemic-risk answer does not exclude 52(1), as Art. 52(2) lets a model meeting 51(1)(a) be argued not to present systemic risk.",
       "decomposed_atoms": [
         {
           "atom": "rebuttal_right",
@@ -74,8 +72,7 @@
       "modality": "shall",
       "addressee": "provider",
       "scope_limitation": "Only applies to providers requesting reassessment of systemic risk designation",
-      "context_skip_field": "is_gpai_with_systemic_risk",
-      "context_skip_value": false,
+      "_context_skip_note": "2026-12-09 (o3 output AF, C2; engine note): context_skip_field is_gpai_with_systemic_risk removed. Art. 52(1) and (2) follow the high-impact-capability condition of Art. 51(1)(a) and Art. 52(5) a designation under Art. 52(4), decided from art52.systemic_risk_grounds by the record gates; a general systemic-risk answer does not exclude 52(1), as Art. 52(2) lets a model meeting 51(1)(a) be argued not to present systemic risk.",
       "decomposed_atoms": [
         {
           "atom": "reassessment_request_content",
@@ -95,8 +92,7 @@
       "modality": "may",
       "addressee": "provider",
       "scope_limitation": "Only applies to providers designated under Art. 52(4)",
-      "context_skip_field": "is_gpai_with_systemic_risk",
-      "context_skip_value": false,
+      "_context_skip_note": "2026-12-09 (o3 output AF, C2; engine note): context_skip_field is_gpai_with_systemic_risk removed. Art. 52(1) and (2) follow the high-impact-capability condition of Art. 51(1)(a) and Art. 52(5) a designation under Art. 52(4), decided from art52.systemic_risk_grounds by the record gates; a general systemic-risk answer does not exclude 52(1), as Art. 52(2) lets a model meeting 51(1)(a) be argued not to present systemic risk.",
       "decomposed_atoms": [
         {
           "atom": "reassessment_request_right",
