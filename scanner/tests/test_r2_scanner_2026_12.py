@@ -85,8 +85,9 @@ def test_xd021_xd003_model_records_outside_chapter_v_survive_an_ai_system_exit(t
     ("art111-transitional-provisions", "ART111-OBL-3"),
 ])
 def test_xd004_not_the_models_provider(tmp_path, module_dir, oid):
-    # Art. 91(5): "The provider of the general-purpose AI model concerned ... shall supply the information requested."
-    ctx = _ctx(scope={"is_gpai_provider": False})
+    # Art. 91(5): "The provider of the general-purpose AI model concerned, or its representative shall supply the
+    # information requested." (92(5) the same) — so 91 / 92 also need the representative answer (o3 output AF, C3).
+    ctx = _ctx(scope={"is_gpai_provider": False, "is_authorised_representative": False})
     assert _level(_scan(module_dir, ctx, tmp_path), oid) == NA
     assert _level(_scan(module_dir, _ctx(), tmp_path), oid) != NA
 
@@ -319,18 +320,66 @@ def test_c8_not_a_model_removes_arts_51_and_52_for_a_representative(tmp_path):
 
 # ── Q-059: JSON conditions of records the modules report themselves ──
 
-def test_q059_art52_1_and_5_need_systemic_risk(tmp_path):
-    # Art. 52(1): "Where a general-purpose AI model meets the condition referred to in Article 51(1), point (a)";
-    # Art. 52(5): "a provider whose model has been designated as a general-purpose AI model with systemic risk".
+def test_q059_af_c2_art52_follows_the_art51_1_grounds(tmp_path):
+    # Art. 52(1) / (2): "a general-purpose AI model [that] meets the condition referred to in Article 51(1), point (a)";
+    # Art. 52(5): "a provider whose model has been designated ... pursuant to paragraph 4". A general "not systemic risk"
+    # answer does not exclude 52(1): under 52(2) a model meeting 51(1)(a) may be argued not to present systemic risk
+    # (o3 output AF, C2, adjudicated 2026-12-09).
     model_provider = {"is_gpai_provider": True}
-    no_risk = _ctx(scope={**model_provider, "is_gpai_with_systemic_risk": False}, art51={"is_gpai_model": True})
-    result = _scan("art52-classification-notification", no_risk, tmp_path)
+    scan = lambda **extra: _scan("art52-classification-notification",
+                                 _ctx(scope=model_provider, art51={"is_gpai_model": True}, **extra), tmp_path)
+    result = scan(art52={"systemic_risk_grounds": []})
     assert _level(result, "ART52-OBL-1") == NA and _level(result, "ART52-OBL-5") == NA
     assert _level(result, "ART52-OBL-6") != NA
-    own_answer = _ctx(scope=model_provider, art51={"is_gpai_model": True}, art52={"is_gpai_with_systemic_risk": False})
-    assert _level(_scan("art52-classification-notification", own_answer, tmp_path), "ART52-OBL-1") == NA
-    open_ = _ctx(scope=model_provider, art51={"is_gpai_model": True})
-    assert _level(_scan("art52-classification-notification", open_, tmp_path), "ART52-OBL-1") != NA
+    designated = scan(art52={"systemic_risk_grounds": ["commission_designation"]})
+    assert _level(designated, "ART52-OBL-1") == NA and _level(designated, "ART52-OBL-5") != NA
+    high_impact = scan(art52={"systemic_risk_grounds": ["high_impact_capabilities"]})
+    assert _level(high_impact, "ART52-OBL-1") != NA and _level(high_impact, "ART52-OBL-5") == NA
+    general_no = scan(art52={"is_gpai_with_systemic_risk": False})
+    assert _level(general_no, "ART52-OBL-1") != NA and _level(general_no, "ART52-OBL-5") != NA
+    assert _level(scan(), "ART52-OBL-1") != NA
+
+
+def test_af_c2_grounds_reach_the_scanner():
+    out = _override({"gpaiSystemicRiskGrounds": ["high_impact_capabilities"]})
+    assert out["art52"]["systemic_risk_grounds"] == ["high_impact_capabilities"]
+    assert "art52" not in _override({"gpaiSystemicRiskGrounds": None})
+
+
+def test_af_c3_art91_5_and_92_5_bind_the_models_representative(tmp_path):
+    # Art. 91(5) / 92(5): "The provider of the general-purpose AI model concerned, or its representative shall supply
+    # the information requested."; Art. 111(3) addresses "Providers of general-purpose AI models" only.
+    representative = _ctx(scope={"is_gpai_provider": False, "is_authorised_representative": True},
+                          art51={"is_gpai_model": True})
+    assert _level(_scan("art91-documentation-duty", representative, tmp_path), "ART91-OBL-5") != NA
+    assert _level(_scan("art92-cooperation-with-evaluations", representative, tmp_path), "ART92-OBL-5") != NA
+    assert _level(_scan("art111-transitional-provisions", representative, tmp_path), "ART111-OBL-3") == NA
+    neither = _ctx(scope={"is_gpai_provider": False, "is_authorised_representative": False},
+                   art51={"is_gpai_model": True})
+    assert _level(_scan("art91-documentation-duty", neither, tmp_path), "ART91-OBL-5") == NA
+
+
+def test_af_a1_a2_records():
+    obl = {o["id"]: o for o in _obligations("art49-registration.json")["obligations"]}
+    assert obl["ART49-OBL-5"]["addressee"] == "provider_and_deployer"  # Art. 49(5) names no registrant
+    for o in _obligations("art09-risk-management.json")["obligations"]:
+        if o["id"].startswith("ART09-OBL-"):
+            assert o["scope_note"]["source"] == "Art. 9(3)", o["id"]  # "the risks referred to in this Article"
+
+
+def _description(result, oid):
+    return next(f.description for f in result.findings if f.obligation_id == oid)
+
+
+def test_af_wording(tmp_path):
+    points = _scan("art43-conformity-assessment", _ctx(art6={"annex_iii_categories": ["1(b)"]}), tmp_path)
+    assert "none of which is in points 2 to 8" in _description(points, "ART43-OBL-2")
+    no_25_1 = _scan("art25-value-chain-responsibilities", _ctx(art25={"has_rebranding_or_modification": False}), tmp_path)
+    assert "detected" not in _description(no_25_1, "ART25-CLS-1")
+    ruled_out = _scan("art25-value-chain-responsibilities", _ctx(art25={"considered_provider_art25_3": False}), tmp_path)
+    assert "rule out" in _description(ruled_out, "ART25-CLS-3")
+    applies = _scan("art25-value-chain-responsibilities", _ctx(art25={"considered_provider_art25_3": True}), tmp_path)
+    assert "put into service under that name or trademark" in _description(applies, "ART25-CLS-3")
 
 
 ANNEX_III_NOT_POINT_2 = (
@@ -498,5 +547,4 @@ def test_q051_systemic_risk_and_open_source_reach_arts_53_and_54():
     for article in ("art53", "art54", "art55"):
         assert out[article]["has_systemic_risk"] is True, article
     assert out["art53"]["is_open_source_gpai"] is True and out["art54"]["is_open_source_gpai"] is True
-    # Art. 52(1) / (5) read art52's own systemic-risk answer (Q-059).
-    assert out["art52"]["is_gpai_with_systemic_risk"] is True
+    assert "art52" not in out  # Art. 52 follows the Art. 51(1) grounds, not this answer (o3 AF C2)

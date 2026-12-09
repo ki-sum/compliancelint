@@ -726,11 +726,10 @@ _WIZARD_TO_SCANNER_FIELDS: dict = {
     # If we add a wizard question specifically about Art.25(3) in
     # future, restore the mapping here.
     # §AT.19 Phase 2c (2026-05-13) — wizard expansion +2 questions
-    # Arts. 52(1) / (5), 53(2), 54(6) and 55 read the systemic-risk answer of their own article (engine R2-4 Q-051,
-    # Q-059, 2026-12-08).
+    # Arts. 53(2), 54(6) and 55 read the systemic-risk answer of their own article (engine R2-4 Q-051, 2026-12-08);
+    # Art. 52 follows the Art. 51(1) grounds instead (gpaiSystemicRiskGrounds below; o3 output AF, C2).
     "isGpaiWithSystemicRisk": [
         ("_scope", "is_gpai_with_systemic_risk"),
-        ("art52", "is_gpai_with_systemic_risk"),
         ("art53", "has_systemic_risk"),
         ("art54", "has_systemic_risk"),
         ("art55", "has_systemic_risk"),
@@ -994,6 +993,14 @@ def _apply_wizard_overrides_to_answers(
         for art_key, field_name in mappings:
             article_dict = _safe_subdict(art_key)
             article_dict[field_name] = bool(val)
+
+    # Art. 51(1) grounds, a list: "high_impact_capabilities" (point (a)), "commission_designation" (point (b));
+    # [] = neither. Art. 52(1) / (2) and 52(5) are decided from them (o3 output AF, C2, 2026-12-09).
+    grounds = wizard_answers.get("gpaiSystemicRiskGrounds")
+    if isinstance(grounds, list):
+        _safe_subdict("art52")["systemic_risk_grounds"] = [
+            g for g in grounds if g in ("high_impact_capabilities", "commission_designation")
+        ]
 
     role = wizard_answers.get("gpaiRole")
     is_gpai = wizard_answers.get("isGpai")

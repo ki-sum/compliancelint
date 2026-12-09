@@ -968,6 +968,9 @@ class BaseArticleModule:
     # Duties of the model's provider among them (R2-4 XD-004): Art. 91(5) "The provider of the general-purpose AI model
     # concerned ...", Art. 92(5), Art. 111(3) "Providers of general-purpose AI models ...".
     _MODEL_PROVIDER_RECORDS = frozenset({"ART91-OBL-5", "ART92-OBL-5", "ART111-OBL-3"})
+    # Art. 91(5) / 92(5) also bind the provider's representative: "The provider of the general-purpose AI model
+    # concerned, or its representative shall supply the information requested" (o3 output AF, C3).
+    _MODEL_PROVIDER_OR_REPRESENTATIVE_RECORDS = frozenset({"ART91-OBL-5", "ART92-OBL-5"})
     # Art. 54: the provider's duties 54(1), (2), (4), (6) and the authorised representative's own 54(3), (5)
     # (R2-4 XD-005, XD-006, XD-019).
     _ART54_PROVIDER_RECORDS = frozenset({"ART54-OBL-1", "ART54-OBL-2", "ART54-OBL-4", "ART54-EXC-6"})
@@ -1048,30 +1051,45 @@ class BaseArticleModule:
                 f"[{legal_basis}] {reason}",
             ))
 
-        # Duties of the model's provider (R2-4 XD-004).
-        if self._model_provider_excluded(ctx) or self._model_out_of_scope(ctx):
+        # Duties of the model's provider (R2-4 XD-004); Art. 91(5) / 92(5) also of its representative (AF C3).
+        if self._model_out_of_scope(ctx):
             rules.append((set(self._MODEL_PROVIDER_RECORDS), (
-                "Not applicable: the answers state that this organisation is not the provider of a general-purpose AI "
-                "model within Article 3(63), or that the model is outside the scope of the Regulation (Article 2); "
-                "this provision addresses the provider of the general-purpose AI model."
+                "Not applicable: the answers state that the general-purpose AI model is outside the scope of the "
+                "Regulation (Article 2)."
             )))
+        if self._model_provider_excluded(ctx):
+            rules.append((set(self._MODEL_PROVIDER_RECORDS - self._MODEL_PROVIDER_OR_REPRESENTATIVE_RECORDS), (
+                "Not applicable: the answers state that this organisation is not the provider of a general-purpose AI "
+                "model within Article 3(63); Article 111(3) addresses providers of general-purpose AI models."
+            )))
+            if scope.get("is_authorised_representative") is False:
+                rules.append((set(self._MODEL_PROVIDER_OR_REPRESENTATIVE_RECORDS), (
+                    "Not applicable: the answers state that this organisation is neither the provider of a "
+                    "general-purpose AI model within Article 3(63) nor a representative of such a provider; Articles "
+                    "91(5) and 92(5) address the provider or its representative."
+                )))
         if self._model_provider_excluded(ctx):
             rules.append((set(self._ART52_PROVIDER_RECORDS), (
                 "Not applicable: the answers state that this organisation is not the provider of a general-purpose AI "
                 "model within Article 3(63); Article 52(1), (2) and (5) address the provider."
             )))
 
-        # Art. 52(1) / (2) need Art. 51(1)(a), Art. 52(5) a designation under Art. 52(4) (Q-059).
-        systemic = (ctx.get_article_answers("art52") or {}).get("is_gpai_with_systemic_risk")
-        if systemic is None:
-            systemic = scope.get("is_gpai_with_systemic_risk")
-        if systemic is False:
-            rules.append((set(self._ART52_PROVIDER_RECORDS), (
-                "Not applicable: Article 52(1) and (2) concern a general-purpose AI model that meets the condition "
-                "referred to in Article 51(1), point (a), and Article 52(5) a model designated as a general-purpose AI "
-                "model with systemic risk; the answers state that the model is not a general-purpose AI model with "
-                "systemic risk."
-            )))
+        # Art. 52(1) / (2) need the Art. 51(1)(a) condition, Art. 52(5) a designation under Art. 52(4) — decided from
+        # the Art. 51(1) grounds; a general "not systemic risk" answer does not exclude 52(1), as a model meeting
+        # 51(1)(a) may be argued not to present systemic risk under 52(2) (Q-059; o3 output AF, C2).
+        grounds = (ctx.get_article_answers("art52") or {}).get("systemic_risk_grounds")
+        if isinstance(grounds, list):
+            if "high_impact_capabilities" not in grounds:
+                rules.append(({"ART52-OBL-1", "ART52-PERM-2"}, (
+                    "Not applicable: the answers establish that the model does not meet the high-impact-capability "
+                    "condition in Article 51(1), point (a), which triggers the provider's notification under Article "
+                    "52(1) and the opportunity for substantiated arguments under Article 52(2)."
+                )))
+            if "commission_designation" not in grounds:
+                rules.append(({"ART52-OBL-5", "ART52-PERM-5"}, (
+                    "Not applicable: the answers establish that the model has not been designated by the Commission "
+                    "under Article 52(4); the reassessment request of Article 52(5) therefore does not arise."
+                )))
 
         # Art. 41(5): "Where providers of high-risk AI systems or general-purpose AI models do not comply with the
         # common specifications ..." — goes only when both addressees are excluded (R2-4 XD-017).
@@ -1123,7 +1141,8 @@ class BaseArticleModule:
             if not numbers & {2, 3, 4, 5, 6, 7, 8}:
                 rules.append(({"ART43-OBL-2"}, (
                     "Not applicable: Article 43(2) concerns high-risk AI systems referred to in points 2 to 8 of "
-                    f"Annex III; the answers place the system in Annex III point(s) {self._points_text(points)} only."
+                    f"Annex III; the answers place the system in Annex III point(s) {self._points_text(points)}, none "
+                    "of which is in points 2 to 8."
                 )))
             # A bare "1" may be point 1(a): nothing is concluded from it.
             if (1, "a") not in points and (1, None) not in points:

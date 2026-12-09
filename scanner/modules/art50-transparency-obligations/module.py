@@ -331,9 +331,11 @@ class Art50Module(BaseArticleModule):
                 )
                 findings = self._set_not_applicable(
                     findings, ("ART50-OBL-6",),
-                    "Not applicable: Article 50(6) preserves the requirements and obligations set out in Chapter III and "
-                    "other transparency obligations laid down in Union or national law from being affected by Article "
-                    "50(1) to (4); none of paragraphs 1 to 4 applies to this system.",
+                    "Not applicable: Article 50(6) imposes no duty of its own; it states that paragraphs 1 to 4 do not "
+                    "affect the requirements and obligations set out in Chapter III and are without prejudice to other "
+                    "transparency obligations laid down in Union or national law for deployers of AI systems. None of "
+                    "paragraphs 1 to 4 applies to this system; those other requirements continue to apply under their "
+                    "own terms.",
                 )
             details["obligation_coverage"] = {
                 "total_obligations": len(engine.obligations),

@@ -184,8 +184,8 @@ class TestPhase2cWizardExpansion:
     """§AT.19 Phase 2c (2026-05-13) — 2 new wizard fields added."""
 
     def test_isGpaiWithSystemicRisk_overrides_scope_and_the_articles_that_read_it(self):
-        # Arts. 52(1) / (5), 53(2), 54(6) and 55 read their own article's systemic-risk answer (engine R2-4 Q-051,
-        # Q-059, founder D-026, 2026-12-08).
+        # Arts. 53(2), 54(6) and 55 read their own article's systemic-risk answer (engine R2-4 Q-051, founder D-026,
+        # 2026-12-08); Art. 52 follows the Art. 51(1) grounds, not this answer (o3 output AF, C2, 2026-12-09).
         compliance_answers = {
             "_scope": {"is_gpai_with_systemic_risk": True},
             "art52": {"is_gpai_with_systemic_risk": True},
@@ -195,7 +195,7 @@ class TestPhase2cWizardExpansion:
         assert compliance_answers["_scope"]["is_gpai_with_systemic_risk"] is False
         for article in ("art53", "art54", "art55"):
             assert compliance_answers[article]["has_systemic_risk"] is False, article
-        assert compliance_answers["art52"]["is_gpai_with_systemic_risk"] is False
+        assert compliance_answers["art52"]["is_gpai_with_systemic_risk"] is True  # untouched
 
     def test_claimsArt63Exception_overrides_scope_and_art49(self):
         compliance_answers = {}

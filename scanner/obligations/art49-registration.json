@@ -101,7 +101,7 @@
       "source_quote": "High-risk AI systems referred to in point 2 of Annex III shall be registered at national level.",
       "deontic_type": "obligation",
       "modality": "shall",
-      "addressee": "provider",
+      "addressee": "provider_and_deployer",
       "scope_limitation": "Only applies to high-risk AI systems referred to in point 2 of Annex III (critical infrastructure); those systems are excepted from registration in the EU database under Article 49(1) and (3)",
       "decomposed_atoms": [
         {
@@ -113,15 +113,16 @@
       "automation_assessment": {
         "level": "partial"
       },
-      "_addressee_note": "2026-12-09 (engine R2-4 (d) D2, Q-061, founder D-026): Art. 49(5) does not name who registers; the record is addressed to the provider, who registers the other high-risk AI systems under Art. 49(1)."
+      "_addressee_note": "2026-12-09 (engine R2-4 (d) D2, Q-061; o3 output AF, A1): Art. 49(5) names no registrant, unlike Art. 49(1) (provider or authorised representative) and 49(3) (public-sector deployers); who registers follows the national registration arrangements, so the record is shown to providers and deployers."
     }
   ],
   "summary": {
     "total_obligations": 4,
     "obligation_count": 4,
     "addressee_breakdown": {
-      "provider": 3,
-      "deployer": 1
+      "provider": 2,
+      "deployer": 1,
+      "provider_and_deployer": 1
     },
     "automation_breakdown": {
       "full": 0,

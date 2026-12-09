@@ -100,8 +100,11 @@ class Art25Module(BaseArticleModule):
                 level=ComplianceLevel.NOT_APPLICABLE,
                 confidence=Confidence.MEDIUM,
                 description=(
-                    "No rebranding, substantial modification, or intended purpose change detected. "
-                    "Art. 25(1) provider reclassification does not apply to this system."
+                    "The answers exclude the three circumstances of Art. 25(1): (a) putting this organisation's name "
+                    "or trademark on a high-risk AI system already placed on the market or put into service, (b) a "
+                    "substantial modification of such a system in such a way that it remains high-risk, and (c) a "
+                    "modification of the intended purpose of a system not classified as high-risk in such a way that "
+                    "it becomes high-risk. Art. 25(1) does not make this organisation the provider on these facts."
                 ),
                 gap_type=GapType.PROCESS,
                 is_informational=True,
@@ -165,10 +168,12 @@ class Art25Module(BaseArticleModule):
                 level=ComplianceLevel.NOT_APPLICABLE,
                 confidence=Confidence.HIGH,
                 description=(
-                    "The profile does not establish that this organisation is the manufacturer of a product covered by "
-                    "Section A of Annex I whose high-risk AI system safety component is placed on the market together "
-                    "with the product, or put into service after the product has been placed on the market, under its "
-                    "name or trademark. Art. 25(3) product manufacturer classification does not apply."
+                    "The answers rule out at least one condition of Art. 25(3): this organisation is not the "
+                    "manufacturer of the product; or the high-risk AI system is not a safety component of a product "
+                    "covered by the Union harmonisation legislation listed in Section A of Annex I; or the system is "
+                    "neither placed on the market together with the product under the product manufacturer's name or "
+                    "trademark nor put into service under that name or trademark after the product has been placed on "
+                    "the market. Art. 25(3) does not apply on these facts."
                 ),
                 gap_type=GapType.PROCESS,
                 is_informational=True,
@@ -181,9 +186,12 @@ class Art25Module(BaseArticleModule):
                 level=ComplianceLevel.PARTIAL,
                 confidence=Confidence.HIGH,
                 description=(
-                    "The profile states that the high-risk AI system is a safety component of a product covered by "
-                    "Section A of Annex I and goes out under this product manufacturer's name or trademark. Under Art. "
-                    "25(3), the product manufacturer SHALL be considered the provider and is subject to the "
+                    "The answers state that this organisation manufactures a product covered by the Union "
+                    "harmonisation legislation listed in Section A of Annex I, that the high-risk AI system is a safety "
+                    "component of that product, and that the system is (a) placed on the market together with the "
+                    "product under the product manufacturer's name or trademark, or (b) put into service under that "
+                    "name or trademark after the product has been placed on the market. Under Art. 25(3), the product "
+                    "manufacturer SHALL be considered the provider of that high-risk AI system and is subject to the "
                     "obligations under Art. 16."
                 ),
                 gap_type=GapType.PROCESS,

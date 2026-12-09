@@ -60,7 +60,7 @@ _LIST_FIELDS: dict = {
     "art41": [],
     "art49": [],
     "art51": [],
-    "art52": [],
+    "art52": ["systemic_risk_grounds"],
     "art53": ["documentation_evidence", "downstream_doc_evidence"],
     "art54": ["representative_evidence"],
     "art55": ["evaluation_evidence"],
@@ -407,6 +407,24 @@ with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 # Art. 50(4) second subparagraph had no answer field, so ART50-OBL-4b — and with it Art. 50(5) — could never be
 # settled, and the Art. 2(12) contradiction check missed that Art. 50 case (acceptance round 2, 2026-10-09).
+# Art. 51(1) grounds for Art. 52 (o3 output AF, C2, 2026-12-09).
+_FIELD_DESCRIPTIONS.setdefault("art52", {})["systemic_risk_grounds"] = (
+    "The conditions of Art. 51(1) the general-purpose AI model meets, as a list: \"high_impact_capabilities\" (point "
+    "(a): high impact capabilities evaluated on the basis of appropriate technical tools and methodologies, including "
+    "indicators and benchmarks) and/or \"commission_designation\" (point (b): based on a decision of the Commission, ex "
+    "officio or following a qualified alert from the scientific panel, it has capabilities or an impact equivalent to "
+    "those of point (a) — a designation under Art. 52(4)); [] if it meets neither; null if you cannot determine it from "
+    "the project."
+)
+# Art. 25(1)(a)-(c) (o3 output AF, D1, 2026-12-09).
+_FIELD_DESCRIPTIONS.setdefault("art25", {})["has_rebranding_or_modification"] = (
+    "true if this organisation, as a distributor, importer, deployer or other third party, (a) puts its name or "
+    "trademark on a high-risk AI system already placed on the market or put into service, (b) makes a substantial "
+    "modification to such a high-risk AI system in such a way that it remains a high-risk AI system pursuant to Art. "
+    "6, or (c) modifies the intended purpose of an AI system that has not been classified as high-risk and has already "
+    "been placed on the market or put into service in such a way that it becomes a high-risk AI system (Art. 25(1)); "
+    "false if none of (a) to (c) applies; null if you cannot determine it from the project."
+)
 # Art. 25(3)(a) / (b) (engine R2-4 C12, Q-054, founder D-026, 2026-12-08).
 _FIELD_DESCRIPTIONS.setdefault("art25", {})["considered_provider_art25_3"] = (
     "true if this organisation manufactures a product covered by the Union harmonisation legislation listed in "

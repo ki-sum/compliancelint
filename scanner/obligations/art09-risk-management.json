@@ -68,6 +68,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -101,6 +105,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -238,6 +246,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -261,6 +273,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -279,6 +295,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -297,6 +317,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -326,7 +350,11 @@
           "article": 13,
           "context": "Transparency and provision of information to deployers"
         }
-      ]
+      ],
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
+      }
     },
     {
       "id": "ART09-OBL-5d",
@@ -349,6 +377,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -377,6 +409,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -400,6 +436,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -428,6 +468,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -451,6 +495,10 @@
       ],
       "automation_assessment": {
         "level": "partial"
+      },
+      "scope_note": {
+        "source": "Art. 9(3)",
+        "source_quote": "The risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system, or the provision of adequate technical information."
       }
     },
     {
@@ -516,7 +564,7 @@
       "general_obligations": "ART09-OBL-1 through ART09-OBL-8b — apply to ALL high-risk AI systems",
       "conditional": "ART09-OBL-9 — applies only when system may affect children or vulnerable groups",
       "permissions": "ART09-PERM-7, ART09-PERM-10 — permissions (may), not obligations (shall)",
-      "art9_3": "Art. 9(3) limits the risks of Art. 9(2)(a)-(d) to those that may be reasonably mitigated or eliminated; it is a scope note of ART09-OBL-2a to -2d, not a record of its own (engine R2-4 (d) D3, Q-061, founder D-026, 2026-12-09)"
+      "art9_3": "Art. 9(3) limits \"the risks referred to in this Article\" to those that may be reasonably mitigated or eliminated through the development or design of the high-risk AI system or the provision of adequate technical information; it is a scope note on every Art. 9 obligation record, not a record of its own (engine R2-4 (d) D3, Q-061; o3 output AF, A2; 2026-12-09)"
     }
   }
 }

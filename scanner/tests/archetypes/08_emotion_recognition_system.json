@@ -462,13 +462,13 @@
       "overall": "unable_to_determine"
     },
     "art91": {
-      "overall": "not_applicable",
-      "legal_basis": "art51.is_gpai_model=false: this organisation is not the provider of a general-purpose AI model, so the model provider's record goes (engine R2-4 XD-004, founder D-026, 2026-12-08)"
+      "overall": "unable_to_determine",
+      "legal_basis": "Art. 91(5) / 92(5): \"The provider of the general-purpose AI model concerned, or its representative shall supply the information requested\" — not the provider (art51.is_gpai_model=false), but whether this organisation is a representative of such a provider is unanswered, so the record stays to check (decision 1; o3 output AF, C3, 2026-12-09)"
     },
     "art92": {
       "note": "Evaluation cooperation readiness not determined",
-      "overall": "not_applicable",
-      "legal_basis": "art51.is_gpai_model=false: this organisation is not the provider of a general-purpose AI model, so the model provider's record goes (engine R2-4 XD-004, founder D-026, 2026-12-08)"
+      "overall": "unable_to_determine",
+      "legal_basis": "Art. 91(5) / 92(5): \"The provider of the general-purpose AI model concerned, or its representative shall supply the information requested\" — not the provider (art51.is_gpai_model=false), but whether this organisation is a representative of such a provider is unanswered, so the record stays to check (decision 1; o3 output AF, C3, 2026-12-09)"
     },
     "art111": {
       "overall": "unable_to_determine",

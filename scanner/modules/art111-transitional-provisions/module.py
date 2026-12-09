@@ -198,11 +198,12 @@ class Art111Module(BaseArticleModule):
                 level=ComplianceLevel.NOT_APPLICABLE,
                 confidence=Confidence.HIGH,
                 description=(
-                    "Art. 111(4) gives providers of AI systems, including general-purpose AI "
+                    "The transitional period of Art. 111(4) ended on "
+                    f"{_ART111_4_DEADLINE}: providers of AI systems, including general-purpose AI "
                     "systems, generating synthetic audio, image, video or text content that "
-                    "were placed on the market before 2 August 2026 until "
-                    f"{_ART111_4_DEADLINE} to comply with Art. 50(2). Compliance with "
-                    "Art. 50(2) is assessed under ART50-OBL-2."
+                    "were placed on the market before 2 August 2026 had until that date to "
+                    "comply with Art. 50(2). From that date Art. 50(2) applies to these systems "
+                    "without a transitional period and is assessed under ART50-OBL-2."
                 ),
                 gap_type=GapType.PROCESS,
                 is_informational=True,
