@@ -32,6 +32,7 @@ logging.basicConfig(level=logging.INFO, format="%(name)s %(levelname)s: %(messag
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, PROJECT_ROOT)
 
+from core.results_basis import RESULTS_BASIS_NOTICE
 from core.context import analyze_project_metadata, ProjectContext
 from core.protocol import BaseArticleModule, ScanResult
 from core.config import ProjectConfig
@@ -1548,6 +1549,7 @@ def cl_scan(
             results[f"article_{art_num}"] = {"error": "Failed to parse scan result"}
 
     several_report = {
+        "results_basis": RESULTS_BASIS_NOTICE,  # founder decision 2026-12-09
         "regulation": regulation,
         "articles_scanned": article_numbers,
         "totals": _scan_totals(overall_for_totals, findings_for_totals),
@@ -2283,6 +2285,7 @@ def cl_scan_all(project_path: str, project_context: str = "", ai_provider: str =
     overall = _overall_verdict(overall_levels, failed_articles)
 
     report = {
+        "results_basis": RESULTS_BASIS_NOTICE,  # founder decision 2026-12-09
         "report_type": "compliance_scan_summary",
         "project": project_path,
         "overall_compliance": overall,
@@ -3168,6 +3171,7 @@ def cl_action_plan(project_path: str, regulation: str = "eu-ai-act", article: in
     action_dicts.sort(key=lambda x: priority_order.get(x.get("priority", "LOW"), 4))
 
     combined_plan = {
+        "results_basis": RESULTS_BASIS_NOTICE,  # founder decision 2026-12-09
         "project": project_path,
         "articles_covered": articles_covered,
         "total_actions": len(action_dicts),
@@ -4303,6 +4307,8 @@ def _scan_single_article(article_number: int, project_path: str, context=None, r
                 "scan_notes": notes,
             }
 
+    # The basis of the results, first in the output (founder decision 2026-12-09).
+    data = {"results_basis": RESULTS_BASIS_NOTICE, **data}
     data["compliance_summary"] = {
         "article": f"Art. {article_number} ({mod.article_title})",
         "overall": result.overall_level.value,
