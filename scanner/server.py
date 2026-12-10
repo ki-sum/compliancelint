@@ -2845,6 +2845,28 @@ def _articles_from_earlier_scans(articles: dict, window_seconds: int = 600) -> d
     return {k: raw for k, (d, raw) in dates.items() if (newest - d).total_seconds() > window_seconds}
 
 
+def _saas_project_id(project_path: str, config: ProjectConfig) -> str | None:
+    """The project id the SaaS knows this project by: the one cl_sync sends.
+
+    `project_id` of .compliancelintrc (written by `npx compliancelint init`, for git repositories), else the UUID cached
+    in .compliancelint/local/project.json. Read only: an id generated here would be one the SaaS has never seen. Never
+    calls git (it can hang in MCP context, bug_mcp_tool_hang.md). Engine Q-064 (2026-12-10): the AI-observation tools
+    read a local/meta.json that no scanner code writes, so they never found an id.
+    """
+    if config.project_id:
+        return config.project_id
+    from core import paths as cl_paths
+    pj_file = cl_paths.project_file_str(project_path)
+    if os.path.isfile(pj_file):
+        try:
+            with open(pj_file, "r", encoding="utf-8") as _f:
+                data = json.load(_f)
+        except (OSError, json.JSONDecodeError):
+            return None
+        return (data.get("project_id") or None) if isinstance(data, dict) else None
+    return None
+
+
 def _fetch_effective_status_from_saas(project_path: str) -> dict[str, str]:
     """§AT.19 Phase 4 (2026-05-13) — cross-surface consistency overlay.
 
@@ -2873,16 +2895,7 @@ def _fetch_effective_status_from_saas(project_path: str) -> dict[str, str]:
         config = ProjectConfig.load(project_path)
         if not config.saas_api_key:
             return {}
-        if not config.project_id:
-            # Fall back to project.json cache (same lookup cl_sync uses)
-            from core import paths as cl_paths
-            pj_file = cl_paths.project_file_str(project_path)
-            if os.path.isfile(pj_file):
-                try:
-                    with open(pj_file, "r", encoding="utf-8") as _f:
-                        config.project_id = json.load(_f).get("project_id", "")
-                except Exception:
-                    pass
+        config.project_id = _saas_project_id(project_path, config) or ""
         saas_url = config.saas_url or "https://compliancelint.dev"
         if config.project_id:
             url = f"{saas_url}/api/v1/projects/{config.project_id}/effective-status"
@@ -3609,7 +3622,7 @@ def _post_ai_observation(
 ) -> dict | None:
     """Phase 3 (2026-05-21) — POST one AI observation to SaaS.
 
-    Reads project_id + saas config from .compliancelint/local/meta.json.
+    Reads the saas config from .compliancelintrc and the project id cl_sync sends (_saas_project_id).
     Returns the SaaS response dict (with prior + changed flag for cross-
     verify bookkeeping) on success, None on any failure (logged silently;
     the local update succeeds regardless).
@@ -3641,16 +3654,12 @@ def _post_ai_observation(
         logger.debug("cl_update_finding: no SaaS configured (cl_connect not run) — ai_observation skipped")
         return None
 
-    # Resolve project_id from local meta.json (set by first cl_sync).
-    meta_path = os.path.join(project_path, ".compliancelint", "local", "meta.json")
-    try:
-        with open(meta_path, "r", encoding="utf-8") as fp:
-            meta = json.load(fp)
-        project_id = meta.get("project_id")
-    except (OSError, json.JSONDecodeError):
-        project_id = None
+    # The project id cl_sync sends (engine Q-064).
+    project_id = _saas_project_id(project_path, config)
     if not project_id:
-        logger.debug("cl_update_finding: no project_id in meta.json — ai_observation skipped (run cl_sync first)")
+        logger.debug(
+            "cl_update_finding: no project id (run `npx compliancelint init` in the project) — ai_observation skipped"
+        )
         return None
 
     url = f"{saas_url}/api/v1/projects/{project_id}/ai-observation"
@@ -3719,7 +3728,7 @@ def cl_get_ai_observation(
 
     Graceful degradation (returns null observation / empty map):
       - cl_connect not run (no saas_url / saas_api_key)
-      - cl_sync never ran for this project (no project_id in meta)
+      - no project id (`npx compliancelint init` not run in the project)
       - SaaS POST endpoint unreachable / 4xx-5xx
     None of these are errors — the IDE AI should treat absence as
     "no prior to read back" and proceed to form a fresh judgment
@@ -3735,7 +3744,6 @@ def cl_get_ai_observation(
             "details": "Expected format: ART{N}-OBL-{N} (e.g. ART12-OBL-1).",
         })
 
-    # Read project_id from local meta.json (set by first cl_sync).
     from core.config import ProjectConfig
     config = ProjectConfig.load(project_path)
     saas_url = (config.saas_url or "").rstrip("/")
@@ -3750,20 +3758,15 @@ def cl_get_ai_observation(
             "note": "SaaS not configured (cl_connect not run) — no prior observation lookup possible",
         })
 
-    meta_path = os.path.join(project_path, ".compliancelint", "local", "meta.json")
-    try:
-        with open(meta_path, "r", encoding="utf-8") as fp:
-            meta = json.load(fp)
-        project_id = meta.get("project_id")
-    except (OSError, json.JSONDecodeError):
-        project_id = None
-
+    # The project id cl_sync sends (engine Q-064).
+    project_id = _saas_project_id(project_path, config)
     if not project_id:
         return json.dumps({
             "project_id": None,
             "observations": {} if not obligation_id else None,
             "observation": None if obligation_id else None,
-            "note": "No project_id in meta.json — run cl_sync first to register the project",
+            "note": "No project id for this project — run `npx compliancelint init` in the project (it writes "
+                    "project_id to .compliancelintrc), then cl_sync",
         })
 
     url = f"{saas_url}/api/v1/projects/{project_id}/ai-observation"
@@ -4872,16 +4875,7 @@ def cl_sync(project_path: str, regulation: str = "") -> str:
     # (project_repo_sharing.md: "Backward compat: scans without project_id
     # fall back to repos.userId"). For cross-user team-sharing, users run
     # `npx compliancelint init` in a normal terminal to pre-populate.
-    project_id = config.project_id or None
-    if not project_id:
-        from core import paths as cl_paths
-        pj_file = cl_paths.project_file_str(project_path)
-        if os.path.isfile(pj_file):
-            try:
-                with open(pj_file, "r", encoding="utf-8") as _f:
-                    project_id = json.load(_f).get("project_id", "") or None
-            except Exception:
-                pass
+    project_id = _saas_project_id(project_path, config)
     slog.info(f"STEP 3c: project_id={project_id}")
 
     # Load scan state

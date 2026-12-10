@@ -78,10 +78,23 @@ def _seed_finding(project_path: str, article_num: int, obligation_id: str):
     return art_file
 
 
-def _seed_meta(project_path: str, project_id: str):
-    meta_dir = os.path.join(project_path, ".compliancelint", "local")
-    os.makedirs(meta_dir, exist_ok=True)
-    with open(os.path.join(meta_dir, "meta.json"), "w", encoding="utf-8") as f:
+def _seed_project_id(project_path: str, project_id: str):
+    """The project id where the scanner keeps it: `project_id` in .compliancelintrc, written by
+    `npx compliancelint init` (Q-064, 2026-12-10: the tests used to write a local/meta.json that no scanner code
+    writes, so they passed while real projects never had an id)."""
+    rc = os.path.join(project_path, ".compliancelintrc")
+    with open(rc, "r", encoding="utf-8") as f:
+        payload = json.load(f)
+    payload["project_id"] = project_id
+    with open(rc, "w", encoding="utf-8") as f:
+        json.dump(payload, f)
+
+
+def _seed_project_json(project_path: str, project_id: str):
+    """The fallback cl_sync reads when .compliancelintrc has no project_id: .compliancelint/local/project.json."""
+    local_dir = os.path.join(project_path, ".compliancelint", "local")
+    os.makedirs(local_dir, exist_ok=True)
+    with open(os.path.join(local_dir, "project.json"), "w", encoding="utf-8") as f:
         json.dump({"project_id": project_id}, f)
 
 
@@ -208,10 +221,9 @@ def test_post_ai_observation_skips_when_saas_not_configured(tmp_path, caplog):
 
 
 def test_post_ai_observation_skips_when_project_id_missing(tmp_path, caplog):
-    """saas_url configured but cl_sync never ran → no meta.json
-    project_id → graceful skip."""
+    """saas_url configured but no project id (no `npx compliancelint init`, no project.json) → graceful skip."""
     _seed_rc(str(tmp_path), with_saas=True)
-    # No meta.json written
+    # No project id written
     result = server._post_ai_observation(
         project_path=str(tmp_path),
         obligation_id="ART12-OBL-1",
@@ -226,7 +238,7 @@ def test_post_ai_observation_gracefully_handles_http_error(tmp_path, monkeypatch
     """SaaS POST returns 500 → log warning + return None. Local update
     is unaffected (caller-side already succeeded)."""
     _seed_rc(str(tmp_path), with_saas=True)
-    _seed_meta(str(tmp_path), "proj-test-123")
+    _seed_project_id(str(tmp_path), "proj-test-123")
 
     def _raise_500(req, timeout=None):
         raise urllib.error.HTTPError(req.full_url, 500, "Server Error", {}, io.BytesIO(b""))
@@ -247,7 +259,7 @@ def test_post_ai_observation_gracefully_handles_http_error(tmp_path, monkeypatch
 def test_post_ai_observation_gracefully_handles_network_timeout(tmp_path, monkeypatch, caplog):
     """SaaS unreachable → URLError → graceful skip (not raise)."""
     _seed_rc(str(tmp_path), with_saas=True)
-    _seed_meta(str(tmp_path), "proj-test-123")
+    _seed_project_id(str(tmp_path), "proj-test-123")
 
     def _raise_urlerror(req, timeout=None):
         raise urllib.error.URLError("connection timed out")
@@ -269,7 +281,7 @@ def test_post_ai_observation_returns_saas_response_on_success(tmp_path, monkeypa
     """200 OK → return the SaaS response dict (includes prior +
     changed for cross-verify bookkeeping)."""
     _seed_rc(str(tmp_path), with_saas=True)
-    _seed_meta(str(tmp_path), "proj-test-123")
+    _seed_project_id(str(tmp_path), "proj-test-123")
 
     mock_body = {
         "project_id": "proj-test-123",
@@ -308,7 +320,7 @@ def test_post_ai_observation_strips_ai_answer_why_whitespace_in_body(tmp_path, m
     """The body sent to SaaS must be trimmed — server-side also trims
     but defense in depth keeps bytes-over-wire honest."""
     _seed_rc(str(tmp_path), with_saas=True)
-    _seed_meta(str(tmp_path), "proj-test-123")
+    _seed_project_id(str(tmp_path), "proj-test-123")
 
     captured = {}
 
@@ -340,7 +352,7 @@ def test_cl_update_finding_includes_ai_observation_in_response_on_success(
     local state updates + SaaS POST succeeds + ai_observation appears
     in the returned JSON."""
     _seed_rc(str(tmp_path), with_saas=True)
-    _seed_meta(str(tmp_path), "proj-test-789")
+    _seed_project_id(str(tmp_path), "proj-test-789")
     obligation_id = "ART12-OBL-1"
     _seed_finding(str(tmp_path), 12, obligation_id)
 
@@ -380,7 +392,7 @@ def test_cl_update_finding_ai_observation_post_failure_does_not_fail_local_updat
     side-effect is best-effort; the source-of-truth state.json write is
     the contract."""
     _seed_rc(str(tmp_path), with_saas=True)
-    _seed_meta(str(tmp_path), "proj-test-456")
+    _seed_project_id(str(tmp_path), "proj-test-456")
     obligation_id = "ART12-OBL-1"
     art_file = _seed_finding(str(tmp_path), 12, obligation_id)
 
@@ -420,13 +432,14 @@ def test_cl_get_ai_observation_returns_empty_when_saas_not_configured(tmp_path):
     assert "cl_connect" in parsed["note"].lower()
 
 
-def test_cl_get_ai_observation_returns_empty_when_meta_missing(tmp_path):
+def test_cl_get_ai_observation_returns_empty_when_project_id_missing(tmp_path):
     _seed_rc(str(tmp_path), with_saas=True)
-    # No meta.json
+    # No project id written
     raw = server.cl_get_ai_observation(project_path=str(tmp_path))
     parsed = json.loads(raw)
     assert parsed["observations"] == {}
-    assert "cl_sync" in parsed["note"].lower()
+    # The note names the step that writes the id, not cl_sync (which never wrote one).
+    assert "npx compliancelint init" in parsed["note"]
 
 
 def test_cl_get_ai_observation_returns_null_for_single_obligation_when_unconfigured(
@@ -455,7 +468,7 @@ def test_cl_get_ai_observation_rejects_invalid_obligation_id_format(tmp_path):
 
 def test_cl_get_ai_observation_returns_full_map_on_success(tmp_path, monkeypatch):
     _seed_rc(str(tmp_path), with_saas=True)
-    _seed_meta(str(tmp_path), "proj-test-map")
+    _seed_project_id(str(tmp_path), "proj-test-map")
 
     mock_body = {
         "project_id": "proj-test-map",
@@ -498,7 +511,7 @@ def test_cl_get_ai_observation_returns_single_observation_when_obligation_id_giv
     tmp_path, monkeypatch,
 ):
     _seed_rc(str(tmp_path), with_saas=True)
-    _seed_meta(str(tmp_path), "proj-test-single")
+    _seed_project_id(str(tmp_path), "proj-test-single")
 
     mock_body = {
         "project_id": "proj-test-single",
@@ -544,7 +557,7 @@ def test_cl_get_ai_observation_returns_null_when_obligation_not_in_response(
     """obligation_id given but no observation for it → observation:None,
     NOT an error. Lets IDE AI proceed as 'no prior to cross-verify'."""
     _seed_rc(str(tmp_path), with_saas=True)
-    _seed_meta(str(tmp_path), "proj-test-missing")
+    _seed_project_id(str(tmp_path), "proj-test-missing")
 
     def _ok(req, timeout=None):
         return _MockHttpResponse(
@@ -565,7 +578,7 @@ def test_cl_get_ai_observation_returns_null_when_obligation_not_in_response(
 
 def test_cl_get_ai_observation_handles_saas_500_gracefully(tmp_path, monkeypatch):
     _seed_rc(str(tmp_path), with_saas=True)
-    _seed_meta(str(tmp_path), "proj-test-err")
+    _seed_project_id(str(tmp_path), "proj-test-err")
 
     def _raise(req, timeout=None):
         raise urllib.error.HTTPError(req.full_url, 500, "Server Error", {}, io.BytesIO(b""))
@@ -885,3 +898,99 @@ def test_cl_scan_all_source_attach_before_json_dumps():
         f"guidance attach (pos {attach_pos}) must come BEFORE json.dumps "
         f"(pos {dumps_pos}); current order would serialise without guidance"
     )
+
+
+# ── Q-064 (engine, 2026-12-10): the project id comes from where cl_sync reads it ──
+#
+# Both functions read `.compliancelint/local/meta.json`, which no scanner code writes: in real use the observation of
+# cl_update_finding was skipped silently and cl_get_ai_observation always said "run cl_sync first". They now read the
+# id cl_sync sends: `project_id` of .compliancelintrc, else .compliancelint/local/project.json.
+
+
+def _capture_urls(monkeypatch, body: dict):
+    urls: list[str] = []
+
+    def _ok(req, timeout=None):
+        urls.append(req.full_url)
+        return _MockHttpResponse(status=200, body=body)
+
+    import urllib.request
+    monkeypatch.setattr(urllib.request, "urlopen", _ok)
+    return urls
+
+
+def test_post_ai_observation_uses_project_id_of_compliancelintrc_without_meta_json(tmp_path, monkeypatch):
+    _seed_rc(str(tmp_path), with_saas=True)
+    _seed_project_id(str(tmp_path), "git-0123456789abcdef")
+    assert not os.path.exists(os.path.join(str(tmp_path), ".compliancelint", "local", "meta.json"))
+    urls = _capture_urls(monkeypatch, {"changed": False})
+    result = server._post_ai_observation(
+        project_path=str(tmp_path),
+        obligation_id="ART12-OBL-1",
+        ai_choose="yes",
+        ai_answer_why="this evidence satisfies the obligation per Section 2",
+        source="mcp_update",
+    )
+    assert result == {"changed": False}
+    assert urls == ["https://saas.test/api/v1/projects/git-0123456789abcdef/ai-observation"]
+
+
+def test_post_ai_observation_falls_back_to_project_json(tmp_path, monkeypatch):
+    _seed_rc(str(tmp_path), with_saas=True)
+    _seed_project_json(str(tmp_path), "uuid-from-project-json")
+    urls = _capture_urls(monkeypatch, {"changed": False})
+    server._post_ai_observation(
+        project_path=str(tmp_path),
+        obligation_id="ART12-OBL-1",
+        ai_choose="no",
+        ai_answer_why="no retention period is configured for the logs",
+        source="mcp_update",
+    )
+    assert urls == ["https://saas.test/api/v1/projects/uuid-from-project-json/ai-observation"]
+
+
+def test_project_id_of_compliancelintrc_wins_over_project_json(tmp_path, monkeypatch):
+    """Same order as cl_sync: the rc id first."""
+    _seed_rc(str(tmp_path), with_saas=True)
+    _seed_project_id(str(tmp_path), "git-rc-id")
+    _seed_project_json(str(tmp_path), "uuid-from-project-json")
+    urls = _capture_urls(monkeypatch, {"project_id": "git-rc-id", "scan_id": "s", "observations": {}})
+    server.cl_get_ai_observation(project_path=str(tmp_path))
+    assert urls == ["https://saas.test/api/v1/projects/git-rc-id/ai-observation"]
+
+
+def test_a_meta_json_alone_is_not_a_project_id(tmp_path, monkeypatch):
+    """No scanner code writes meta.json; an id found only there is not the one cl_sync sent."""
+    _seed_rc(str(tmp_path), with_saas=True)
+    local_dir = os.path.join(str(tmp_path), ".compliancelint", "local")
+    os.makedirs(local_dir, exist_ok=True)
+    with open(os.path.join(local_dir, "meta.json"), "w", encoding="utf-8") as f:
+        json.dump({"project_id": "proj-from-meta"}, f)
+    urls = _capture_urls(monkeypatch, {})
+    raw = server.cl_get_ai_observation(project_path=str(tmp_path), obligation_id="ART12-OBL-1")
+    assert urls == []
+    assert json.loads(raw)["observation"] is None
+
+
+def test_cl_get_ai_observation_uses_project_id_of_compliancelintrc(tmp_path, monkeypatch):
+    _seed_rc(str(tmp_path), with_saas=True)
+    _seed_project_id(str(tmp_path), "git-fedcba9876543210")
+    urls = _capture_urls(
+        monkeypatch,
+        {"project_id": "git-fedcba9876543210", "obligation_id": "ART12-OBL-1", "observation": None},
+    )
+    raw = server.cl_get_ai_observation(project_path=str(tmp_path), obligation_id="ART12-OBL-1")
+    assert urls == ["https://saas.test/api/v1/projects/git-fedcba9876543210/ai-observation"]
+    assert json.loads(raw)["project_id"] == "git-fedcba9876543210"
+
+
+def test_cl_sync_and_the_observation_tools_share_one_project_id_reader():
+    """One reader for the id the SaaS knows (cl_sync, effective-status overlay, both observation tools), so they cannot
+    drift apart again."""
+    import inspect
+    for fn in (server.cl_sync, server._fetch_effective_status_from_saas, server._post_ai_observation,
+               server.cl_get_ai_observation):
+        src = inspect.getsource(fn)
+        assert "_saas_project_id(" in src, fn.__name__
+        assert "meta.json" not in src and "project_file_str" not in src, fn.__name__
+

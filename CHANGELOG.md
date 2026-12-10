@@ -63,6 +63,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - `cl_explain` says where the guidance quotes come from: "quoted word for word from the published text named by
   `source_url`" (checked against it; no-break spaces are written as spaces and footnote markers are left out). It used
   to say "byte-for-byte from the issuing authority's source PDF (SHA256 verified)".
+- AI observations reach the dashboard. `cl_update_finding` (with `ai_choose` / `ai_answer_why`) and
+  `cl_get_ai_observation` looked for the project id in a file no part of the scanner writes, so the observation was
+  skipped without a word and `cl_get_ai_observation` always answered "run cl_sync first". Both now use the id
+  `cl_sync` sends: `project_id` of `.compliancelintrc` (written by `npx compliancelint init`), else
+  `.compliancelint/local/project.json`. Without one, `cl_get_ai_observation` says to run `npx compliancelint init`.
 
 ### Added
 - Every scan result and action plan starts with `results_basis`: "These results map the answers given by your own AI
