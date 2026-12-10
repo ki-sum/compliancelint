@@ -60,6 +60,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
   2025 (C(2025) 884 only approved the draft), and the General-Purpose AI Code of Practice is listed as published on
   10 July 2025 and assessed adequate on 1 August 2025 (Art. 53, 55; it was still listed as upcoming with the Art. 56(9)
   deadline of 2 May 2025 as its date).
+- `cl_explain` says where the guidance quotes come from: "quoted word for word from the published text named by
+  `source_url`" (checked against it; no-break spaces are written as spaces and footnote markers are left out). It used
+  to say "byte-for-byte from the issuing authority's source PDF (SHA256 verified)".
 
 ### Added
 - Every scan result and action plan starts with `results_basis`: "These results map the answers given by your own AI
