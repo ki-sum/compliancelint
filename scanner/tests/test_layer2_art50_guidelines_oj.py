@@ -90,3 +90,15 @@ def test_the_obviousness_exception_quotes_article_50_1_and_point_45():
     assert sentence in exc["note"]
     assert "point 45" in exc["note"]
     assert "most conversational AI interactions" not in exc["note"]
+
+
+def test_cl_explain_describes_where_the_quotes_come_from():
+    # 2026-12-10 (readiness MCP flow): the disclaimer said "byte-for-byte from the issuing authority's source PDF
+    # (SHA256 verified)"; the Art. 50 atoms are taken from the Official Journal text, no-break spaces as spaces and
+    # footnote markers left out.
+    import server
+    out = server.cl_explain(obligation_id="ART50-OBL-1", limit=5, offset=0)
+    text = out if isinstance(out, str) else json.dumps(out)
+    assert "source PDF" not in text
+    assert "word for word from the published text named by `source_url`" in text
+    assert "no-break spaces are written as spaces and footnote markers are left out" in text

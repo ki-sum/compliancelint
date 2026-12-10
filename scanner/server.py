@@ -1686,8 +1686,10 @@ def cl_explain(
             "has_more": has_more,
             "next_offset": next_offset,
             "disclaimer": (
-                "Each atom's `verbatim_text` is byte-for-byte from the "
-                "issuing authority's source PDF (SHA256 verified). Cite "
+                "Each atom's `verbatim_text` is quoted word for word from the "
+                "published text named by `source_url` (checked against it; "
+                "no-break spaces are written as spaces and footnote markers "
+                "are left out). Cite "
                 "using `doc_id` + `paragraph_ref` + `source_url` for "
                 "hallucination-free provenance. Paginate remaining atoms "
                 "by re-calling with offset=next_offset when has_more=true."
