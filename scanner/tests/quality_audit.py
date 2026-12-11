@@ -19,28 +19,14 @@ sys.path.insert(0, SCANNER_ROOT)
 
 from core.protocol import BaseArticleModule, ComplianceLevel
 
-# Auto-discover modules (same as cli.py)
-import importlib.util
+# The articles of the AI Act pack (as server.py loads them)
+from core.pack_module import article_entries, load_article_module
 
 _modules = {}
-modules_dir = os.path.join(SCANNER_ROOT, "modules")
-for entry in sorted(os.listdir(modules_dir)):
-    module_path = os.path.join(modules_dir, entry, "module.py")
-    if not os.path.isfile(module_path):
-        continue
+for entry in article_entries():
     try:
-        spec = importlib.util.spec_from_file_location(
-            f"cl_modules.{entry}", module_path,
-            submodule_search_locations=[os.path.join(modules_dir, entry)],
-        )
-        mod = importlib.util.module_from_spec(spec)
-        mod_dir = os.path.join(modules_dir, entry)
-        if mod_dir not in sys.path:
-            sys.path.insert(0, mod_dir)
-        spec.loader.exec_module(mod)
-        if hasattr(mod, "create_module"):
-            instance = mod.create_module()
-            _modules[instance.article_number] = instance
+        instance = load_article_module(entry)
+        _modules[instance.article_number] = instance
     except Exception as e:
         print(f"Warning: Failed to load module {entry}: {e}")
 

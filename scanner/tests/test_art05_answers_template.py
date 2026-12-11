@@ -1,4 +1,4 @@
-"""Art. 5 — compliance_answers template must expose every field module.py reads.
+"""Art. 5 — compliance_answers template must expose every field the article reads.
 
 Regression for gap G-19 (NCII migration 2026-10-02): since v1.0.0 the
 cl_analyze_project template offered art5 = {is_realtime_processing,
@@ -12,16 +12,15 @@ from conftest import _ctx_with
 
 
 def _module_fields(art05_module) -> list[str]:
-    # module.py is loaded via importlib without a sys.modules entry, so read
-    # the module-level constant through the class's function globals.
-    prohibition_fields = type(art05_module).scan.__globals__["_PROHIBITION_FIELDS"]
+    # The article's constant, from its pack data (evaluated when the module is built).
+    prohibition_fields = art05_module.consts["_PROHIBITION_FIELDS"]
     return [field for field, _obl_id, _label in prohibition_fields]
 
 
 def test_every_field_read_by_module_is_in_template(art05_module):
     template = _build_answers_template()["art5"]
     missing = [f for f in _module_fields(art05_module) if f not in template]
-    assert missing == [], f"art5 template lacks fields module.py reads: {missing}"
+    assert missing == [], f"art5 template lacks fields the article reads: {missing}"
 
 
 def test_template_fields_default_to_null(art05_module):

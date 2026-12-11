@@ -16,6 +16,7 @@ from core.context import (
     _AUX_FIELDS, _BOOL_FIELDS, _FIELD_DESCRIPTIONS, _LIST_FIELDS, _NUMBER_FIELDS, _build_answers_template,
 )
 from core.validation_gate import coerce_answers, validate_answers
+from conftest import provision_of, provision_reads  # noqa: E402
 
 SCANNER = os.path.join(os.path.dirname(__file__), "..")
 MODULES = os.path.join(SCANNER, "modules")
@@ -57,9 +58,10 @@ DEFAULT = {"bool": None, "list": [], "number": None, "text": ""}
 
 
 def _module_reads():
-    for p in sorted(glob.glob(os.path.join(MODULES, "art*", "module.py"))):
-        art = "art" + str(int(re.search(r"art0*(\d+)", os.path.basename(os.path.dirname(p))).group(1)))
-        yield art, set(re.findall(r'answers\.get\("([a-z_0-9]+)"', open(p, encoding="utf-8").read()))
+    from core.pack_module import article_entries
+    for entry in sorted(article_entries()):
+        prov = provision_of(entry)
+        yield prov["key"], provision_reads(prov)["answers"]
 
 
 def test_the_inventory_has_52_keys():

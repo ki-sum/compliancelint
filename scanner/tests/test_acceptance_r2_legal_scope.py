@@ -27,22 +27,18 @@ sys.path.insert(0, SCANNER_ROOT)
 
 from core.context import ProjectContext  # noqa: E402
 from core.protocol import BaseArticleModule, ComplianceLevel  # noqa: E402
+from conftest import provision_text  # noqa: E402
 
 NA = ComplianceLevel.NOT_APPLICABLE
 
 
 def _load_module(article_dir_name: str):
-    import importlib.util
-    module_dir = os.path.join(SCANNER_ROOT, "modules", article_dir_name)
-    sys.path.insert(0, module_dir)
-    spec = importlib.util.spec_from_file_location(
-        article_dir_name.replace("-", "_"), os.path.join(module_dir, "module.py"),
-        submodule_search_locations=[module_dir],
-    )
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    """The article of a module directory name, run from its pack data (core/pack_module.py)."""
+    from core.pack_module import load_article_module
+    from core.protocol import BaseArticleModule
+
     BaseArticleModule.clear_index_cache()
-    return mod.create_module()
+    return load_article_module(article_dir_name)
 
 
 def _scan(article_dir: str, answers: dict, tmp_path, risk: str = "high-risk"):
@@ -88,7 +84,7 @@ def test_art6_1_not_made_not_applicable_by_a_section_a_answer(tmp_path):
     f = _scan("art06-risk-classification",
               {"art11": {"is_annex_i_product": False}, "art6": {"annex_iii_categories": ["5(b)"], "annex_i_product_type": None}}, tmp_path)
     assert f["ART06-CLS-1"].level != NA
-    src = open(os.path.join(SCANNER_ROOT, "modules", "art06-risk-classification", "module.py"), encoding="utf-8").read()
+    src = provision_text("art06-risk-classification")
     assert "not a safety component of, or itself, a" not in src
 
 
@@ -149,7 +145,7 @@ def test_public_interest_text_contradicts_open_source(tmp_path):
 
 
 def test_art50_texts(tmp_path):
-    src = open(os.path.join(SCANNER_ROOT, "modules", "art50-transparency-obligations", "module.py"), encoding="utf-8").read()
+    src = provision_text("art50-transparency-obligations")
     assert "prior to their first interaction" not in src
     assert "at the latest at the time of the first interaction" in src
     assert "Art. 50(4) does not apply." not in src

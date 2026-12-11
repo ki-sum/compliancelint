@@ -5,8 +5,8 @@ mappings, texts, conditions, action items, the explanation), and the core helper
 same (scope and high-risk gates, context warnings, `_finding_from_answer`, the obligation engine, record gates, cap,
 overall level). Expressions keep Python semantics exactly: `or` returns an operand, `is` is identity, f-string
 conversions and format specs apply as in Python. The format is described in the pack authoring tools; its
-vocabulary is core/pack_format.py. The pack data was produced from the article modules and is proved output-identical
-to them (tests/test_pack_modules.py).
+vocabulary is core/pack_format.py. The pack data was produced from the former per-article modules (modules/*/
+module.py, removed in R3.5) and proved output-identical to them before they were removed.
 """
 from __future__ import annotations
 
@@ -375,3 +375,23 @@ def load_provision(path: Path) -> dict:
 
 def provision_path(pack: str, key: str) -> Path:
     return PACKS_DIR / pack / "provisions" / f"{key}.json"
+
+
+MODULES_DIR = Path(__file__).resolve().parent.parent / "modules"
+
+
+def article_entries(pack: str = "eu-ai-act") -> dict[str, Path]:
+    """{module directory name (the provision's slug, e.g. "art04-ai-literacy"): provision file} of a pack."""
+    out = {}
+    for path in sorted((PACKS_DIR / pack / "provisions").glob("*.json")):
+        out[load_provision(path)["slug"]] = path
+    return out
+
+
+def load_article_module(entry: str, pack: str = "eu-ai-act") -> PackModule:
+    """The article module of a module directory name: its provision data run by PackModule. The directory keeps the
+    article's interim checklist and names its obligations file."""
+    path = article_entries(pack).get(entry)
+    if path is None:
+        raise KeyError(f"no provision of {pack} for {entry}")
+    return PackModule(load_provision(path), str(MODULES_DIR / entry))

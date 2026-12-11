@@ -134,22 +134,53 @@ def minimal_ai_context():
     BaseArticleModule.set_config(None)
 
 
+def provision_of(article_dir_name: str) -> dict:
+    """The pack data of an article (packs/eu-ai-act/provisions), by module directory name."""
+    from core.pack_module import article_entries, load_provision
+    return load_provision(article_entries()[article_dir_name])
+
+
+def provision_text(article_dir_name: str) -> str:
+    """The provision file's text: every finding, action and explanation text of the article (as module.py was)."""
+    from core.pack_module import article_entries
+    return article_entries()[article_dir_name].read_text(encoding="utf-8")
+
+
+def provision_reads(prov: dict) -> dict:
+    """Literal answer keys the provision reads: {"answers": keys read with answers.get("..."), "flat": keys read from
+    the flattened answers (flat.get / self._answers_flat(ctx).get), "shared": keys read with
+    self._shared_answer(ctx, "...")}."""
+    out = {"answers": set(), "flat": set(), "shared": set()}
+
+    def walk(v):
+        if isinstance(v, dict):
+            get = v.get("get")
+            if len(v) == 1 and isinstance(get, list) and len(get) >= 2 and isinstance(get[1], dict) and "c" in get[1]:
+                obj = get[0]
+                if obj == {"var": "answers"}:
+                    out["answers"].add(get[1]["c"])
+                elif obj == {"var": "flat"} or (isinstance(obj, dict) and obj.get("self", [None])[0] == "_answers_flat"):
+                    out["flat"].add(get[1]["c"])
+            helper = v.get("self")
+            if len(v) == 1 and isinstance(helper, list) and helper and helper[0] == "_shared_answer":
+                out["shared"].add(helper[1][1]["c"])
+            for x in v.values():
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+
+    walk(prov)
+    return out
+
+
 def _load_module(article_dir_name: str):
-    """Load a scanner module by directory name."""
-    import importlib.util
+    """The article of a module directory name, run from its pack data (core/pack_module.py)."""
+    from core.pack_module import load_article_module
     from core.protocol import BaseArticleModule
 
-    module_dir = os.path.join(SCANNER_ROOT, "modules", article_dir_name)
-    sys.path.insert(0, module_dir)
-    spec = importlib.util.spec_from_file_location(
-        article_dir_name.replace("-", "_"),
-        os.path.join(module_dir, "module.py"),
-        submodule_search_locations=[module_dir],
-    )
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
     BaseArticleModule.clear_index_cache()
-    return mod.create_module()
+    return load_article_module(article_dir_name)
 
 
 # Art. 2(12): the exclusion is established only when every blocker is answered no — art6.is_high_risk, the ten Art. 5

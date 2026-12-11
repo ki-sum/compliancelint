@@ -22,26 +22,26 @@ import pytest
 
 from core.context import _BOOL_FIELDS, _LIST_FIELDS
 from core.validation_gate import coerce_answers, validate_answers
+from conftest import provision_of, provision_reads  # noqa: E402
 
 SCANNER_ROOT = os.path.join(os.path.dirname(__file__), "..")
 
 
 def _art5_evidence_pairs(art05_module):
-    fields = type(art05_module).scan.__globals__["_PROHIBITION_FIELDS"]
+    fields = art05_module.consts["_PROHIBITION_FIELDS"]
     return [(name, name.replace("has_", "") + "_evidence") for name, _oid, _label in fields]
 
 
 def _module_read_keys() -> list[tuple[str, str]]:
-    """Every literal key a module reads via `answers.get("...")` or `self._shared_answer(ctx, "...")`, per article."""
+    """Every literal key an article reads via `answers.get("...")` or `self._shared_answer(ctx, "...")`, per article
+    (from its pack data)."""
+    from core.pack_module import article_entries
     pairs = []
-    for path in sorted(glob.glob(os.path.join(SCANNER_ROOT, "modules", "art*", "module.py"))):
-        art = "art" + str(int(re.search(r"art(\d+)", os.path.basename(os.path.dirname(path))).group(1)))
-        with open(path, encoding="utf-8") as f:
-            src = f.read()
-        keys = set(re.findall(r'answers\.get\(\s*"([a-z0-9_]+)"', src))
-        keys |= set(re.findall(r'_shared_answer\(\s*ctx,\s*"([a-z0-9_]+)"', src))
-        for key in sorted(keys):
-            pairs.append((art, key))
+    for entry in sorted(article_entries()):
+        prov = provision_of(entry)
+        reads = provision_reads(prov)
+        for key in sorted(reads["answers"] | reads["shared"]):
+            pairs.append((prov["key"], key))
     return pairs
 
 
@@ -124,5 +124,14 @@ class TestUnknownFieldsNeverRenamed:
         from core.context import _AUX_FIELDS, _FIELD_DESCRIPTIONS
         for art, keys in _AUX_FIELDS.items():
             assert set(keys) <= set(_FIELD_DESCRIPTIONS.get(art, {})), (art, sorted(set(keys) - set(_FIELD_DESCRIPTIONS.get(art, {}))))
-        for path in glob.glob(os.path.join(SCANNER_ROOT, "modules", "art*", "module.py")):
-            assert "# alias" not in open(path, encoding="utf-8").read(), path
+        # No alias fallback: every key an article reads from its own answers (answers.get) is a field of its section
+        # of the answers template. Shared facts (self._shared_answer) are asked in other sections (core/answers.py).
+        from core.context import _build_answers_template
+        from core.pack_module import article_entries
+        template = _build_answers_template()
+        unknown = []
+        for entry in sorted(article_entries()):
+            prov = provision_of(entry)
+            unknown += [(prov["key"], k) for k in sorted(provision_reads(prov)["answers"])
+                        if k not in template.get(prov["key"], {})]
+        assert unknown == []

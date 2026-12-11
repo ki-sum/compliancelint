@@ -17,7 +17,7 @@ def _art5_template() -> dict:
 
 
 def test_template_has_only_fields_the_module_reads(art05_module):
-    fields = type(art05_module).scan.__globals__["_PROHIBITION_FIELDS"]
+    fields = art05_module.consts["_PROHIBITION_FIELDS"]
     expected = {f for f, _o, _l in fields} | {f.replace("has_", "") + "_evidence" for f, _o, _l in fields}
     assert set(_art5_template()) == expected
 

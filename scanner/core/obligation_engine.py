@@ -394,10 +394,9 @@ class ObligationEngine:
                      compliance_answers: dict = None) -> list[Finding]:
         """Generate findings for obligations not covered by existing scan.
 
-        This method is the reason module.py does NOT need to be edited when
-        new obligations are added to the JSON. Any obligation in the JSON that
-        doesn't already have a Finding from the module's explicit scan() code
-        is automatically caught here and emitted as UNABLE_TO_DETERMINE.
+        This method is the reason the article's pack data (packs/eu-ai-act/provisions) does NOT need to be edited
+        when new obligations are added to the JSON. Any obligation in the JSON that doesn't already have a Finding
+        from the article's explicit scan steps is automatically caught here and emitted as UNABLE_TO_DETERMINE.
 
         ── Processing order (matters — earlier rules take precedence) ──
 
@@ -424,9 +423,9 @@ class ObligationEngine:
 
         ── Maintenance rule ──
         When adding a new obligation to an obligation JSON:
-          - Do NOT add a findings.append() to module.py.
+          - Do NOT add a finding step to the article's pack data.
           - gap_findings() will emit the appropriate finding automatically.
-          - Only add to module.py if you need CUSTOM logic (e.g., mapping
+          - Only add a step to the pack data if you need CUSTOM logic (e.g., mapping
             a specific compliance_answers field to the obligation's level).
           - Update test_all_N_obligations_in_findings: increment N, add the
             new OBL ID to the assertion IF it is deontic_type="obligation"

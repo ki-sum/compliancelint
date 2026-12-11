@@ -86,7 +86,7 @@ _LIST_FIELDS: dict = {
 # Fields that must be bool or None (never strings like "true")
 _BOOL_FIELDS: dict = {
     "art8":  ["has_section_2_compliance", "is_annex_i_product", "has_annex_i_compliance"],
-    "art5":  [# Read by modules/art05-prohibited-practices/module.py _PROHIBITION_FIELDS
+    "art5":  [# Read by the Art. 5 pack data (packs/eu-ai-act/provisions/art5.json, _PROHIBITION_FIELDS)
               "has_subliminal_manipulation", "has_exploitation_of_vulnerabilities",
               "has_social_scoring", "has_predictive_policing",
               "has_facial_recognition_scraping", "has_emotion_recognition_workplace",
@@ -221,7 +221,7 @@ def _parse_number(val):
     return float(m.group("mant") or 1) * 10.0 ** int(m.group("exp"))
 
 _AUX_FIELDS: dict = {
-    # module.py reads `<has_ field minus "has_">_evidence` next to each boolean
+    # the Art. 5 pack data reads `<has_ field minus "has_">_evidence` next to each boolean
     "art5":  ["subliminal_manipulation_evidence", "exploitation_of_vulnerabilities_evidence",
               "social_scoring_evidence", "predictive_policing_evidence",
               "facial_recognition_scraping_evidence", "emotion_recognition_workplace_evidence",

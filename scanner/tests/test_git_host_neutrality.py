@@ -22,12 +22,13 @@ SCANNER_ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 
 
 def _python_sources_in_scanner():
-    """Walk scanner/ for .py files, excluding tests/ and __pycache__."""
+    """Walk scanner/ for .py files and the pack data (packs/**/*.json, the articles' behaviour), excluding tests/ and
+    __pycache__."""
     for root, dirs, files in os.walk(SCANNER_ROOT):
         # Skip cache + tests + virtual envs
         dirs[:] = [d for d in dirs if d not in {"__pycache__", "tests", ".venv", "venv", ".pytest_cache"}]
         for f in files:
-            if f.endswith(".py"):
+            if f.endswith(".py") or (f.endswith(".json") and os.sep + "packs" + os.sep in root + os.sep):
                 yield os.path.join(root, f)
 
 
@@ -38,11 +39,6 @@ ALLOWED_HOST_REFERENCES = {
     "server.py": "bug-report URL link",
     "core/bug_report.py": "bug-report URL constant",
     "core/error_response.py": "bug-report URL hint",
-    # art50 transparency module mentions external SDK doc URLs in
-    # obligation detection hints (string content, not behavior
-    # gating)
-    "modules/art50-transparency-obligations/module.py":
-        "external SDK doc URLs in obligation detection hints",
 }
 
 

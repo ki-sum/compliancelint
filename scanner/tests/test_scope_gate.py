@@ -67,19 +67,12 @@ def _make_ctx(scope: dict = None, risk: str = "likely high-risk",
 
 
 def _load_module(article_dir_name: str):
-    """Load a scanner module by directory name."""
-    import importlib.util
-    module_dir = os.path.join(SCANNER_ROOT, "modules", article_dir_name)
-    sys.path.insert(0, module_dir)
-    spec = importlib.util.spec_from_file_location(
-        article_dir_name.replace("-", "_"),
-        os.path.join(module_dir, "module.py"),
-        submodule_search_locations=[module_dir],
-    )
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    """The article of a module directory name, run from its pack data (core/pack_module.py)."""
+    from core.pack_module import load_article_module
+    from core.protocol import BaseArticleModule
+
     BaseArticleModule.clear_index_cache()
-    return mod.create_module()
+    return load_article_module(article_dir_name)
 
 
 class TestScopeGateNotAiSystem:

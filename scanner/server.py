@@ -12,7 +12,6 @@ Architecture:
 
 import asyncio
 import dataclasses
-import importlib.util
 import json
 import logging
 import os
@@ -83,66 +82,33 @@ _modules: dict[int, BaseArticleModule] = {}
 
 
 def _discover_modules():
-    """Auto-discover all article modules from modules/ directory.
+    """Register the articles of the AI Act pack (packs/eu-ai-act/provisions) by module directory name.
 
-    Lazy strategy: only registers module paths at startup (fast).
+    Lazy strategy: only registers the provision files at startup (fast).
     Actual module loading happens on first use via _load_module().
-    This keeps server startup under 1 second regardless of module count.
     """
-    modules_dir = os.path.join(PROJECT_ROOT, "modules")
-    if not os.path.isdir(modules_dir):
-        logger.warning("modules/ directory not found")
+    from core.pack_module import article_entries
+
+    try:
+        entries = article_entries("eu-ai-act")
+    except Exception as e:
+        logger.warning("pack provisions not readable: %s", e)
         return
-
-    count = 0
-    for entry in sorted(os.listdir(modules_dir)):
-        module_path = os.path.join(modules_dir, entry, "module.py")
-        if not os.path.isfile(module_path):
-            continue
-        _module_paths[entry] = module_path
-        count += 1
-
-    logger.info("Server ready — %d modules registered (lazy load)", count)
-
-
-def _pack_modules_enabled() -> bool:
-    """COMPLIANCELINT_PACK_MODULES=1: run the articles from the pack data (core/pack_module.py) instead of
-    modules/*/module.py. Off by default while both exist; tests/test_pack_modules.py proves identical output."""
-    return os.environ.get("COMPLIANCELINT_PACK_MODULES", "").strip().lower() in ("1", "true", "yes")
+    for entry, path in entries.items():
+        _module_paths[entry] = str(path)
+    logger.info("Server ready — %d articles registered (lazy load)", len(entries))
 
 
 def _load_module(entry: str) -> None:
-    """Load a single module by directory name (lazy, called on first use)."""
+    """Load a single article by module directory name (lazy, called on first use): its pack data, run by
+    core/pack_module.PackModule."""
     if entry in _module_paths and entry not in _loaded_entries:
-        module_path = _module_paths[entry]
-        if _pack_modules_enabled():
-            try:
-                from core.pack_module import PackModule, load_provision, provision_path
-                key = f"art{int(entry[3:].split('-')[0])}"
-                instance = PackModule(load_provision(provision_path("eu-ai-act", key)),
-                                      os.path.join(PROJECT_ROOT, "modules", entry))
-                _modules[instance.article_number] = instance
-                _loaded_entries.add(entry)
-                logger.info("Loaded Art. %d (%s) from the pack data", instance.article_number, instance.article_title)
-            except Exception as e:
-                logger.warning("Failed to load pack module %s: %s", entry, e)
-            return
         try:
-            spec = importlib.util.spec_from_file_location(
-                f"cl_modules.{entry}", module_path,
-                submodule_search_locations=[os.path.join(PROJECT_ROOT, "modules", entry)],
-            )
-            mod = importlib.util.module_from_spec(spec)
-            mod_dir = os.path.join(PROJECT_ROOT, "modules", entry)
-            if mod_dir not in sys.path:
-                sys.path.insert(0, mod_dir)
-            spec.loader.exec_module(mod)
-
-            if hasattr(mod, "create_module"):
-                instance = mod.create_module()
-                _modules[instance.article_number] = instance
-                _loaded_entries.add(entry)
-                logger.info("Loaded Art. %d (%s)", instance.article_number, instance.article_title)
+            from core.pack_module import PackModule, load_provision
+            instance = PackModule(load_provision(_module_paths[entry]), os.path.join(PROJECT_ROOT, "modules", entry))
+            _modules[instance.article_number] = instance
+            _loaded_entries.add(entry)
+            logger.info("Loaded Art. %d (%s)", instance.article_number, instance.article_title)
         except Exception as e:
             logger.warning("Failed to load module %s: %s", entry, e)
 

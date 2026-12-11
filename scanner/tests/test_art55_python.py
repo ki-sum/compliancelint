@@ -270,9 +270,9 @@ class TestArt55Structural:
 
     def test_uses_finding_from_answer(self, art55_module):
         """Module must use _finding_from_answer() (gate check)."""
-        import inspect
-        source = inspect.getsource(art55_module.__class__.scan)
-        assert "_finding_from_answer" in source, (
+        import json
+        source = json.dumps(art55_module.provision["scan"])  # the article's scan steps (pack data)
+        assert '"from_answer"' in source, (
             "Module must use _finding_from_answer() for provider obligations"
         )
 
