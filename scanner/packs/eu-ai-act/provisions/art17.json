@@ -1,0 +1,1024 @@
+{
+ "key": "art17",
+ "number": 17,
+ "title": "Quality Management System",
+ "slug": "art17-quality-management",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art17"
+     }
+    }
+   },
+   {
+    "let": "has_qms",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_qms_documentation"
+      }
+     ]
+    }
+   },
+   {
+    "let": "qms_evidence",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "qms_evidence"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_compliance_strategy",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_compliance_strategy"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_design_procedures",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_design_procedures"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_qa_procedures",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_qa_procedures"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_testing_procedures",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_testing_procedures"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_technical_specifications",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_technical_specifications"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_data_management",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_data_management"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_risk_management_in_qms",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_risk_management_in_qms"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_post_market_monitoring",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_post_market_monitoring"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_record_keeping",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_record_keeping"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_accountability_framework",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_accountability_framework"
+      }
+     ]
+    }
+   },
+   {
+    "let": "doc_evidence",
+    "value": {
+     "or": [
+      {
+       "var": "qms_evidence"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART17-OBL-1"
+       },
+       "answer": {
+        "var": "has_qms"
+       },
+       "true_description": {
+        "c": "Quality management system documentation found."
+       },
+       "false_description": {
+        "c": "No quality management system documentation found. Art. 17(1) requires a documented QMS in the form of written policies, procedures, and instructions."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a quality management system is documented."
+       },
+       "evidence": {
+        "var": "doc_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART17-OBL-1a"
+       },
+       "answer": {
+        "var": "has_compliance_strategy"
+       },
+       "true_description": {
+        "c": "Regulatory compliance strategy documentation found. Verify it covers conformity assessment procedures and modification management per Art. 17(1)(a)."
+       },
+       "false_description": {
+        "c": "No regulatory compliance strategy found. Art. 17(1)(a) requires a strategy for regulatory compliance including conformity assessment and modification management."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a regulatory compliance strategy exists."
+       },
+       "evidence": {
+        "var": "doc_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART17-OBL-1b"
+       },
+       "answer": {
+        "var": "has_design_procedures"
+       },
+       "true_description": {
+        "c": "Design control and verification procedures found. Verify they include systematic techniques for design, design control, and design verification per Art. 17(1)(b)."
+       },
+       "false_description": {
+        "c": "No design control procedures found. Art. 17(1)(b) requires techniques, procedures, and systematic actions for design, design control, and verification."
+       },
+       "none_description": {
+        "c": "AI could not determine whether design control procedures exist."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART17-OBL-1c"
+       },
+       "answer": {
+        "var": "has_qa_procedures"
+       },
+       "true_description": {
+        "c": "Development quality control and assurance procedures found. Verify they cover the full development lifecycle per Art. 17(1)(c)."
+       },
+       "false_description": {
+        "c": "No development QC/QA procedures found. Art. 17(1)(c) requires techniques, procedures, and systematic actions for development, quality control, and quality assurance."
+       },
+       "none_description": {
+        "c": "AI could not determine whether development QC/QA procedures exist."
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART17-OBL-1d"
+       },
+       "answer": {
+        "var": "has_testing_procedures"
+       },
+       "true_description": {
+        "c": "Testing and validation procedures found. Verify they cover before, during, and after development with defined frequency per Art. 17(1)(d)."
+       },
+       "false_description": {
+        "c": "No testing and validation procedures found. Art. 17(1)(d) requires examination, test, and validation procedures with defined frequency."
+       },
+       "none_description": {
+        "c": "AI could not determine whether testing and validation procedures exist."
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART17-OBL-1e"
+       },
+       "answer": {
+        "var": "has_technical_specifications"
+       },
+       "true_description": {
+        "c": "Technical specifications and standards documentation found. Verify all applicable harmonised standards are identified per Art. 17(1)(e)."
+       },
+       "false_description": {
+        "c": "No technical specifications documentation found. Art. 17(1)(e) requires documentation of applicable standards and specifications."
+       },
+       "none_description": {
+        "c": "AI could not determine whether technical specifications are documented."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART17-OBL-1f"
+       },
+       "answer": {
+        "var": "has_data_management"
+       },
+       "true_description": {
+        "c": "Data management procedures found. Verify they cover the full data lifecycle (acquisition, collection, analysis, labelling, storage, filtration, mining, aggregation, retention) per Art. 17(1)(f)."
+       },
+       "false_description": {
+        "c": "No data management procedures found. Art. 17(1)(f) requires comprehensive data management covering acquisition through retention."
+       },
+       "none_description": {
+        "c": "AI could not determine whether data management procedures exist."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART17-OBL-1g"
+       },
+       "answer": {
+        "var": "has_risk_management_in_qms"
+       },
+       "true_description": {
+        "c": "Risk management system referenced in QMS. Verify it integrates the Art. 9 risk management system per Art. 17(1)(g)."
+       },
+       "false_description": {
+        "c": "No risk management system referenced in QMS. Art. 17(1)(g) requires inclusion of the Art. 9 risk management system."
+       },
+       "none_description": {
+        "c": "AI could not determine whether risk management is integrated into QMS."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART17-OBL-1h"
+       },
+       "answer": {
+        "var": "has_post_market_monitoring"
+       },
+       "true_description": {
+        "c": "Post-market monitoring system found in QMS. Verify it meets Art. 72 requirements per Art. 17(1)(h)."
+       },
+       "false_description": {
+        "c": "No post-market monitoring system found in QMS. Art. 17(1)(h) requires a post-market monitoring system per Art. 72."
+       },
+       "none_description": {
+        "c": "AI could not determine whether post-market monitoring is in the QMS."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART17-OBL-1k"
+       },
+       "answer": {
+        "var": "has_record_keeping"
+       },
+       "true_description": {
+        "c": "Record-keeping systems found. Verify they cover all relevant documentation and information per Art. 17(1)(k)."
+       },
+       "false_description": {
+        "c": "No record-keeping systems found. Art. 17(1)(k) requires systems and procedures for record-keeping of all relevant documentation."
+       },
+       "none_description": {
+        "c": "AI could not determine whether record-keeping systems exist."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART17-OBL-1m"
+       },
+       "answer": {
+        "var": "has_accountability_framework"
+       },
+       "true_description": {
+        "c": "Accountability framework found. Verify it defines responsibilities for management and staff across all QMS aspects per Art. 17(1)(m)."
+       },
+       "false_description": {
+        "c": "No accountability framework found. Art. 17(1)(m) requires a framework setting out management and staff responsibilities for all QMS aspects."
+       },
+       "none_description": {
+        "c": "AI could not determine whether an accountability framework exists."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_qms_documentation"
+       },
+       {
+        "var": "has_qms"
+       }
+      ],
+      [
+       {
+        "c": "has_compliance_strategy"
+       },
+       {
+        "var": "has_compliance_strategy"
+       }
+      ],
+      [
+       {
+        "c": "has_design_procedures"
+       },
+       {
+        "var": "has_design_procedures"
+       }
+      ],
+      [
+       {
+        "c": "has_qa_procedures"
+       },
+       {
+        "var": "has_qa_procedures"
+       }
+      ],
+      [
+       {
+        "c": "has_testing_procedures"
+       },
+       {
+        "var": "has_testing_procedures"
+       }
+      ],
+      [
+       {
+        "c": "has_technical_specifications"
+       },
+       {
+        "var": "has_technical_specifications"
+       }
+      ],
+      [
+       {
+        "c": "has_data_management"
+       },
+       {
+        "var": "has_data_management"
+       }
+      ],
+      [
+       {
+        "c": "has_risk_management_in_qms"
+       },
+       {
+        "var": "has_risk_management_in_qms"
+       }
+      ],
+      [
+       {
+        "c": "has_post_market_monitoring"
+       },
+       {
+        "var": "has_post_market_monitoring"
+       }
+      ],
+      [
+       {
+        "c": "has_record_keeping"
+       },
+       {
+        "var": "has_record_keeping"
+       }
+      ],
+      [
+       {
+        "c": "has_accountability_framework"
+       },
+       {
+        "var": "has_accountability_framework"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_qms_documentation"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 17(1)"
+            },
+            "action": {
+             "c": "Create a documented quality management system"
+            },
+            "details": {
+             "c": "Art. 17(1) requires a QMS documented as written policies, procedures, and instructions. Create a quality manual or equivalent covering all 13 aspects listed in Art. 17(1)(a)-(m). The reference of the harmonised standard EN 18286:2026 (quality management system) was published in the Official Journal of the European Union on 14 October 2026; the European Commission states that providers implementing it benefit from a presumption of conformity with the Article 17 requirements covered by the standard. ISO 9001:2015 or ISO/IEC 42001:2023 can also serve as a framework."
+            },
+            "effort": {
+             "c": "16-40 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_qa_procedures"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 17(1)(c)-(d)"
+            },
+            "action": {
+             "c": "Establish development QA and testing procedures"
+            },
+            "details": {
+             "c": "Art. 17(1)(c)(d) requires QC/QA and testing procedures. Set up CI/CD pipelines, code review processes, test suites with defined pass/fail criteria, and validation protocols with frequency schedules."
+            },
+            "effort": {
+             "c": "8-16 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_data_management"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 17(1)(f)"
+            },
+            "action": {
+             "c": "Document data management procedures"
+            },
+            "details": {
+             "c": "Art. 17(1)(f) requires comprehensive data management covering acquisition, collection, analysis, labelling, storage, filtration, mining, aggregation, and retention. Create data management documentation."
+            },
+            "effort": {
+             "c": "8-16 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_accountability_framework"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 17(1)(m)"
+            },
+            "action": {
+             "c": "Create accountability framework"
+            },
+            "details": {
+             "c": "Art. 17(1)(m) requires an accountability framework with roles and responsibilities. Create a RACI matrix or equivalent document covering all 13 QMS aspects."
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 17(1)(i)"
+        },
+        "action": {
+         "c": "Establish serious incident reporting procedures"
+        },
+        "details": {
+         "c": "Art. 17(1)(i) requires procedures for reporting serious incidents per Art. 73. Define incident classification, reporting channels, and timelines."
+        },
+        "effort": {
+         "c": "4-8 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 17(2)"
+        },
+        "action": {
+         "c": "Assess proportionality of QMS to organisation size"
+        },
+        "details": {
+         "c": "Art. 17(2) requires the quality management system to be implemented proportionately to the size of the provider's organisation, in particular where the provider is an SME, including a start-up, or an SMC; providers must in any event respect the degree of rigour and the level of protection required to ensure compliance. Document the proportionality rationale. Separately, an SME, including a start-up, without partner or linked enterprises within the meaning of Recommendation 2003/361/EC may comply with certain elements of the quality management system in a simplified manner under Art. 63(1), as specified in Commission guidelines; Art. 63(2) keeps every other obligation, and SMCs are not covered."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 17
+       },
+       "article_title": {
+        "c": "Quality Management System"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 17 is primarily a documentation and process requirement. Automated scanning can detect presence of artifacts but cannot assess quality or completeness. Human expert review is essential."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 17
+       },
+       "article_title": {
+        "c": "Quality Management System"
+       },
+       "one_sentence": {
+        "c": "High-risk AI system providers must establish a documented quality management system covering 13 aspects from compliance strategy to accountability."
+       },
+       "official_summary": {
+        "c": "Art. 17 requires providers of high-risk AI systems to put in place a quality management system documented as written policies, procedures, and instructions. It must cover: (a) regulatory compliance strategy, (b) design procedures, (c) development QC/QA, (d) testing and validation, (e) technical specifications, (f) data management, (g) risk management (Art. 9), (h) post-market monitoring (Art. 72), (i) incident reporting (Art. 73), (j) authority communication, (k) record-keeping, (l) resource management, and (m) accountability framework. Implementation must be proportionate to the size of the provider's organisation, in particular where the provider is an SME, including a start-up, or an SMC, while the degree of rigour and the level of protection required for compliance must be respected in any event (Art. 17(2))."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 9": "Risk management system (must be included in QMS)",
+         "Art. 72": "Post-market monitoring (must be included in QMS)",
+         "Art. 73": "Serious incident reporting (must be included in QMS)"
+        }
+       },
+       "recital": {
+        "c": "Recital 76: Quality management is central to ensuring that high-risk AI systems comply with the requirements throughout their lifecycle."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of QMS documentation",
+          "Detection of design and QA procedures",
+          "Detection of testing infrastructure",
+          "Detection of data management documentation",
+          "Detection of accountability framework"
+         ],
+         "requires_human_judgment": [
+          "QMS adequacy and completeness",
+          "Incident reporting procedures (Art. 73)",
+          "Authority communication procedures",
+          "Resource management adequacy",
+          "Proportionality assessment"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) documented QMS with quality policy and procedures, (2) development QA with CI/CD and testing, (3) comprehensive data management procedures, (4) accountability framework with RACI matrix or equivalent. Based on: ISO 9001:2015, ISO/IEC 42001:2023."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 17
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 17
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

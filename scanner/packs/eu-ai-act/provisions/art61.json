@@ -1,0 +1,434 @@
+{
+ "key": "art61",
+ "number": 61,
+ "title": "Informed consent to participate in testing in real world conditions",
+ "slug": "art61-informed-consent-testing",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art61"
+     }
+    }
+   },
+   {
+    "let": "has_informed_consent_procedure",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_informed_consent_procedure"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_consent_documentation",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_consent_documentation"
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART61-OBL-1"
+       },
+       "answer": {
+        "var": "has_informed_consent_procedure"
+       },
+       "true_description": {
+        "c": "Informed consent procedure for real-world testing detected. Verify it covers all required information elements: (a) nature and objectives of testing and possible inconvenience, (b) conditions and expected duration of participation, (c) rights and guarantees including right to refuse and withdraw, (d) arrangements for reversal or disregarding of AI predictions, (e) EU-wide unique testing ID per Art. 60(4)(c) and provider contact details."
+       },
+       "false_description": {
+        "c": "No informed consent procedure for real-world testing detected. Art. 61(1) requires freely-given informed consent obtained from test subjects prior to participation, with concise, clear, relevant, and understandable information covering: nature/objectives, conditions/duration, rights/withdrawal, reversal arrangements, and testing ID/contact details."
+       },
+       "none_description": {
+        "c": "AI could not determine whether an informed consent procedure for real-world testing exists. Art. 61(1) requires freely-given informed consent with comprehensive information disclosure to test subjects."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART61-OBL-2"
+       },
+       "answer": {
+        "var": "has_consent_documentation"
+       },
+       "true_description": {
+        "c": "Consent documentation procedure detected. Verify that consent is dated and documented, and that a copy is given to the test subject or their legal representative."
+       },
+       "false_description": {
+        "c": "No consent documentation procedure detected. Art. 61(2) requires that informed consent shall be dated and documented, and a copy shall be given to the subjects of testing or their legal representative."
+       },
+       "none_description": {
+        "c": "AI could not determine whether consent documentation procedures exist. Art. 61(2) requires dated and documented consent with copies to subjects."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_informed_consent_procedure"
+       },
+       {
+        "var": "has_informed_consent_procedure"
+       }
+      ],
+      [
+       {
+        "c": "has_consent_documentation"
+       },
+       {
+        "var": "has_consent_documentation"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_informed_consent_procedure"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 61(1)"
+            },
+            "action": {
+             "c": "Create informed consent procedure for real-world testing"
+            },
+            "details": {
+             "c": "Art. 61(1) requires freely-given informed consent from test subjects.\nCreate a consent procedure that provides information on:\n  (a) Nature and objectives of testing, and possible inconvenience\n  (b) Conditions and expected duration of participation\n  (c) Rights and guarantees, especially right to refuse and withdraw\n      without detriment and without justification\n  (d) Arrangements for reversal or disregarding AI predictions\n  (e) EU-wide unique testing ID per Art. 60(4)(c) and provider contact details\n\nInformation must be concise, clear, relevant, and understandable.\nConsent must be obtained prior to participation."
+            },
+            "effort": {
+             "c": "8-16 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_consent_documentation"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 61(2)"
+            },
+            "action": {
+             "c": "Implement consent documentation and copy distribution"
+            },
+            "details": {
+             "c": "Art. 61(2) requires:\n  - Consent shall be dated and documented\n  - A copy shall be given to the test subject or their legal representative\n\nEstablish a system for:\n  1. Recording consent with date stamps\n  2. Storing consent records securely\n  3. Distributing copies to subjects (physical or digital)"
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 61(1)"
+        },
+        "action": {
+         "c": "Verify informed consent covers all five required information elements"
+        },
+        "details": {
+         "c": "Even if a consent procedure exists, verify it covers all elements of Art. 61(1)(a)-(e): nature/objectives, conditions/duration, rights/withdrawal, reversal arrangements, and testing ID/contact details. Ensure the information is truly concise, clear, relevant, and understandable to subjects."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 61(1)(c)"
+        },
+        "action": {
+         "c": "Verify withdrawal rights are clearly communicated"
+        },
+        "details": {
+         "c": "Art. 61(1)(c) specifically requires informing subjects of their right to refuse and withdraw from testing at any time without detriment and without having to provide justification. Verify this is prominently communicated."
+        },
+        "effort": {
+         "c": "1-2 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 61
+       },
+       "article_title": {
+        "c": "Informed consent to participate in testing in real world conditions"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 61 applies to providers conducting real-world testing of Annex III high-risk AI systems outside regulatory sandboxes. Testing requires informed consent from all test subjects. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 61
+       },
+       "article_title": {
+        "c": "Informed consent to participate in testing in real world conditions"
+       },
+       "one_sentence": {
+        "c": "Providers conducting real-world testing must obtain freely-given informed consent from test subjects with comprehensive information disclosure."
+       },
+       "official_summary": {
+        "c": "Art. 61 governs informed consent for testing high-risk AI systems in real world conditions outside regulatory sandboxes. Providers must: (1) obtain freely-given informed consent from test subjects prior to participation (Art. 61(1)); (2) provide concise, clear, relevant, and understandable information covering: (a) nature and objectives of testing and possible inconvenience, (b) conditions and expected duration, (c) rights including withdrawal, (d) reversal arrangements for AI predictions, (e) EU-wide testing ID and provider contact details; (3) date and document the consent and provide a copy to the subject or their legal representative (Art. 61(2))."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 60": "Real-world testing conditions (Art. 61 consent is required by Art. 60(4)(k))",
+         "Art. 6": "High-risk classification (prerequisite for Art. 60/61)",
+         "Annex III": "High-risk AI system categories (Art. 60 applies to Annex III systems)"
+        }
+       },
+       "recital": {
+        "c": "Recital 140: Testing in real world conditions outside regulatory sandboxes should be subject to specific conditions and safeguards to protect the rights and safety of test subjects, including informed consent."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Informed consent procedure documentation detection",
+          "Consent form template detection",
+          "Consent documentation and record-keeping detection"
+         ],
+         "requires_human_judgment": [
+          "Whether consent is truly freely given",
+          "Whether information provided is sufficiently clear and understandable",
+          "Whether all five required information elements are adequately covered",
+          "Whether consent documentation is properly dated and stored",
+          "Whether copies are actually given to test subjects"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) informed consent procedure with documented consent forms, (2) information covering all five Art. 61(1)(a)-(e) elements, (3) consent dated and documented per Art. 61(2), (4) copy distribution to test subjects or their legal representatives. Based on: EU AI Act Art. 61."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 61
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 61
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

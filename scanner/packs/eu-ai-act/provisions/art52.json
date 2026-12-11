@@ -1,0 +1,479 @@
+{
+ "key": "art52",
+ "number": 52,
+ "title": "Procedure for Classification and Notification of Systemic Risk",
+ "slug": "art52-classification-notification",
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art52"
+     }
+    }
+   },
+   {
+    "let": "has_commission_notification",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_commission_notification"
+      }
+     ]
+    }
+   },
+   {
+    "let": "notification_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "notification_evidence"
+      },
+      {
+       "c": ""
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART52-OBL-1"
+       },
+       "answer": {
+        "var": "has_commission_notification"
+       },
+       "true_description": {
+        "f": [
+         "Evidence of Commission notification found. Verify the notification was made within 2 weeks of meeting the systemic risk threshold per Art. 52(1), and that it includes all required information.",
+         {
+          "v": {
+           "ifx": [
+            {
+             "var": "notification_evidence"
+            },
+            {
+             "bin": [
+              "+",
+              {
+               "c": " Evidence: "
+              },
+              {
+               "var": "notification_evidence"
+              }
+             ]
+            },
+            {
+             "c": ""
+            }
+           ]
+          },
+          "conv": null,
+          "spec": null
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No evidence of Commission notification found. Art. 52(1) requires providers of GPAI models meeting the systemic risk threshold (Art. 51(1)(a)) to notify the Commission without delay and within two weeks."
+       },
+       "none_description": {
+        "c": "AI could not determine whether Commission notification has been made. Art. 52(1) requires notification within 2 weeks of meeting the systemic risk threshold. This is an organizational/legal matter that requires human review."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART52-OBL-5"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Reassessment request content requires human review. Art. 52(5) requires that any request to reassess systemic risk designation must contain objective, detailed and new reasons that have arisen since the designation decision. This is an organizational/legal matter that cannot be verified from code."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART52-OBL-6"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Commission obligation to publish and maintain a list of general-purpose AI models with systemic risk. Not a provider obligation. Monitor the published list to verify your model's classification status."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_commission_notification"
+       },
+       {
+        "var": "has_commission_notification"
+       }
+      ],
+      [
+       {
+        "c": "notification_evidence"
+       },
+       {
+        "var": "notification_evidence"
+       }
+      ],
+      [
+       {
+        "c": "note"
+       },
+       {
+        "c": "Art. 52 covers the notification procedure for GPAI models classified as having systemic risk under Art. 51. The key provider obligation is notifying the Commission within 2 weeks. The provider also has a right (not obligation) to present rebuttal arguments against classification."
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_commission_notification"
+          }
+         ]
+        },
+        [
+         [
+          "is not",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 52(1)"
+            },
+            "action": {
+             "c": "Notify the Commission of systemic risk classification"
+            },
+            "details": {
+             "c": "Art. 52(1) requires notification to the Commission without delay and within two weeks of meeting the systemic risk threshold. Prepare and submit the notification with all required information about the model and its capabilities."
+            },
+            "effort": {
+             "c": "2-4 hours (legal review recommended)"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 52(2)"
+        },
+        "action": {
+         "c": "Consider whether to exercise rebuttal right"
+        },
+        "details": {
+         "c": "Art. 52(2) allows providers to present substantiated arguments that the model does not present systemic risks despite meeting the threshold. Evaluate whether this applies to your model and prepare arguments if appropriate."
+        },
+        "effort": {
+         "c": "4-8 hours (requires technical and legal analysis)"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "LOW"
+        },
+        "article": {
+         "c": "Art. 52(5)"
+        },
+        "action": {
+         "c": "Consider reassessment request if circumstances change"
+        },
+        "details": {
+         "c": "Art. 52(5) allows providers to request reassessment of systemic risk designation at the earliest 6 months after designation. Any request must contain objective, detailed and new reasons that have arisen since the designation decision."
+        },
+        "effort": {
+         "c": "Ongoing — monitor for new reasons to request reassessment"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "LOW"
+        },
+        "article": {
+         "c": "Art. 52(6)"
+        },
+        "action": {
+         "c": "Monitor Commission's published systemic risk GPAI list"
+        },
+        "details": {
+         "c": "The Commission publishes and maintains a list of GPAI models with systemic risk. Monitor this list to verify your model's classification status and track changes."
+        },
+        "effort": {
+         "c": "Ongoing — periodic review"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 52
+       },
+       "article_title": {
+        "c": "Procedure for Classification and Notification of Systemic Risk"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 52 notification is primarily an organizational/legal matter. Automated scanning can only check for documentation of notification. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 52
+       },
+       "article_title": {
+        "c": "Procedure for Classification and Notification of Systemic Risk"
+       },
+       "one_sentence": {
+        "c": "Article 52 requires GPAI model providers to notify the Commission within two weeks when their model meets the systemic risk threshold."
+       },
+       "official_summary": {
+        "c": "Art. 52 establishes the notification procedure for GPAI models classified as having systemic risk under Art. 51. Providers must notify the Commission without delay and within two weeks of meeting the threshold (Art. 52(1)). Providers may present rebuttal arguments that the model does not present systemic risks despite meeting the threshold (Art. 52(2)). The Commission must publish and maintain a list of systemic risk GPAI models (Art. 52(6))."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 51": "Classification criteria for systemic risk GPAI models",
+         "Art. 51(1)(a)": "Systemic risk threshold (high impact capabilities)",
+         "Art. 55": "Additional obligations for systemic risk GPAI models",
+         "Art. 89": "Scientific panel for qualified alerts",
+         "Annex XIII": "Criteria for designation of systemic risk GPAI models"
+        }
+       },
+       "recital": {
+        "c": "Recital 110: General-purpose AI models could pose systemic risks which include actual or reasonably foreseeable negative effects in relation to major accidents, disruptions of critical sectors, serious consequences to public health and safety."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of Commission notification documentation"
+         ],
+         "requires_human_judgment": [
+          "Whether the systemic risk threshold has been met",
+          "Whether Commission notification has been made within 2 weeks",
+          "Whether to exercise the rebuttal right under Art. 52(2)",
+          "Verification of notification content and timing"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 provides: (1) check for evidence of Commission notification documentation, (2) verify notification timing (within 2 weeks of threshold), (3) informational note about rebuttal right. Note: all obligations under Art. 52 require human judgment — automated scanning can only check for documentation of notification."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 52
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 52
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

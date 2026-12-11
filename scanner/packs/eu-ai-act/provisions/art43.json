@@ -1,0 +1,561 @@
+{
+ "key": "art43",
+ "number": 43,
+ "title": "Conformity Assessment",
+ "slug": "art43-conformity-assessment",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art43"
+     }
+    }
+   },
+   {
+    "let": "has_internal_control_assessment",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_internal_control_assessment"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_change_management_procedures",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_change_management_procedures"
+      }
+     ]
+    }
+   },
+   {
+    "let": "is_annex_i_product",
+    "value": {
+     "self": [
+      "_shared_answer",
+      [
+       {
+        "var": "ctx"
+       },
+       {
+        "c": "is_annex_i_product"
+       }
+      ],
+      {}
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_annex_i_product"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "for": {
+         "target": [
+          "oid",
+          "para"
+         ],
+         "iter": {
+          "tuple": [
+           {
+            "tuple": [
+             {
+              "c": "ART43-OBL-1"
+             },
+             {
+              "c": "43(1)"
+             }
+            ]
+           },
+           {
+            "tuple": [
+             {
+              "c": "ART43-OBL-2"
+             },
+             {
+              "c": "43(2)"
+             }
+            ]
+           }
+          ]
+         },
+         "steps": [
+          {
+           "append": [
+            "findings",
+            {
+             "new": [
+              "Finding",
+              {
+               "obligation_id": {
+                "var": "oid"
+               },
+               "file_path": {
+                "c": "project-wide"
+               },
+               "line_number": {
+                "c": null
+               },
+               "level": {
+                "enum": "ComplianceLevel.NOT_APPLICABLE"
+               },
+               "confidence": {
+                "enum": "Confidence.MEDIUM"
+               },
+               "description": {
+                "f": [
+                 "The system is covered by the Union harmonisation legislation listed in Section A of Annex I. Under Art. 43(3), fourth subparagraph, such a system follows the conformity assessment procedure of that legislation even if it also falls within Annex III, so Art. ",
+                 {
+                  "v": {
+                   "var": "para"
+                  },
+                  "conv": null,
+                  "spec": null
+                 },
+                 " does not apply (see ART43-OBL-3)."
+                ]
+               },
+               "gap_type": {
+                "enum": "GapType.PROCESS"
+               },
+               "is_informational": {
+                "c": true
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART43-OBL-2"
+           },
+           "answer": {
+            "var": "has_internal_control_assessment"
+           },
+           "true_description": {
+            "c": "Internal control assessment documentation found. Verify it covers all Annex VI requirements including quality management system and technical documentation review."
+           },
+           "false_description": {
+            "c": "No internal control assessment documentation found. Art. 43(2) requires providers of Annex III points 2-8 high-risk AI systems to follow the Annex VI internal control conformity assessment procedure."
+           },
+           "none_description": {
+            "c": "AI could not determine whether internal control assessment has been performed. Art. 43(2) requires Annex VI conformity assessment for Annex III points 2-8 systems."
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART43-OBL-4"
+       },
+       "answer": {
+        "var": "has_change_management_procedures"
+       },
+       "true_description": {
+        "c": "Change management procedures detected for tracking substantial modifications. Verify procedures include criteria for triggering new conformity assessment."
+       },
+       "false_description": {
+        "c": "No change management procedures found for tracking substantial modifications. Art. 43(4) requires a new conformity assessment on substantial modification, regardless of whether the system is further distributed or continues in use."
+       },
+       "none_description": {
+        "c": "AI could not determine whether change management procedures exist. Art. 43(4) requires new conformity assessment on substantial modification."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_internal_control_assessment"
+       },
+       {
+        "var": "has_internal_control_assessment"
+       }
+      ],
+      [
+       {
+        "c": "has_change_management_procedures"
+       },
+       {
+        "var": "has_change_management_procedures"
+       }
+      ],
+      [
+       {
+        "c": "is_annex_i_product"
+       },
+       {
+        "var": "is_annex_i_product"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "has_internal_control_assessment"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": false
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "is_annex_i_product"
+            }
+           ]
+          },
+          [
+           [
+            "is not",
+            {
+             "c": true
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 43(2)"
+            },
+            "action": {
+             "c": "Perform Annex VI internal control conformity assessment"
+            },
+            "details": {
+             "c": "Art. 43(2) requires providers of Annex III points 2-8 high-risk AI systems to follow the Annex VI internal control procedure. This includes reviewing the quality management system and technical documentation to verify compliance with Section 2 requirements."
+            },
+            "effort": {
+             "c": "40-80 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_change_management_procedures"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 43(4)"
+            },
+            "action": {
+             "c": "Establish change management procedures for substantial modifications"
+            },
+            "details": {
+             "c": "Art. 43(4) requires a new conformity assessment upon substantial modification. Implement change management procedures that: (1) define criteria for what constitutes a substantial modification, (2) track all system changes, (3) trigger reassessment when thresholds are met."
+            },
+            "effort": {
+             "c": "8-16 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "HIGH"
+        },
+        "article": {
+         "c": "Art. 43(1)"
+        },
+        "action": {
+         "c": "Determine applicable conformity assessment procedure"
+        },
+        "details": {
+         "c": "If your system falls under Annex III point 1 (biometrics), Annex VI may be chosen only where the conditions in Art. 43(1), first subparagraph, are met; in the circumstances listed in Art. 43(1), second subparagraph, Annex VII is required. If your high-risk AI system is covered by Union harmonisation legislation listed in Section A of Annex I, follow the conformity assessment procedure of that legislation; the Section 2 requirements, assessment of the Art. 17 quality management system and the Annex VII provisions listed in Art. 43(3), first subparagraph, form part of that assessment, even if the system also falls within Annex III. Document the applicable procedure and rationale."
+        },
+        "effort": {
+         "c": "4-8 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 43
+       },
+       "article_title": {
+        "c": "Conformity Assessment"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Conformity assessment is a largely process-oriented obligation that cannot be fully verified from code. Human expert review and potentially notified body involvement are essential. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 43
+       },
+       "article_title": {
+        "c": "Conformity Assessment"
+       },
+       "one_sentence": {
+        "c": "High-risk AI system providers must undergo conformity assessment before placing their system on the market."
+       },
+       "official_summary": {
+        "c": "Art. 43 sets out conformity assessment procedures for high-risk AI systems. For Annex III point 1 (biometrics) systems, where the provider has applied the harmonised standards referred to in Art. 40 or, where applicable, the common specifications referred to in Art. 41, the provider may choose Annex VI internal control or Annex VII assessment with a notified body; in the circumstances listed in Art. 43(1), second subparagraph, Annex VII is mandatory. For Annex III points 2-8, providers follow Annex VI internal control. For high-risk AI systems covered by Union harmonisation legislation listed in Section A of Annex I, providers follow the conformity assessment procedure required by that legislation; the Chapter III Section 2 requirements and assessment of the Art. 17 quality management system form part of that assessment, and the listed provisions of Annex VII apply. Where such a system also falls within Annex III, the same Section A sectoral procedure applies. High-risk AI systems already subjected to conformity assessment must undergo a new conformity assessment in the event of a substantial modification, subject to the second subparagraph of Art. 43(4)."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 6": "High-risk classification determining which assessment applies",
+         "Art. 40": "Harmonised standards for demonstrating compliance",
+         "Art. 41": "Common specifications as alternative to harmonised standards",
+         "Art. 42": "Presumption of conformity with harmonised standards",
+         "Art. 44": "Certificates issued by notified bodies",
+         "Art. 49": "EU database registration after conformity assessment"
+        }
+       },
+       "recital": {
+        "c": "Recital 126: The conformity assessment procedures should be proportionate and build on existing conformity assessment schemes."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Internal control assessment documentation detection",
+          "Change management procedures detection"
+         ],
+         "requires_human_judgment": [
+          "Which conformity assessment procedure is appropriate",
+          "Whether Annex VI or VII procedure was properly followed",
+          "Whether a modification constitutes a 'substantial modification'",
+          "Whether sectoral conformity assessment is complete",
+          "Whether notified body involvement is required"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.2 requires: (1) conformity assessment documentation per the applicable procedure (Annex VI, Annex VII, or the procedure of the Union harmonisation legislation listed in Section A of Annex I), (2) change management procedures for tracking substantial modifications and triggering reassessment. Based on: ISO/IEC 42001:2023, ISO/IEC 17065:2012."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 43
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 43
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

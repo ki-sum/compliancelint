@@ -1,0 +1,485 @@
+{
+ "key": "art47",
+ "number": 47,
+ "title": "EU Declaration of Conformity",
+ "slug": "art47-declaration-of-conformity",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art47"
+     }
+    }
+   },
+   {
+    "let": "has_doc_declaration",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_doc_declaration"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_annex_v_content",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_annex_v_content"
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART47-OBL-1"
+       },
+       "answer": {
+        "var": "has_doc_declaration"
+       },
+       "true_description": {
+        "c": "EU Declaration of Conformity document found. Verify it is machine-readable or electronically signed, and that retention policy ensures availability for 10 years after market placement per Art. 47(1)."
+       },
+       "false_description": {
+        "c": "No EU Declaration of Conformity document found. Art. 47(1) requires providers to draw up a written, machine-readable or electronically signed DoC for each high-risk AI system, retained for 10 years after market placement."
+       },
+       "none_description": {
+        "c": "AI could not determine whether an EU Declaration of Conformity exists. Art. 47(1) requires a written, machine-readable DoC for each high-risk AI system."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART47-OBL-2"
+       },
+       "answer": {
+        "ifx": [
+         {
+          "cmp": [
+           {
+            "var": "has_doc_declaration"
+           },
+           [
+            [
+             "is",
+             {
+              "c": false
+             }
+            ]
+           ]
+          ]
+         },
+         {
+          "c": null
+         },
+         {
+          "var": "has_annex_v_content"
+         }
+        ]
+       },
+       "true_description": {
+        "c": "DoC appears to contain Annex V elements. Verify it states compliance with Section 2 requirements and is translated into languages understood by relevant national authorities."
+       },
+       "false_description": {
+        "c": "DoC does not contain required Annex V information. Art. 47(2) requires the DoC to state Section 2 compliance, contain all Annex V information, and be translated into languages understood by relevant national competent authorities."
+       },
+       "none_description": {
+        "ifx": [
+         {
+          "cmp": [
+           {
+            "var": "has_doc_declaration"
+           },
+           [
+            [
+             "is",
+             {
+              "c": false
+             }
+            ]
+           ]
+          ]
+         },
+         {
+          "c": "No EU declaration of conformity exists yet (Art. 47(1)), so its content under Art. 47(2) cannot be assessed; draw up the declaration first."
+         },
+         {
+          "c": "AI could not determine whether the DoC contains Annex V information. Art. 47(2) requires Annex V content and appropriate translations."
+         }
+        ]
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART47-OBL-4"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Whether the EU Declaration of Conformity is kept up-to-date requires human review. Art. 47(4) requires the provider to keep the DoC up-to-date as appropriate. AI cannot determine from code whether the DoC reflects the current system state — confirm the DoC date matches the latest system modification."
+        },
+        "remediation": {
+         "c": "Establish a process to review and update the EU Declaration of Conformity whenever the AI system undergoes changes that affect Section 2 compliance. Include DoC review in your change management procedures."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_doc_declaration"
+       },
+       {
+        "var": "has_doc_declaration"
+       }
+      ],
+      [
+       {
+        "c": "has_annex_v_content"
+       },
+       {
+        "var": "has_annex_v_content"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_doc_declaration"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 47(1)"
+            },
+            "action": {
+             "c": "Create EU Declaration of Conformity document"
+            },
+            "details": {
+             "c": "Art. 47(1) requires a written, machine-readable or electronically signed EU Declaration of Conformity for each high-risk AI system. The DoC must be kept at the disposal of national competent authorities for 10 years after the system has been placed on the market or put into service.\n\n  Template elements (per Annex V):\n    1. Name and type of the AI system\n    2. Name and address of the provider\n    3. Statement that the DoC is issued under the provider's sole responsibility\n    4. Statement that the AI system meets Section 2 requirements\n    5. References to relevant harmonised standards or common specifications\n    6. Name and identification number of the notified body (if applicable)\n    7. Place and date of issue, signature"
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_annex_v_content"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 47(2)"
+            },
+            "action": {
+             "c": "Ensure DoC contains all Annex V elements and translations"
+            },
+            "details": {
+             "c": "Art. 47(2) requires the DoC to contain all information set out in Annex V and to be translated into languages understood by the national competent authorities of Member States where the system is placed on the market."
+            },
+            "effort": {
+             "c": "2-4 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 47(4)"
+        },
+        "action": {
+         "c": "Establish process for keeping DoC up-to-date"
+        },
+        "details": {
+         "c": "Art. 47(4) requires the provider to keep the DoC up-to-date as appropriate. Include DoC review in your change management procedures so that any system modification triggers a review of whether the DoC needs updating."
+        },
+        "effort": {
+         "c": "1-2 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 47
+       },
+       "article_title": {
+        "c": "EU Declaration of Conformity"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "The EU Declaration of Conformity is a largely document-oriented obligation that cannot be fully verified from code. Human expert review is essential to verify Annex V completeness and legal adequacy. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 47
+       },
+       "article_title": {
+        "c": "EU Declaration of Conformity"
+       },
+       "one_sentence": {
+        "c": "High-risk AI system providers must draw up and maintain an EU Declaration of Conformity containing Annex V information."
+       },
+       "official_summary": {
+        "c": "Art. 47 requires providers of high-risk AI systems to create a written, machine-readable EU declaration of conformity (DoC) for each system. The DoC must state that the system meets Section 2 requirements, contain all Annex V information, and be translated into languages understood by relevant national authorities. The DoC must be retained for 10 years after market placement and kept up-to-date."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 6": "High-risk classification determining which systems need a DoC",
+         "Art. 43": "Conformity assessment procedures preceding the DoC",
+         "Art. 48": "CE marking affixed after DoC is drawn up",
+         "Art. 49": "EU database registration after DoC",
+         "Annex V": "Required content elements of the DoC"
+        }
+       },
+       "recital": {
+        "c": "Recital 127: The EU declaration of conformity should provide information on the identity of the provider and the AI system, and confirm that the relevant requirements have been met."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of DoC document existence",
+          "Detection of Annex V content elements in DoC"
+         ],
+         "requires_human_judgment": [
+          "Whether DoC contains all required Annex V elements",
+          "Whether DoC is properly signed (machine-readable, physical, or electronic)",
+          "Whether DoC is translated into appropriate languages",
+          "Whether DoC reflects current system state (up-to-date)",
+          "Whether retention policy ensures 10-year availability"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) written EU Declaration of Conformity document per Annex V, (2) machine-readable or electronically signed format, (3) 10-year retention policy, (4) process for keeping DoC up-to-date. Based on: EU AI Act Annex V, ISO/IEC 17050-1:2004."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 47
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 47
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

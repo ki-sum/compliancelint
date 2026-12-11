@@ -1,0 +1,1331 @@
+{
+ "key": "art54",
+ "number": 54,
+ "title": "Authorised Representatives of Providers of General-Purpose AI Models",
+ "slug": "art54-gpai-authorised-representatives",
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art54"
+     }
+    }
+   },
+   {
+    "let": "is_third_country_provider",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "is_third_country_provider"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_authorised_representative",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_authorised_representative"
+      }
+     ]
+    }
+   },
+   {
+    "let": "representative_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "representative_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_written_mandate",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_written_mandate"
+      }
+     ]
+    }
+   },
+   {
+    "let": "mandate_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "mandate_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "is_open_source_gpai",
+    "value": {
+     "self": [
+      "_shared_answer",
+      [
+       {
+        "var": "ctx"
+       },
+       {
+        "c": "is_open_source_gpai"
+       }
+      ],
+      {}
+     ]
+    }
+   },
+   {
+    "let": "has_systemic_risk",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_systemic_risk"
+      }
+     ]
+    }
+   },
+   {
+    "let": "open_source_exception_applies",
+    "value": {
+     "and": [
+      {
+       "cmp": [
+        {
+         "var": "is_open_source_gpai"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      {
+       "cmp": [
+        {
+         "var": "has_systemic_risk"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "let": "third_country_applies",
+    "value": {
+     "cmp": [
+      {
+       "var": "is_third_country_provider"
+      },
+      [
+       [
+        "is",
+        {
+         "c": true
+        }
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "var": "open_source_exception_applies"
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART54-OBL-1"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Open-source GPAI model without systemic risk — Art. 54 obligations are exempted per Art. 54(6) open-source exception."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_third_country_provider"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART54-OBL-1"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Provider is established in the EU — Art. 54(1) authorised representative obligation only applies to third-country providers."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_third_country_provider"
+        },
+        [
+         [
+          "is",
+          {
+           "c": null
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART54-OBL-1"
+           },
+           "answer": {
+            "c": null
+           },
+           "true_description": {
+            "c": ""
+           },
+           "false_description": {
+            "c": ""
+           },
+           "none_description": {
+            "c": "Cannot determine whether the provider is established outside the EU. Art. 54(1) requires third-country providers to appoint an EU-based authorised representative by written mandate before placing a GPAI model on the Union market."
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART54-OBL-1"
+           },
+           "answer": {
+            "var": "has_authorised_representative"
+           },
+           "true_description": {
+            "c": "Authorised representative documentation found for third-country GPAI provider. Verify the representative is established in the Union and the written mandate covers the tasks specified in Art. 54(3)."
+           },
+           "false_description": {
+            "c": "No authorised representative found for third-country GPAI provider. Art. 54(1) requires providers established outside the EU to appoint an authorised representative established in the Union by written mandate before placing the model on the Union market."
+           },
+           "none_description": {
+            "c": "Cannot determine whether an authorised representative has been appointed. Art. 54(1) requires third-country providers to appoint an EU-based representative by written mandate."
+           },
+           "evidence": {
+            "ifx": [
+             {
+              "call": [
+               "isinstance",
+               [
+                {
+                 "var": "representative_evidence"
+                },
+                {
+                 "var": "list"
+                }
+               ]
+              ]
+             },
+             {
+              "var": "representative_evidence"
+             },
+             {
+              "c": []
+             }
+            ]
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "var": "open_source_exception_applies"
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART54-OBL-3"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Open-source GPAI model without systemic risk — Art. 54 obligations are exempted per Art. 54(6) open-source exception."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_third_country_provider"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART54-OBL-3"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Provider is established in the EU — Art. 54(3) mandate tasks obligation only applies when an authorised representative is appointed (third-country providers)."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART54-OBL-3"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "c": "Mandate tasks and AI Office cooperation require human review. Art. 54(3) requires the authorised representative to perform mandate tasks, provide a mandate copy to the AI Office upon request, and the mandate must empower the representative to: (a) verify Annex XI documentation is maintained, (b) keep documentation for 10 years, (c) provide information to AI Office, (d) cooperate with competent authorities."
+            },
+            "remediation": {
+             "c": "Ensure the written mandate explicitly covers all tasks specified in Art. 54(3)(a)-(d). Keep a copy available for the AI Office in an official EU language."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "var": "open_source_exception_applies"
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART54-OBL-5"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Open-source GPAI model without systemic risk — Art. 54 obligations are exempted per Art. 54(6) open-source exception."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_third_country_provider"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART54-OBL-5"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Provider is established in the EU — Art. 54(5) mandate termination obligation only applies when an authorised representative is appointed (third-country providers)."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART54-OBL-5"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "c": "Mandate termination procedures require human review. Art. 54(5) requires the authorised representative to terminate the mandate if the provider acts contrary to its obligations under the Regulation, and immediately inform the AI Office about the termination and reasons."
+            },
+            "remediation": {
+             "c": "Establish a procedure for mandate termination in case of provider non-compliance. Include AI Office notification requirements in the mandate agreement."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "var": "open_source_exception_applies"
+      },
+      "steps": [
+       {
+        "let": "findings",
+        "value": {
+         "self": [
+          "_set_not_applicable",
+          [
+           {
+            "var": "findings"
+           },
+           {
+            "tuple": [
+             {
+              "c": "ART54-OBL-2"
+             },
+             {
+              "c": "ART54-OBL-4"
+             }
+            ]
+           },
+           {
+            "c": "Open-source GPAI model without systemic risk — Art. 54 obligations are exempted per Art. 54(6) open-source exception."
+           }
+          ],
+          {}
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_open_source_gpai"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "var": "has_systemic_risk"
+            },
+            [
+             [
+              "is",
+              {
+               "c": true
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "findings",
+             {
+              "new": [
+               "Finding",
+               {
+                "obligation_id": {
+                 "c": "ART54-EXC-6"
+                },
+                "file_path": {
+                 "c": "project-wide"
+                },
+                "line_number": {
+                 "c": null
+                },
+                "level": {
+                 "enum": "ComplianceLevel.NON_COMPLIANT"
+                },
+                "confidence": {
+                 "enum": "Confidence.MEDIUM"
+                },
+                "description": {
+                 "c": "Open-source GPAI model WITH systemic risk — the Art. 54(6) open-source exception does not apply. All Art. 54 obligations remain in force despite the open-source licence."
+                },
+                "gap_type": {
+                 "enum": "GapType.PROCESS"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "else": [
+           {
+            "append": [
+             "findings",
+             {
+              "new": [
+               "Finding",
+               {
+                "obligation_id": {
+                 "c": "ART54-EXC-6"
+                },
+                "file_path": {
+                 "c": "project-wide"
+                },
+                "line_number": {
+                 "c": null
+                },
+                "level": {
+                 "enum": "ComplianceLevel.COMPLIANT"
+                },
+                "confidence": {
+                 "enum": "Confidence.MEDIUM"
+                },
+                "description": {
+                 "c": "Open-source GPAI model without systemic risk — Art. 54(6) exception applies. All Art. 54 obligations (authorised representative appointment, mandate tasks, termination procedures) are exempted."
+                },
+                "gap_type": {
+                 "enum": "GapType.PROCESS"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_open_source_gpai"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART54-EXC-6"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Model is not open-source GPAI — Art. 54(6) exception does not apply. All Art. 54 obligations are in force (for third-country providers)."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART54-EXC-6"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "c": "Cannot determine whether the open-source GPAI exception (Art. 54(6)) applies. Requires assessment of licence type, parameter/weight public availability, and systemic risk status."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "is_third_country_provider"
+       },
+       {
+        "var": "is_third_country_provider"
+       }
+      ],
+      [
+       {
+        "c": "has_authorised_representative"
+       },
+       {
+        "var": "has_authorised_representative"
+       }
+      ],
+      [
+       {
+        "c": "has_written_mandate"
+       },
+       {
+        "var": "has_written_mandate"
+       }
+      ],
+      [
+       {
+        "c": "is_open_source_gpai"
+       },
+       {
+        "var": "is_open_source_gpai"
+       }
+      ],
+      [
+       {
+        "c": "has_systemic_risk"
+       },
+       {
+        "var": "has_systemic_risk"
+       }
+      ],
+      [
+       {
+        "c": "open_source_exception_applies"
+       },
+       {
+        "var": "open_source_exception_applies"
+       }
+      ],
+      [
+       {
+        "c": "note"
+       },
+       {
+        "c": "Art. 54 requires third-country GPAI providers to appoint an EU-based authorised representative. Open-source GPAI models without systemic risk are exempt (Art. 54(6)). EU-based providers are not subject to this article."
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "get": [
+        {
+         "var": "details"
+        },
+        {
+         "c": "open_source_exception_applies"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "LOW"
+            },
+            "article": {
+             "c": "Art. 54(6)"
+            },
+            "action": {
+             "c": "Verify open-source exception eligibility"
+            },
+            "details": {
+             "c": "Art. 54(6) exempts open-source GPAI models without systemic risk. Confirm your licence allows access, usage, modification, and distribution, and that model parameters/weights are publicly available."
+            },
+            "effort": {
+             "c": "1 hour"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_third_country_provider"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "get": [
+              {
+               "var": "details"
+              },
+              {
+               "c": "has_authorised_representative"
+              }
+             ]
+            },
+            [
+             [
+              "is not",
+              {
+               "c": true
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "actions",
+             {
+              "new": [
+               "ActionItem",
+               {
+                "priority": {
+                 "c": "CRITICAL"
+                },
+                "article": {
+                 "c": "Art. 54(1)"
+                },
+                "action": {
+                 "c": "Appoint an EU-based authorised representative"
+                },
+                "details": {
+                 "c": "Art. 54(1) requires third-country providers to appoint an authorised representative established in the Union by written mandate BEFORE placing the model on the Union market. The mandate must cover the tasks in Art. 54(3)(a)-(d)."
+                },
+                "effort": {
+                 "c": "4-8 hours (legal engagement required)"
+                },
+                "action_type": {
+                 "c": "human_judgment_required"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 54(3)"
+            },
+            "action": {
+             "c": "Verify mandate covers all required tasks"
+            },
+            "details": {
+             "c": "Art. 54(3) requires the mandate to empower the representative to: (a) verify Annex XI documentation is maintained, (b) keep documentation for 10 years after market placement, (c) provide information to AI Office upon request, (d) cooperate with competent authorities."
+            },
+            "effort": {
+             "c": "2-4 hours (legal review recommended)"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "MEDIUM"
+            },
+            "article": {
+             "c": "Art. 54(5)"
+            },
+            "action": {
+             "c": "Establish mandate termination procedures"
+            },
+            "details": {
+             "c": "Art. 54(5) requires the representative to terminate the mandate if the provider acts contrary to the Regulation, and immediately inform the AI Office. Include termination clauses in the mandate."
+            },
+            "effort": {
+             "c": "1-2 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_third_country_provider"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": null
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 54(1)"
+            },
+            "action": {
+             "c": "Determine whether provider is a third-country entity"
+            },
+            "details": {
+             "c": "Art. 54 only applies to providers established outside the EU. Determine your establishment location to assess whether you need to appoint an authorised representative."
+            },
+            "effort": {
+             "c": "30 minutes"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 54
+       },
+       "article_title": {
+        "c": "Authorised Representatives of Providers of General-Purpose AI Models"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 54 obligations are primarily legal/organizational and require human judgment. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 54
+       },
+       "article_title": {
+        "c": "Authorised Representatives of Providers of General-Purpose AI Models"
+       },
+       "one_sentence": {
+        "c": "Article 54 requires third-country GPAI providers to appoint an EU-based authorised representative by written mandate."
+       },
+       "official_summary": {
+        "c": "Art. 54 establishes the obligation for providers of general-purpose AI models established in third countries (outside the EU) to appoint an authorised representative established in the Union by written mandate before placing their model on the Union market. The mandate must empower the representative to: (a) verify Annex XI documentation is maintained, (b) keep documentation for 10 years after placing on market, (c) provide information and documentation to the AI Office upon request, (d) cooperate with competent authorities. The representative may terminate the mandate if the provider acts contrary to the Regulation. Art. 54(6) exempts open-source GPAI models (without systemic risk) from these obligations."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 53": "Core obligations for GPAI model providers",
+         "Art. 54(3)": "Mandate scope and tasks for authorised representative",
+         "Art. 54(6)": "Open-source exception",
+         "Art. 55": "Additional obligations for systemic risk GPAI models",
+         "Annex XI": "Technical documentation requirements for GPAI models"
+        }
+       },
+       "recital": {
+        "c": "Recital 116: Providers of general-purpose AI models established in third countries should appoint an authorised representative to ensure compliance with obligations under this Regulation."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of authorised representative documentation",
+          "Detection of written mandate documentation",
+          "Detection of open-source licence and systemic risk status"
+         ],
+         "requires_human_judgment": [
+          "Whether the provider is established in a third country",
+          "Whether the mandate covers all required tasks (Art. 54(3)(a)-(d))",
+          "Whether the representative is validly established in the EU",
+          "Mandate termination procedures and AI Office notification"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 provides: (1) third-country provider status assessment, (2) authorised representative documentation check, (3) open-source exception assessment. Note: mandate validity, representative establishment status, and procedural obligations always require human judgment."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 54
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 54
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

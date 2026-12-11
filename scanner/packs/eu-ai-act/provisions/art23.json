@@ -1,0 +1,1103 @@
+{
+ "key": "art23",
+ "number": 23,
+ "title": "Obligations of importers",
+ "slug": "art23-obligations-of-importers",
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "pre": [
+   {
+    "let": "risk",
+    "value": {
+     "method": [
+      {
+       "method": [
+        {
+         "or": [
+          {
+           "attr": [
+            {
+             "var": "ctx"
+            },
+            "risk_classification"
+           ]
+          },
+          {
+           "c": ""
+          }
+         ]
+        },
+        "lower",
+        []
+       ]
+      },
+      "strip",
+      []
+     ]
+    }
+   },
+   {
+    "let": "conf",
+    "value": {
+     "method": [
+      {
+       "method": [
+        {
+         "or": [
+          {
+           "attr": [
+            {
+             "var": "ctx"
+            },
+            "risk_classification_confidence"
+           ]
+          },
+          {
+           "c": ""
+          }
+         ]
+        },
+        "lower",
+        []
+       ]
+      },
+      "strip",
+      []
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "var": "risk"
+          },
+          [
+           [
+            "in",
+            {
+             "self_const": "_NOT_HIGH_RISK_VALUES"
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "var": "conf"
+          },
+          [
+           [
+            "in",
+            {
+             "tuple": [
+              {
+               "c": "high"
+              },
+              {
+               "c": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "return": {
+         "self": [
+          "_not_applicable_result",
+          [
+           {
+            "var": "project_path"
+           },
+           {
+            "or": [
+             {
+              "attr": [
+               {
+                "var": "ctx"
+               },
+               "primary_language"
+              ]
+             },
+             {
+              "c": "unknown"
+             }
+            ]
+           },
+           {
+            "c": "ART23"
+           }
+          ],
+          {
+           "legal_basis": {
+            "c": "Art. 6"
+           },
+           "reason": {
+            "f": [
+             "Art. 23 obligations apply only to importers of high-risk AI systems (as classified under Art. 6). This system has been classified as '",
+             {
+              "v": {
+               "attr": [
+                {
+                 "var": "ctx"
+                },
+                "risk_classification"
+               ]
+              },
+              "conv": null,
+              "spec": null
+             },
+             "' with ",
+             {
+              "v": {
+               "var": "conf"
+              },
+              "conv": null,
+              "spec": null
+             },
+             " confidence."
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art23"
+     }
+    }
+   },
+   {
+    "let": "is_importer",
+    "value": {
+     "self": [
+      "_shared_answer",
+      [
+       {
+        "var": "ctx"
+       },
+       {
+        "c": "is_importer"
+       }
+      ],
+      {}
+     ]
+    }
+   },
+   {
+    "let": "has_pre_market_verification",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_pre_market_verification"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_conformity_review",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_conformity_review"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_importer_identification",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_importer_identification"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_documentation_retention",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_documentation_retention"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_authority_documentation",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_authority_documentation"
+      }
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_importer"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "for": {
+         "target": "obl_id",
+         "iter": {
+          "c": [
+           "ART23-OBL-1",
+           "ART23-OBL-2",
+           "ART23-OBL-3",
+           "ART23-OBL-4",
+           "ART23-OBL-2b",
+           "ART23-OBL-5",
+           "ART23-OBL-6",
+           "ART23-OBL-7"
+          ]
+         },
+         "steps": [
+          {
+           "append": [
+            "findings",
+            {
+             "new": [
+              "Finding",
+              {
+               "obligation_id": {
+                "var": "obl_id"
+               },
+               "file_path": {
+                "c": "project-wide"
+               },
+               "line_number": {
+                "c": null
+               },
+               "level": {
+                "enum": "ComplianceLevel.NOT_APPLICABLE"
+               },
+               "confidence": {
+                "enum": "Confidence.HIGH"
+               },
+               "description": {
+                "c": "Organisation is not an importer. Art. 23 obligations apply only to importers of high-risk AI systems."
+               },
+               "gap_type": {
+                "enum": "GapType.PROCESS"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART23-OBL-1"
+           },
+           "answer": {
+            "var": "has_pre_market_verification"
+           },
+           "true_description": {
+            "c": "Pre-market conformity verification documentation detected. Verify the importer checks that conformity assessment (Art. 43) has been carried out, technical documentation (Art. 11, Annex IV) exists, CE marking and EU declaration of conformity (Art. 47) are present, and the provider has appointed an authorised representative (Art. 22(1)), per Art. 23(1)."
+           },
+           "false_description": {
+            "c": "No pre-market conformity verification documentation detected. Art. 23(1) requires importers to verify before placing a high-risk AI system on the market: (a) conformity assessment per Art. 43, (b) technical documentation per Art. 11 and Annex IV, (c) CE marking and EU declaration of conformity, (d) provider has appointed an authorised representative per Art. 22(1)."
+           },
+           "none_description": {
+            "c": "AI could not determine whether pre-market conformity verification procedures exist. Art. 23(1) requires importers to verify conformity assessment, technical documentation, CE marking, EU declaration, and authorised representative appointment before market placement."
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART23-OBL-2"
+           },
+           "answer": {
+            "var": "has_conformity_review"
+           },
+           "true_description": {
+            "c": "Conformity review procedures detected. Verify that the importer does not place high-risk AI systems on the market when there is sufficient reason to consider them non-conforming, falsified, or accompanied by falsified documentation, per Art. 23(2)."
+           },
+           "false_description": {
+            "c": "No conformity review procedures detected. Art. 23(2) prohibits importers from placing high-risk AI systems on the market when they have sufficient reason to consider the system non-conforming, falsified, or accompanied by falsified documentation."
+           },
+           "none_description": {
+            "c": "AI could not determine whether conformity review procedures exist. Art. 23(2) prohibits placement of non-conforming or falsified systems."
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART23-OBL-3"
+           },
+           "answer": {
+            "var": "has_importer_identification"
+           },
+           "true_description": {
+            "c": "Importer identification detected on system, packaging, or documentation. Verify that the importer's name, registered trade name or trade mark, and contact address are indicated on the system, packaging, or accompanying documentation per Art. 23(3)."
+           },
+           "false_description": {
+            "c": "No importer identification detected on system, packaging, or documentation. Art. 23(3) requires importers to indicate their name, registered trade name or trade mark, and contact address on the high-risk AI system, its packaging, or accompanying documentation."
+           },
+           "none_description": {
+            "c": "AI could not determine whether importer identification is present. Art. 23(3) requires importer name, trade name/mark, and contact address on the system, packaging, or documentation."
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART23-OBL-5"
+           },
+           "answer": {
+            "var": "has_documentation_retention"
+           },
+           "true_description": {
+            "c": "Documentation retention procedures detected. Verify that the importer keeps, for 10 years after market placement or putting into service: notified body certificate (where applicable), instructions for use, and EU declaration of conformity (Art. 47), per Art. 23(5)."
+           },
+           "false_description": {
+            "c": "No documentation retention procedures detected. Art. 23(5) requires importers to keep, for 10 years after placing on the market or putting into service: the notified body certificate (where applicable), instructions for use, and EU declaration of conformity (Art. 47)."
+           },
+           "none_description": {
+            "c": "AI could not determine whether documentation retention procedures exist. Art. 23(5) requires 10-year retention of certificates, instructions for use, and EU declaration of conformity."
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART23-OBL-6"
+           },
+           "answer": {
+            "var": "has_authority_documentation"
+           },
+           "true_description": {
+            "c": "Authority documentation capability detected. Verify the importer can provide all necessary information and documentation to demonstrate conformity with Section 2 requirements upon reasoned request from competent authorities, in an easily understood language, and that technical documentation can be made available per Art. 23(6)."
+           },
+           "false_description": {
+            "c": "No authority documentation capability detected. Art. 23(6) requires importers to provide competent authorities, upon a reasoned request, with all necessary information and documentation to demonstrate conformity with Section 2, in an easily understood language, and to ensure technical documentation can be made available."
+           },
+           "none_description": {
+            "c": "AI could not determine whether authority documentation capability exists. Art. 23(6) requires importers to provide information and documentation to competent authorities upon reasoned request."
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "is_importer"
+       },
+       {
+        "var": "is_importer"
+       }
+      ],
+      [
+       {
+        "c": "has_pre_market_verification"
+       },
+       {
+        "var": "has_pre_market_verification"
+       }
+      ],
+      [
+       {
+        "c": "has_conformity_review"
+       },
+       {
+        "var": "has_conformity_review"
+       }
+      ],
+      [
+       {
+        "c": "has_importer_identification"
+       },
+       {
+        "var": "has_importer_identification"
+       }
+      ],
+      [
+       {
+        "c": "has_documentation_retention"
+       },
+       {
+        "var": "has_documentation_retention"
+       }
+      ],
+      [
+       {
+        "c": "has_authority_documentation"
+       },
+       {
+        "var": "has_authority_documentation"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_importer"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "LOW"
+            },
+            "article": {
+             "c": "Art. 23"
+            },
+            "action": {
+             "c": "Confirm non-importer status"
+            },
+            "details": {
+             "c": "Your system indicates the organisation is not an importer. Art. 23 obligations apply only to importers of high-risk AI systems. Verify this classification is correct — an importer is any natural or legal person established in the Union that places on the market an AI system that bears the name or trademark of a natural or legal person established in a third country."
+            },
+            "effort": {
+             "c": "30 minutes"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "get": [
+              {
+               "var": "details"
+              },
+              {
+               "c": "has_pre_market_verification"
+              }
+             ]
+            },
+            [
+             [
+              "is",
+              {
+               "c": false
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "actions",
+             {
+              "new": [
+               "ActionItem",
+               {
+                "priority": {
+                 "c": "CRITICAL"
+                },
+                "article": {
+                 "c": "Art. 23(1)"
+                },
+                "action": {
+                 "c": "Establish pre-market conformity verification checklist"
+                },
+                "details": {
+                 "c": "Art. 23(1) requires importers to verify before market placement:\n  - Conformity assessment per Art. 43 has been carried out\n  - Technical documentation per Art. 11 and Annex IV exists\n  - CE marking is present on the system\n  - EU declaration of conformity (Art. 47) accompanies the system\n  - Instructions for use accompany the system\n  - Provider has appointed an authorised representative per Art. 22(1)\nCreate a documented verification checklist for each system before import."
+                },
+                "effort": {
+                 "c": "4-8 hours"
+                },
+                "action_type": {
+                 "c": "human_judgment_required"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "get": [
+              {
+               "var": "details"
+              },
+              {
+               "c": "has_conformity_review"
+              }
+             ]
+            },
+            [
+             [
+              "is",
+              {
+               "c": false
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "actions",
+             {
+              "new": [
+               "ActionItem",
+               {
+                "priority": {
+                 "c": "CRITICAL"
+                },
+                "article": {
+                 "c": "Art. 23(2)"
+                },
+                "action": {
+                 "c": "Establish conformity review procedures"
+                },
+                "details": {
+                 "c": "Art. 23(2) prohibits placing non-conforming or falsified systems. Establish procedures to:\n  - Review conformity information before import\n  - Flag systems that may not conform or appear falsified\n  - Hold placement until conformity is established\n  - Inform provider, authorised representative, and market surveillance authorities of risk per Art. 79(1)"
+                },
+                "effort": {
+                 "c": "4-8 hours"
+                },
+                "action_type": {
+                 "c": "human_judgment_required"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "get": [
+              {
+               "var": "details"
+              },
+              {
+               "c": "has_importer_identification"
+              }
+             ]
+            },
+            [
+             [
+              "is",
+              {
+               "c": false
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "actions",
+             {
+              "new": [
+               "ActionItem",
+               {
+                "priority": {
+                 "c": "HIGH"
+                },
+                "article": {
+                 "c": "Art. 23(3)"
+                },
+                "action": {
+                 "c": "Add importer identification to system and documentation"
+                },
+                "details": {
+                 "c": "Art. 23(3) requires importers to indicate their name, registered trade name or trade mark, and contact address on the high-risk AI system, its packaging, or accompanying documentation. Ensure:\n  - Legal entity name is displayed\n  - Trade name or registered trade mark is included\n  - Contact address (postal or email) is provided"
+                },
+                "effort": {
+                 "c": "1-2 hours"
+                },
+                "action_type": {
+                 "c": "human_judgment_required"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "get": [
+              {
+               "var": "details"
+              },
+              {
+               "c": "has_documentation_retention"
+              }
+             ]
+            },
+            [
+             [
+              "is",
+              {
+               "c": false
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "actions",
+             {
+              "new": [
+               "ActionItem",
+               {
+                "priority": {
+                 "c": "HIGH"
+                },
+                "article": {
+                 "c": "Art. 23(5)"
+                },
+                "action": {
+                 "c": "Establish 10-year document retention plan"
+                },
+                "details": {
+                 "c": "Art. 23(5) requires importers to keep for 10 years after market placement:\n  - Notified body certificate (where applicable)\n  - Instructions for use\n  - EU declaration of conformity (Art. 47)\nImplement a document management system or archive with 10-year retention."
+                },
+                "effort": {
+                 "c": "4-8 hours"
+                },
+                "action_type": {
+                 "c": "human_judgment_required"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "get": [
+              {
+               "var": "details"
+              },
+              {
+               "c": "has_authority_documentation"
+              }
+             ]
+            },
+            [
+             [
+              "is",
+              {
+               "c": false
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "actions",
+             {
+              "new": [
+               "ActionItem",
+               {
+                "priority": {
+                 "c": "HIGH"
+                },
+                "article": {
+                 "c": "Art. 23(6)"
+                },
+                "action": {
+                 "c": "Establish authority documentation capability"
+                },
+                "details": {
+                 "c": "Art. 23(6) requires importers to provide all information and documentation to demonstrate conformity upon reasoned request from competent authorities, in an easily understood language. Ensure:\n  - All verification records from Art. 23(5) are retained and accessible\n  - Technical documentation can be made available to authorities\n  - A designated contact person can respond to authority requests\n  - Documentation is available in the relevant EU language(s)"
+                },
+                "effort": {
+                 "c": "4-8 hours"
+                },
+                "action_type": {
+                 "c": "human_judgment_required"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 23(4)"
+        },
+        "action": {
+         "c": "Review storage and transport conditions"
+        },
+        "details": {
+         "c": "Art. 23(4) requires importers to ensure storage or transport conditions do not jeopardise compliance with Section 2 requirements. Review and document storage/transport procedures for AI system components."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 23(7)"
+        },
+        "action": {
+         "c": "Establish authority cooperation procedures"
+        },
+        "details": {
+         "c": "Art. 23(7) requires importers to cooperate with competent authorities in any action taken in relation to the high-risk AI system, in particular to reduce and mitigate risks. Document cooperation procedures and designate a responsible person."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 23
+       },
+       "article_title": {
+        "c": "Obligations of importers"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 23 is an importer obligation for high-risk AI systems. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 23
+       },
+       "article_title": {
+        "c": "Obligations of importers"
+       },
+       "one_sentence": {
+        "c": "Importers of high-risk AI systems must verify conformity before market placement and maintain documentation for 10 years."
+       },
+       "official_summary": {
+        "c": "Art. 23 requires importers of high-risk AI systems to: (1) verify conformity assessment, technical documentation, CE marking, EU declaration, and authorised representative appointment before market placement (Art. 23(1)); (2) not place non-conforming or falsified systems on the market (Art. 23(2)); (3) indicate their name, trade name/mark, and contact address on the system, packaging, or documentation (Art. 23(3)); (4) ensure storage/transport conditions don't jeopardise compliance (Art. 23(4)); (5) keep certificates, instructions, and EU declaration for 10 years (Art. 23(5)); (6) provide information and documentation to authorities upon request (Art. 23(6)); (7) cooperate with authorities to reduce and mitigate risks (Art. 23(7))."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 6": "High-risk classification (prerequisite for Art. 23)",
+         "Art. 11": "Technical documentation (importer must verify existence)",
+         "Art. 22(1)": "Authorised representative appointment (importer must verify)",
+         "Art. 43": "Conformity assessment (importer must verify completion)",
+         "Art. 47": "EU declaration of conformity (must accompany the system)",
+         "Art. 79(1)": "Definition of when a system 'presents a risk'",
+         "Annex IV": "Technical documentation requirements"
+        }
+       },
+       "recital": {
+        "c": "Recital 92: Importers play a role in the supply chain of AI systems and should be subject to proportionate obligations to ensure that high-risk AI systems placed on the market comply with the requirements of this Regulation."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Pre-market conformity verification documentation detection",
+          "Conformity review procedure detection",
+          "Importer identification detection",
+          "Documentation retention procedure detection",
+          "Authority documentation capability detection"
+         ],
+         "requires_human_judgment": [
+          "Whether conformity assessment was actually carried out properly",
+          "Whether technical documentation is complete and adequate",
+          "Whether CE marking is valid and properly applied",
+          "Whether storage/transport conditions are adequate",
+          "Whether authority cooperation is sufficient"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) documented pre-market conformity verification checklist covering Art. 43, Art. 11/Annex IV, CE marking, Art. 47 declaration, and Art. 22(1) representative; (2) conformity review procedures to prevent placement of non-conforming systems; (3) importer identification on system/packaging/documentation; (4) 10-year document retention plan; (5) documented authority response procedures. Based on: ISO/IEC 42001:2023 (supply chain governance controls)."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 23
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 23
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

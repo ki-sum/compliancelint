@@ -105,10 +105,28 @@ def _discover_modules():
     logger.info("Server ready — %d modules registered (lazy load)", count)
 
 
+def _pack_modules_enabled() -> bool:
+    """COMPLIANCELINT_PACK_MODULES=1: run the articles from the pack data (core/pack_module.py) instead of
+    modules/*/module.py. Off by default while both exist; tests/test_pack_modules.py proves identical output."""
+    return os.environ.get("COMPLIANCELINT_PACK_MODULES", "").strip().lower() in ("1", "true", "yes")
+
+
 def _load_module(entry: str) -> None:
     """Load a single module by directory name (lazy, called on first use)."""
     if entry in _module_paths and entry not in _loaded_entries:
         module_path = _module_paths[entry]
+        if _pack_modules_enabled():
+            try:
+                from core.pack_module import PackModule, load_provision, provision_path
+                key = f"art{int(entry[3:].split('-')[0])}"
+                instance = PackModule(load_provision(provision_path("eu-ai-act", key)),
+                                      os.path.join(PROJECT_ROOT, "modules", entry))
+                _modules[instance.article_number] = instance
+                _loaded_entries.add(entry)
+                logger.info("Loaded Art. %d (%s) from the pack data", instance.article_number, instance.article_title)
+            except Exception as e:
+                logger.warning("Failed to load pack module %s: %s", entry, e)
+            return
         try:
             spec = importlib.util.spec_from_file_location(
                 f"cl_modules.{entry}", module_path,

@@ -1,0 +1,321 @@
+{
+ "key": "art49",
+ "number": 49,
+ "title": "Registration",
+ "slug": "art49-registration",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art49"
+     }
+    }
+   },
+   {
+    "let": "has_eu_database_registration",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_eu_database_registration"
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART49-OBL-1"
+       },
+       "answer": {
+        "var": "has_eu_database_registration"
+       },
+       "true_description": {
+        "c": "EU database registration documentation found. Verify that both the provider and the AI system are registered in the EU database (Art. 71) before market placement or putting into service per Art. 49(1)."
+       },
+       "false_description": {
+        "c": "No EU database registration documentation found. Art. 49(1) requires providers to register themselves and their high-risk AI system in the EU database (Art. 71) before placing on the market or putting into service."
+       },
+       "none_description": {
+        "c": "AI could not determine whether EU database registration has been completed. Art. 49(1) requires registration of both the provider and the system in the EU database (Art. 71)."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_eu_database_registration"
+       },
+       {
+        "var": "has_eu_database_registration"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_eu_database_registration"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 49(1)"
+            },
+            "action": {
+             "c": "Register provider and system in the EU database"
+            },
+            "details": {
+             "c": "Art. 49(1) requires registration of both the provider and the high-risk AI system in the EU database (Art. 71) BEFORE placing on the market or putting into service.\n\n  Registration must include (per Annex VIII):\n    1. Name, address, and contact details of the provider\n    2. Name and description of the AI system\n    3. Status of the AI system (on the market, in service, withdrawn)\n    4. Intended purpose and conditions of use\n    5. EU Declaration of Conformity reference\n    6. Member States where the system is placed on market or in service"
+            },
+            "effort": {
+             "c": "2-4 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 49(2)"
+        },
+        "action": {
+         "c": "Verify Art. 6(3) exception registration if applicable"
+        },
+        "details": {
+         "c": "If you have concluded your system is not high-risk per Art. 6(3) (despite being listed in Annex III), Art. 49(2) still requires you to register yourself and the system in the EU database. Document your Art. 6(3) assessment rationale alongside the registration."
+        },
+        "effort": {
+         "c": "1-2 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 49(3)"
+        },
+        "action": {
+         "c": "Verify public authority deployer registration if applicable"
+        },
+        "details": {
+         "c": "If the deployer is a public authority, Union institution, body, office, or agency, Art. 49(3) requires them to register themselves, select the system, and register its use in the EU database before putting into service."
+        },
+        "effort": {
+         "c": "1-2 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 49
+       },
+       "article_title": {
+        "c": "Registration"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "EU database registration is a largely process-oriented obligation that cannot be fully verified from code. Human expert review is essential to verify registration completeness. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 49
+       },
+       "article_title": {
+        "c": "Registration"
+       },
+       "one_sentence": {
+        "c": "High-risk AI system providers must register themselves and their systems in the EU database before market placement."
+       },
+       "official_summary": {
+        "c": "Art. 49 requires providers of high-risk AI systems (Annex III, except point 2) to register themselves and their system in the EU database (Art. 71) before placing on the market or putting into service. Providers claiming Art. 6(3) exception must also register. Public authority deployers must register themselves, select the system, and register its use. Registration must include Annex VIII information."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 6": "High-risk classification determining registration scope",
+         "Art. 6(3)": "Exception for systems not considered high-risk despite Annex III listing",
+         "Art. 47": "EU Declaration of Conformity (precedes registration)",
+         "Art. 48": "CE marking (precedes registration)",
+         "Art. 71": "EU database for high-risk AI systems",
+         "Annex III": "List of high-risk AI systems requiring registration",
+         "Annex VIII": "Information to be submitted upon registration"
+        }
+       },
+       "recital": {
+        "c": "Recital 131: To facilitate the work of the Commission and the Member States in the AI field as well as to increase the transparency towards the public, providers of high-risk AI systems should be required to register their system in an EU database."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of EU database registration documentation or confirmation"
+         ],
+         "requires_human_judgment": [
+          "Whether provider is actually registered in the EU database",
+          "Whether system is registered before market placement",
+          "Whether Art. 6(3) exception is validly claimed",
+          "Whether deployer qualifies as public authority",
+          "Whether deployer has completed use registration"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) provider registration in EU database (Art. 71), (2) system registration with Annex VIII information before market placement, (3) Art. 6(3) exception registration if applicable, (4) public authority deployer use registration if applicable. Based on: EU AI Act Art. 49, Annex VIII."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 49
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "c": "EU database (Art. 71) operational availability"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,601 @@
+{
+ "key": "art18",
+ "number": 18,
+ "title": "Documentation keeping",
+ "slug": "art18-documentation-keeping",
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "pre": [
+   {
+    "let": "risk",
+    "value": {
+     "method": [
+      {
+       "method": [
+        {
+         "or": [
+          {
+           "attr": [
+            {
+             "var": "ctx"
+            },
+            "risk_classification"
+           ]
+          },
+          {
+           "c": ""
+          }
+         ]
+        },
+        "lower",
+        []
+       ]
+      },
+      "strip",
+      []
+     ]
+    }
+   },
+   {
+    "let": "conf",
+    "value": {
+     "method": [
+      {
+       "method": [
+        {
+         "or": [
+          {
+           "attr": [
+            {
+             "var": "ctx"
+            },
+            "risk_classification_confidence"
+           ]
+          },
+          {
+           "c": ""
+          }
+         ]
+        },
+        "lower",
+        []
+       ]
+      },
+      "strip",
+      []
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "var": "risk"
+          },
+          [
+           [
+            "in",
+            {
+             "self_const": "_NOT_HIGH_RISK_VALUES"
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "var": "conf"
+          },
+          [
+           [
+            "in",
+            {
+             "tuple": [
+              {
+               "c": "high"
+              },
+              {
+               "c": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "return": {
+         "self": [
+          "_not_applicable_result",
+          [
+           {
+            "var": "project_path"
+           },
+           {
+            "or": [
+             {
+              "attr": [
+               {
+                "var": "ctx"
+               },
+               "primary_language"
+              ]
+             },
+             {
+              "c": "unknown"
+             }
+            ]
+           },
+           {
+            "c": "ART18"
+           }
+          ],
+          {
+           "legal_basis": {
+            "c": "Art. 6"
+           },
+           "reason": {
+            "f": [
+             "Art. 18 obligations apply only to providers of high-risk AI systems (as classified under Art. 6). This system has been classified as '",
+             {
+              "v": {
+               "attr": [
+                {
+                 "var": "ctx"
+                },
+                "risk_classification"
+               ]
+              },
+              "conv": null,
+              "spec": null
+             },
+             "' with ",
+             {
+              "v": {
+               "var": "conf"
+              },
+              "conv": null,
+              "spec": null
+             },
+             " confidence."
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art18"
+     }
+    }
+   },
+   {
+    "let": "has_documentation_retention_policy",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_documentation_retention_policy"
+      }
+     ]
+    }
+   },
+   {
+    "let": "retention_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "retention_policy_evidence"
+      },
+      {
+       "c": ""
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART18-OBL-1"
+       },
+       "answer": {
+        "var": "has_documentation_retention_policy"
+       },
+       "true_description": {
+        "bin": [
+         "+",
+         {
+          "c": "Documentation retention policy detected. Verify it covers all required documents (technical documentation per Art. 11, QMS documentation per Art. 17, notified body decisions where applicable, and EU declaration of conformity per Art. 47) and ensures retention for 10 years after market placement or service start."
+         },
+         {
+          "ifx": [
+           {
+            "var": "retention_evidence"
+           },
+           {
+            "f": [
+             " Evidence: ",
+             {
+              "v": {
+               "var": "retention_evidence"
+              },
+              "conv": null,
+              "spec": null
+             }
+            ]
+           },
+           {
+            "c": ""
+           }
+          ]
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No documentation retention policy detected. Art. 18(1) requires the provider to keep technical documentation (Art. 11), QMS documentation (Art. 17), notified body documentation where applicable, and the EU declaration of conformity (Art. 47) at the disposal of national competent authorities for 10 years after the system has been placed on the market or put into service."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a documentation retention policy is in place. Art. 18(1) requires keeping specified documentation for 10 years. Review project documentation for retention policies, archival configurations, or compliance documentation directories."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_documentation_retention_policy"
+       },
+       {
+        "var": "has_documentation_retention_policy"
+       }
+      ],
+      [
+       {
+        "c": "retention_policy_evidence"
+       },
+       {
+        "var": "retention_evidence"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_documentation_retention_policy"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 18(1)"
+            },
+            "action": {
+             "c": "Establish a documentation retention policy for 10 years"
+            },
+            "details": {
+             "c": "Art. 18(1) requires keeping documentation at the disposal of national competent authorities for 10 years after the high-risk AI system has been placed on the market or put into service. Create a retention policy covering:\n  (a) Technical documentation (Art. 11)\n  (b) QMS documentation (Art. 17)\n  (c) Changes approved by notified bodies (where applicable)\n  (d) Decisions and documents from notified bodies (where applicable)\n  (e) EU declaration of conformity (Art. 47)\n\nRecommended: create a docs/retention-policy.md specifying:\n  - What documents are retained\n  - Where they are stored (e.g., version-controlled repository, archive)\n  - Retention period (10 years from market placement)\n  - Access procedure for national competent authorities"
+            },
+            "effort": {
+             "c": "4-8 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_documentation_retention_policy"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": null
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 18(1)"
+            },
+            "action": {
+             "c": "Review and document retention policy for compliance documentation"
+            },
+            "details": {
+             "c": "AI could not determine whether a documentation retention policy exists. Review project documentation for existing retention policies and ensure they cover the 10-year requirement per Art. 18(1)."
+            },
+            "effort": {
+             "c": "2-4 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 18(1)"
+        },
+        "action": {
+         "c": "Verify all five document categories are covered by retention policy"
+        },
+        "details": {
+         "c": "Art. 18(1) requires retention of five specific document categories. Verify each is addressed: (a) technical documentation per Art. 11, (b) QMS documentation per Art. 17, (c) notified body approved changes, (d) notified body decisions/documents, (e) EU declaration of conformity per Art. 47."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "LOW"
+        },
+        "article": {
+         "c": "Art. 18(3)"
+        },
+        "action": {
+         "c": "Check if financial services documentation integration applies"
+        },
+        "details": {
+         "c": "If the provider is a financial institution subject to Union financial services law, Art. 18(3) requires maintaining AI technical documentation as part of the documentation kept under relevant financial services law."
+        },
+        "effort": {
+         "c": "1 hour"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 18
+       },
+       "article_title": {
+        "c": "Documentation keeping"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 18
+       },
+       "article_title": {
+        "c": "Documentation keeping"
+       },
+       "one_sentence": {
+        "c": "Providers of high-risk AI systems must retain specified documentation for 10 years and make it available to national competent authorities."
+       },
+       "official_summary": {
+        "c": "Art. 18 requires providers of high-risk AI systems to keep at the disposal of national competent authorities, for a period of 10 years after market placement or service start: (a) technical documentation per Art. 11, (b) QMS documentation per Art. 17, (c) changes approved by notified bodies where applicable, (d) decisions and other documents issued by notified bodies where applicable, and (e) the EU declaration of conformity per Art. 47. Financial institutions must integrate AI technical documentation into their existing financial services law documentation."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 11": "Technical documentation to be retained",
+         "Art. 17": "Quality management system documentation to be retained",
+         "Art. 47": "EU declaration of conformity to be retained",
+         "Art. 16(d)": "Provider obligation to keep Art. 18 documentation"
+        }
+       },
+       "recital": {
+        "c": "Recital 74: Documentation requirements ensure traceability and allow national competent authorities to verify compliance with this Regulation."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Documentation retention policy detection",
+          "Archival configuration detection",
+          "Compliance documentation directory detection"
+         ],
+         "requires_human_judgment": [
+          "Verification of 10-year retention period adequacy",
+          "Verification of all required document types being retained",
+          "Financial institution documentation integration assessment",
+          "Notified body documentation retention verification"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) documented retention policy specifying 10-year minimum, (2) coverage of all five document categories (technical docs, QMS docs, notified body changes, notified body decisions, EU declaration), (3) availability mechanism for national competent authorities. Financial institutions must additionally integrate AI docs into financial services law documentation. Based on: ISO/IEC 42001:2023 (documentation controls)."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 18
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 18
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

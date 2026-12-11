@@ -1,0 +1,526 @@
+{
+ "key": "art41",
+ "number": 41,
+ "title": "Common specifications",
+ "slug": "art41-common-specifications",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art41"
+     }
+    }
+   },
+   {
+    "let": "follows_common_specifications",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "follows_common_specifications"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_alternative_justification",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_alternative_justification"
+      }
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "follows_common_specifications"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART41-OBL-5"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.HIGH"
+            },
+            "description": {
+             "c": "Provider follows common specifications — no justification of alternative technical solutions is required under Art. 41(5)."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "follows_common_specifications"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART41-OBL-5"
+           },
+           "answer": {
+            "var": "has_alternative_justification"
+           },
+           "true_description": {
+            "c": "Provider does not follow common specifications but has documented justification that alternative technical solutions meet requirements to an equivalent level, as required by Art. 41(5)."
+           },
+           "false_description": {
+            "c": "Provider does not follow common specifications and no documented justification of alternative technical solutions found. Art. 41(5) requires providers to duly justify that their alternative solutions meet requirements to a level at least equivalent to common specifications."
+           },
+           "none_description": {
+            "c": "Provider does not follow common specifications but AI could not determine whether justification documentation exists. Art. 41(5) requires documented justification of equivalent alternative solutions."
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART41-OBL-5"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "c": "Cannot determine whether the provider follows common specifications. If common specifications have been adopted and the provider does not comply with them, Art. 41(5) requires documented justification that alternative technical solutions meet requirements to an equivalent level."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "follows_common_specifications"
+       },
+       {
+        "var": "follows_common_specifications"
+       }
+      ],
+      [
+       {
+        "c": "has_alternative_justification"
+       },
+       {
+        "var": "has_alternative_justification"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "follows_common_specifications"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": null
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 41"
+            },
+            "action": {
+             "c": "Determine whether common specifications apply to your system"
+            },
+            "details": {
+             "c": "Check whether the European Commission has adopted common specifications relevant to your high-risk AI system type. If common specifications exist, determine whether your system complies with them or uses alternative solutions."
+            },
+            "effort": {
+             "c": "2-4 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "follows_common_specifications"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": false
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "has_alternative_justification"
+            }
+           ]
+          },
+          [
+           [
+            "is not",
+            {
+             "c": true
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 41(5)"
+            },
+            "action": {
+             "c": "Document justification for alternative technical solutions"
+            },
+            "details": {
+             "c": "Art. 41(5) requires providers who do not comply with common specifications to duly justify that their alternative technical solutions meet the Section 2 requirements to a level at least equivalent. Create a document that:\n  1. Lists the applicable common specifications\n  2. Identifies where your system deviates\n  3. Describes the alternative technical solutions used\n  4. Justifies equivalence for each deviation"
+            },
+            "effort": {
+             "c": "8-16 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "not": {
+        "var": "actions"
+       }
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "LOW"
+            },
+            "article": {
+             "c": "Art. 41"
+            },
+            "action": {
+             "c": "Monitor for new common specifications"
+            },
+            "details": {
+             "c": "Common specifications may be adopted by the Commission at any time. Monitor the Official Journal of the EU for new common specifications relevant to your AI system type."
+            },
+            "effort": {
+             "c": "Ongoing"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 41
+       },
+       "article_title": {
+        "c": "Common specifications"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Common specifications compliance is largely process-oriented and context-dependent. As of the current date, no common specifications have been formally adopted under Art. 41. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 41
+       },
+       "article_title": {
+        "c": "Common specifications"
+       },
+       "one_sentence": {
+        "c": "When harmonised standards do not exist, the Commission may adopt common specifications, and providers who deviate must justify equivalent compliance."
+       },
+       "official_summary": {
+        "c": "Art. 41 allows the Commission to adopt common specifications for high-risk AI systems when harmonised standards (Art. 40) do not exist or are insufficient. Providers who comply with common specifications are presumed to comply with the corresponding requirements. Providers who do NOT comply with common specifications must duly justify that their alternative technical solutions meet the requirements to a level at least equivalent (Art. 41(5))."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 8": "Compliance with Section 2 requirements (what common specifications cover)",
+         "Art. 40": "Harmonised standards (primary route; common specifications are fallback)",
+         "Art. 42": "Presumption of conformity with harmonised standards or common specifications",
+         "Art. 43": "Conformity assessment procedures"
+        }
+       },
+       "recital": {
+        "c": "Recital 124: In the absence of harmonised standards, common specifications should be an exceptional fallback solution to facilitate the provider's obligation to comply with the requirements of this Regulation."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of standards compliance documentation",
+          "Detection of alternative technical solution justification"
+         ],
+         "requires_human_judgment": [
+          "Whether common specifications have been adopted for the specific system type",
+          "Whether the provider complies with or deviates from common specifications",
+          "Whether alternative solutions are truly equivalent"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) identification of applicable common specifications, (2) if deviating from common specifications, documented justification of equivalent alternative technical solutions. Based on: EU AI Act Art. 41, Recital 124."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 41
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 41
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

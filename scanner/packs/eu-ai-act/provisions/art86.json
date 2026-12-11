@@ -1,0 +1,346 @@
+{
+ "key": "art86",
+ "number": 86,
+ "title": "Right to Explanation of Individual Decision-Making",
+ "slug": "art86-right-to-explanation",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art86"
+     }
+    }
+   },
+   {
+    "let": "has_explanation_mechanism",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_explanation_mechanism"
+      }
+     ]
+    }
+   },
+   {
+    "let": "explanation_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "explanation_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART86-OBL-1"
+       },
+       "answer": {
+        "var": "has_explanation_mechanism"
+       },
+       "true_description": {
+        "c": "Explanation mechanism detected. Verify it provides clear and meaningful explanations of the AI system's role in decision-making and the main elements of the decision taken per Art. 86(1)."
+       },
+       "false_description": {
+        "c": "No explanation mechanism detected. Art. 86(1) requires deployers to provide affected persons with clear and meaningful explanations of the role of the AI system in the decision-making procedure and the main elements of the decision taken."
+       },
+       "none_description": {
+        "c": "AI could not determine whether an explanation mechanism exists. Art. 86(1) requires clear and meaningful explanations of AI-assisted decisions to affected persons."
+       },
+       "evidence": {
+        "var": "explanation_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_explanation_mechanism"
+       },
+       {
+        "var": "has_explanation_mechanism"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_explanation_mechanism"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 86(1)"
+            },
+            "action": {
+             "c": "Implement an explanation mechanism for AI-assisted decisions"
+            },
+            "details": {
+             "c": "Art. 86(1) requires deployers to provide clear and meaningful explanations to affected persons. Implement:\n  - Explainability tooling (SHAP, LIME, or feature importance)\n  - User-facing explanation endpoint or interface\n  - Decision audit trail capturing AI inputs, outputs, and reasoning\n  - Documentation of the AI system's role in decision-making\n\nThe explanation must cover:\n  1. The role of the AI system in the decision-making procedure\n  2. The main elements of the decision taken"
+            },
+            "effort": {
+             "c": "8-24 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "HIGH"
+        },
+        "article": {
+         "c": "Art. 86(1)"
+        },
+        "action": {
+         "c": "Verify explanations are clear and meaningful to affected persons"
+        },
+        "details": {
+         "c": "Art. 86(1) requires explanations to be 'clear and meaningful'. This is a qualitative standard that requires human assessment. Consider user testing with representative affected persons to validate that explanations are understandable and actionable."
+        },
+        "effort": {
+         "c": "4-8 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 86(2)-(3)"
+        },
+        "action": {
+         "c": "Assess whether legal exceptions or savings clauses apply"
+        },
+        "details": {
+         "c": "Art. 86(2) provides exceptions where Union or national law restricts the right to explanation. Art. 86(3) is a savings clause — Art. 86 does not apply where other Union law already provides the right to explanation (e.g., GDPR Art. 22). Obtain legal advice on whether these apply to your system."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 86
+       },
+       "article_title": {
+        "c": "Right to Explanation of Individual Decision-Making"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 86 is a deployer obligation for Annex III high-risk AI systems (excluding point 2). Compliance requires both technical mechanisms and qualitative assessment of explanation adequacy. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 86
+       },
+       "article_title": {
+        "c": "Right to Explanation of Individual Decision-Making"
+       },
+       "one_sentence": {
+        "c": "Affected persons have the right to obtain clear and meaningful explanations of AI-assisted decisions that produce legal or similarly significant effects."
+       },
+       "official_summary": {
+        "c": "Art. 86 requires deployers of Annex III high-risk AI systems (excluding point 2) to provide affected persons with clear and meaningful explanations when a decision based on the AI system's output produces legal effects or similarly significantly affects that person with adverse impact on their health, safety or fundamental rights. The explanation must cover the role of the AI system in the decision-making procedure and the main elements of the decision taken. Exceptions apply where Union or national law provides for exceptions (Art. 86(2)), and the article does not apply where the right to explanation is already provided under other Union law (Art. 86(3))."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 6": "High-risk classification (prerequisite for Art. 86)",
+         "Art. 13": "Transparency obligations (complementary explainability requirements)",
+         "Art. 14": "Human oversight (human review of AI decisions)",
+         "Art. 26": "Deployer obligations (deployers are the addressee of Art. 86)",
+         "GDPR Art. 22": "Automated individual decision-making (potential overlap via Art. 86(3))"
+        }
+       },
+       "recital": {
+        "c": "Recital 171: The right to explanation should help affected persons understand the role of AI in decisions affecting them and enable them to exercise their other rights effectively."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Explainability mechanism detection (SHAP, LIME, feature importance)",
+          "Explanation endpoint or interface detection",
+          "Decision audit trail detection"
+         ],
+         "requires_human_judgment": [
+          "Whether explanations are truly clear and meaningful to affected persons",
+          "Whether Union or national law exceptions apply (Art. 86(2))",
+          "Whether other Union law already provides equivalent right (Art. 86(3))",
+          "Whether the system produces legal effects or similarly significant effects"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) mechanism for generating explanations of AI-assisted decisions, (2) explanation covers AI system's role in the decision-making procedure, (3) explanation covers main elements of the decision taken, (4) explanations are accessible to affected persons. Based on: ISO/IEC 42001:2023, ISO/IEC TR 24028:2020 (explainability)."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 86
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 86
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

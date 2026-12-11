@@ -1,0 +1,650 @@
+{
+ "key": "art73",
+ "number": 73,
+ "title": "Reporting of Serious Incidents",
+ "slug": "art73-serious-incident-reporting",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art73"
+     }
+    }
+   },
+   {
+    "let": "has_incident_reporting_procedure",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_incident_reporting_procedure"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_reporting_timelines",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_reporting_timelines"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_expedited_reporting_procedure",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_expedited_reporting_procedure"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_investigation_procedure",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_investigation_procedure"
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART73-OBL-1"
+       },
+       "answer": {
+        "var": "has_incident_reporting_procedure"
+       },
+       "true_description": {
+        "c": "Incident reporting procedure detected. Verify it covers reporting serious incidents to market surveillance authorities of the Member States where the incident occurred per Art. 73(1)."
+       },
+       "false_description": {
+        "c": "No incident reporting procedure detected. Art. 73(1) requires providers to report any serious incident to the market surveillance authorities of the Member States where the incident occurred."
+       },
+       "none_description": {
+        "c": "AI could not determine whether an incident reporting procedure exists. Art. 73(1) requires reporting serious incidents to market surveillance authorities."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART73-OBL-2"
+       },
+       "answer": {
+        "var": "has_reporting_timelines"
+       },
+       "true_description": {
+        "c": "Reporting timelines documented. Verify the procedure ensures reporting immediately and not later than 15 days after the provider becomes aware of the serious incident per Art. 73(2)."
+       },
+       "false_description": {
+        "c": "No reporting timelines documented. Art. 73(2) requires reporting immediately and not later than 15 days after the provider becomes aware of the serious incident."
+       },
+       "none_description": {
+        "c": "AI could not determine whether reporting timelines are documented. Art. 73(2) requires reporting within 15 days of awareness."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART73-OBL-3"
+       },
+       "answer": {
+        "var": "has_expedited_reporting_procedure"
+       },
+       "true_description": {
+        "c": "Expedited reporting procedure detected. Verify it includes a 2-day deadline for widespread infringement per Art. 73(3)."
+       },
+       "false_description": {
+        "c": "No expedited reporting procedure detected. Art. 73(3) requires reporting widespread infringement immediately and not later than 2 days after the provider becomes aware."
+       },
+       "none_description": {
+        "c": "AI could not determine whether an expedited reporting procedure exists. Art. 73(3) requires a 2-day deadline for widespread infringement."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART73-OBL-4"
+       },
+       "answer": {
+        "var": "has_expedited_reporting_procedure"
+       },
+       "true_description": {
+        "c": "Expedited reporting procedure detected. Verify it includes a 10-day deadline for incidents involving death per Art. 73(4)."
+       },
+       "false_description": {
+        "c": "No expedited reporting procedure for fatal incidents detected. Art. 73(4) requires reporting incidents involving death immediately and not later than 10 days after the provider becomes aware."
+       },
+       "none_description": {
+        "c": "AI could not determine whether an expedited reporting procedure for fatal incidents exists. Art. 73(4) requires a 10-day deadline."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART73-OBL-5"
+       },
+       "answer": {
+        "var": "has_investigation_procedure"
+       },
+       "true_description": {
+        "c": "Incident investigation procedure detected. Verify it includes risk assessment and corrective action performed without delay per Art. 73(6)."
+       },
+       "false_description": {
+        "c": "No incident investigation procedure detected. Art. 73(6) requires providers to perform necessary investigations without delay, including risk assessment and corrective action."
+       },
+       "none_description": {
+        "c": "AI could not determine whether an incident investigation procedure exists. Art. 73(6) requires investigation with risk assessment and corrective action."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_incident_reporting_procedure"
+       },
+       {
+        "var": "has_incident_reporting_procedure"
+       }
+      ],
+      [
+       {
+        "c": "has_reporting_timelines"
+       },
+       {
+        "var": "has_reporting_timelines"
+       }
+      ],
+      [
+       {
+        "c": "has_expedited_reporting_procedure"
+       },
+       {
+        "var": "has_expedited_reporting_procedure"
+       }
+      ],
+      [
+       {
+        "c": "has_investigation_procedure"
+       },
+       {
+        "var": "has_investigation_procedure"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_incident_reporting_procedure"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 73(1)"
+            },
+            "action": {
+             "c": "Create a serious incident reporting procedure"
+            },
+            "details": {
+             "c": "Art. 73(1) requires reporting serious incidents to market surveillance authorities. Create documentation covering:\n  - Definition of serious incident per the AI Act\n  - Incident detection and classification procedures\n  - Authority contact information per Member State\n  - Reporting templates and required information\n  - Escalation chain and responsible persons\n\nConsider using docs/incident-reporting.md as the primary document."
+            },
+            "effort": {
+             "c": "8-16 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_reporting_timelines"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 73(2)"
+            },
+            "action": {
+             "c": "Document reporting timelines with 15-day deadline"
+            },
+            "details": {
+             "c": "Art. 73(2) requires reporting immediately and not later than 15 days after becoming aware of a serious incident. Document:\n  - Timeline-based escalation tiers\n  - SLA definitions for reporting deadlines\n  - Automated alerting for approaching deadlines"
+            },
+            "effort": {
+             "c": "2-4 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_expedited_reporting_procedure"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 73(3)-(4)"
+            },
+            "action": {
+             "c": "Create expedited reporting procedures for severe incidents"
+            },
+            "details": {
+             "c": "Art. 73(3) requires a 2-day deadline for widespread infringement. Art. 73(4) requires a 10-day deadline for incidents involving death. Create tiered escalation procedures covering:\n  - Criteria for classifying widespread infringement\n  - Criteria for fatal incident escalation\n  - Expedited reporting workflow for each tier\n  - On-call rotation with authority for expedited reporting"
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_investigation_procedure"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 73(6)"
+            },
+            "action": {
+             "c": "Create incident investigation and corrective action procedures"
+            },
+            "details": {
+             "c": "Art. 73(6) requires performing necessary investigations without delay after a serious incident. Create documentation covering:\n  - Investigation methodology and root cause analysis\n  - Risk assessment of the incident and its potential recurrence\n  - Corrective action plan with timelines\n  - Verification that corrective actions are effective\n  - Documentation and lessons learned"
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 73(1)"
+        },
+        "action": {
+         "c": "Verify incident classification criteria align with AI Act definitions"
+        },
+        "details": {
+         "c": "Art. 73 requires classifying incidents as 'serious'. Verify your criteria align with the AI Act definition and that staff can distinguish between general incidents, widespread infringements, and fatal incidents."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 73
+       },
+       "article_title": {
+        "c": "Reporting of Serious Incidents"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 73 is a provider obligation for high-risk AI systems. Incident reporting requires operational readiness and authority relationships beyond documentation. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 73
+       },
+       "article_title": {
+        "c": "Reporting of Serious Incidents"
+       },
+       "one_sentence": {
+        "c": "Providers of high-risk AI systems must report serious incidents to market surveillance authorities with differentiated timelines based on severity."
+       },
+       "official_summary": {
+        "c": "Art. 73 requires providers of high-risk AI systems to report serious incidents to market surveillance authorities of the Member States where the incident occurred. Reporting must be immediate and within 15 days (Art. 73(2)), with expedited deadlines for widespread infringement (2 days, Art. 73(3)) and incidents involving death (10 days, Art. 73(4)). Providers may submit an initial incomplete report followed by a complete report (Art. 73(5)). After a serious incident, providers must perform necessary investigations without delay, including risk assessment and corrective action (Art. 73(6))."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 6": "High-risk classification (prerequisite for Art. 73)",
+         "Art. 9": "Risk management system (complementary risk processes)",
+         "Art. 72": "Post-market monitoring (may trigger incident reporting)",
+         "Art. 79": "Definition of when a system presents a risk",
+         "Art. 26": "Deployer obligations (deployers also have reporting duties)"
+        }
+       },
+       "recital": {
+        "c": "Recitals 134-136: Serious incidents require immediate reporting to ensure timely regulatory response and protect public safety."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Incident reporting procedure detection",
+          "Reporting timeline documentation detection",
+          "Expedited reporting procedure detection",
+          "Investigation procedure detection"
+         ],
+         "requires_human_judgment": [
+          "Whether incidents are correctly classified as serious",
+          "Whether reporting deadlines are met in practice",
+          "Whether an incident constitutes a widespread infringement",
+          "Whether the causal link between AI system and death is established",
+          "Whether investigations are sufficiently thorough"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) documented incident reporting procedure with authority contacts, (2) reporting timelines with 15-day general deadline, (3) expedited procedures for widespread infringement (2 days) and death (10 days), (4) investigation methodology with risk assessment and corrective action. Based on: ISO/IEC 42001:2023, ISO 9001:2015 (nonconformity and corrective action)."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 73
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 73
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

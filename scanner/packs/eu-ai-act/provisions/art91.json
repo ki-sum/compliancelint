@@ -1,0 +1,351 @@
+{
+ "key": "art91",
+ "number": 91,
+ "title": "Power to request documentation and information",
+ "slug": "art91-documentation-duty",
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art91"
+     }
+    }
+   },
+   {
+    "let": "has_information_supply_readiness",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_information_supply_readiness"
+      }
+     ]
+    }
+   },
+   {
+    "let": "readiness_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "readiness_evidence"
+      },
+      {
+       "c": ""
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART91-OBL-5"
+       },
+       "answer": {
+        "var": "has_information_supply_readiness"
+       },
+       "true_description": {
+        "f": [
+         "Evidence of information supply readiness found. The provider appears prepared to supply documentation and information to the Commission upon request per Art. 91(5). Verify that Art. 53/55 documentation is maintained and an information request response procedure is in place.",
+         {
+          "v": {
+           "ifx": [
+            {
+             "var": "readiness_evidence"
+            },
+            {
+             "bin": [
+              "+",
+              {
+               "c": " Evidence: "
+              },
+              {
+               "var": "readiness_evidence"
+              }
+             ]
+            },
+            {
+             "c": ""
+            }
+           ]
+          },
+          "conv": null,
+          "spec": null
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No evidence of information supply readiness found. Art. 91(5) requires providers of general-purpose AI models to supply information requested by the Commission during investigations. Ensure Art. 53/55 documentation is complete and an information request response procedure exists."
+       },
+       "none_description": {
+        "c": "AI could not determine whether information supply readiness is in place. Art. 91(5) requires GPAI model providers to supply requested information to the Commission. This requires human review of documentation completeness and organizational response procedures."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_information_supply_readiness"
+       },
+       {
+        "var": "has_information_supply_readiness"
+       }
+      ],
+      [
+       {
+        "c": "readiness_evidence"
+       },
+       {
+        "var": "readiness_evidence"
+       }
+      ],
+      [
+       {
+        "c": "note"
+       },
+       {
+        "c": "Art. 91 covers the Commission's power to request documentation and information from GPAI model providers during investigations. The key provider obligation (Art. 91(5)) is to supply the requested information. Readiness depends on having complete Art. 53/55 documentation and response procedures."
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_information_supply_readiness"
+          }
+         ]
+        },
+        [
+         [
+          "is not",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 91(5)"
+            },
+            "action": {
+             "c": "Establish information supply readiness for Commission requests"
+            },
+            "details": {
+             "c": "Art. 91(5) requires GPAI model providers to supply information requested by the Commission during investigations. Ensure:\n\n  1. Art. 53 technical documentation is complete and up-to-date\n  2. Art. 55 documentation (if systemic risk) is maintained\n  3. An internal procedure exists for responding to Commission requests\n  4. A designated contact person or representative is identified\n  5. Documentation is stored in an accessible, organized manner"
+            },
+            "effort": {
+             "c": "4-8 hours (initial setup), ongoing maintenance"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 91(5)"
+        },
+        "action": {
+         "c": "Maintain Art. 53/55 documentation for Commission readiness"
+        },
+        "details": {
+         "c": "Keep GPAI model documentation (Art. 53 technical docs, Art. 55 systemic risk docs if applicable) current and organized. The Commission may request this information at any time during investigations under Art. 91."
+        },
+        "effort": {
+         "c": "Ongoing — periodic review and updates"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 91
+       },
+       "article_title": {
+        "c": "Power to request documentation and information"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 91 information supply is primarily an organizational/legal matter. Automated scanning can only check for documentation readiness indicators. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 91
+       },
+       "article_title": {
+        "c": "Power to request documentation and information"
+       },
+       "one_sentence": {
+        "c": "Article 91 requires GPAI model providers to supply documentation and information to the Commission when requested during investigations."
+       },
+       "official_summary": {
+        "c": "Art. 91 establishes the Commission's power to request documentation and information from providers of general-purpose AI models. Art. 91(5) requires the provider (or its representative) to supply the information requested. This is a procedural obligation that depends on having complete documentation (Art. 53/55) and organizational readiness to respond to Commission requests."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 53": "GPAI provider obligations (technical documentation)",
+         "Art. 55": "GPAI systemic risk obligations (additional documentation)",
+         "Art. 101": "AI Office supervisory powers"
+        }
+       },
+       "recital": {
+        "c": "Recital 113: The AI Office should be able to carry out all necessary actions to monitor the effective implementation and compliance with the obligations of providers of general-purpose AI models."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of Art. 53/55 documentation completeness",
+          "Detection of information request response procedures"
+         ],
+         "requires_human_judgment": [
+          "Whether all requested information can be supplied",
+          "Whether response procedures are adequate",
+          "Whether documentation is complete for Commission requests"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 provides: (1) check for Art. 53/55 documentation completeness, (2) check for information request response procedures. Note: actual compliance requires human judgment on organizational readiness to respond to Commission information requests."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 91
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 91
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

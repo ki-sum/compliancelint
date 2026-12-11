@@ -1,0 +1,457 @@
+{
+ "key": "art11",
+ "number": 11,
+ "title": "Technical Documentation",
+ "slug": "art11-technical-documentation",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art11"
+     }
+    }
+   },
+   {
+    "let": "has_tech_docs",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_technical_docs"
+      }
+     ]
+    }
+   },
+   {
+    "let": "doc_paths",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "doc_paths"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "documented_aspects",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "documented_aspects"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "doc_evidence",
+    "value": {
+     "or": [
+      {
+       "var": "doc_paths"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART11-OBL-1"
+       },
+       "answer": {
+        "var": "has_tech_docs"
+       },
+       "true_description": {
+        "ifx": [
+         {
+          "var": "doc_paths"
+         },
+         {
+          "f": [
+           "Technical documentation found: ",
+           {
+            "v": {
+             "join": [
+              {
+               "c": ", "
+              },
+              {
+               "var": "doc_paths"
+              }
+             ]
+            },
+            "conv": null,
+            "spec": null
+           },
+           "."
+          ]
+         },
+         {
+          "c": "Technical documentation found."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No technical documentation found. Art. 11(1) requires technical documentation to be drawn up before placing on market and kept up-to-date."
+       },
+       "none_description": {
+        "c": "AI could not determine whether technical documentation exists."
+       },
+       "evidence": {
+        "var": "doc_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART11-OBL-1b"
+       },
+       "answer": {
+        "var": "has_tech_docs"
+       },
+       "true_description": {
+        "c": "Technical documentation found. Verify it demonstrates compliance with Section requirements and provides clear, comprehensive information for authority assessment per Art. 11(1)."
+       },
+       "false_description": {
+        "c": "No technical documentation found. Art. 11(1) requires documentation that demonstrates compliance and provides information in a clear and comprehensive form for authority assessment."
+       },
+       "none_description": {
+        "c": "AI could not determine whether documentation demonstrates compliance."
+       },
+       "evidence": {
+        "var": "doc_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART11-OBL-1c"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Annex IV coverage requires human review. Art. 11(1) requires documentation to contain, at a minimum, the elements set out in Annex IV (general description, detailed design, monitoring, testing, risk management, changes, standards, EU declaration)."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_technical_docs"
+       },
+       {
+        "var": "has_tech_docs"
+       }
+      ],
+      [
+       {
+        "c": "doc_paths"
+       },
+       {
+        "var": "doc_paths"
+       }
+      ],
+      [
+       {
+        "c": "documented_aspects"
+       },
+       {
+        "var": "documented_aspects"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_technical_docs"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 11(1)"
+            },
+            "action": {
+             "c": "Create technical documentation"
+            },
+            "details": {
+             "c": "Art. 11(1) requires technical documentation before market placement. Create: (1) README.md with system description, (2) architecture docs, (3) model card, (4) testing documentation. Must cover all Annex IV elements."
+            },
+            "effort": {
+             "c": "16-40 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "HIGH"
+        },
+        "article": {
+         "c": "Art. 11(1), Annex IV"
+        },
+        "action": {
+         "c": "Verify Annex IV coverage"
+        },
+        "details": {
+         "c": "Art. 11(1) requires documentation to contain at minimum all Annex IV elements: (1) general description, (2) detailed design + development, (3) monitoring system, (4) testing/validation, (5) risk management, (6) changes log, (7) standards applied, (8) EU declaration of conformity."
+        },
+        "effort": {
+         "c": "4-8 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 11
+       },
+       "article_title": {
+        "c": "Technical Documentation"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 11 is primarily a documentation requirement. Automated scanning detects documentation presence but cannot assess Annex IV coverage or documentation quality. Human expert review is essential."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 11
+       },
+       "article_title": {
+        "c": "Technical Documentation"
+       },
+       "one_sentence": {
+        "c": "High-risk AI systems must have technical documentation drawn up before market placement, containing at minimum the elements of Annex IV."
+       },
+       "official_summary": {
+        "c": "Art. 11 requires providers to create and maintain technical documentation that demonstrates compliance with all Section requirements. The documentation must be clear and comprehensive, enabling authorities to assess compliance. It must contain at minimum all Annex IV elements (general description, design, development process, monitoring, testing, risk management)."
+       },
+       "related_articles": {
+        "c": {
+         "Annex IV": "Technical documentation content requirements",
+         "Art. 9": "Risk management (must be documented)",
+         "Art. 10": "Data governance (must be documented)",
+         "Art. 43": "Conformity assessment (uses technical documentation)"
+        }
+       },
+       "recital": {
+        "c": "Recital 68: Technical documentation is essential for traceability and for enabling competent authorities to assess compliance."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of documentation files (README, docs/, model cards)",
+          "Detection of architecture documentation",
+          "Detection of version tracking (CHANGELOG)"
+         ],
+         "requires_human_judgment": [
+          "Annex IV coverage completeness",
+          "Documentation clarity and comprehensiveness",
+          "Whether documentation enables authority assessment"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) README with substantive content, (2) architecture documentation, (3) model card or equivalent, (4) testing documentation, (5) Annex IV elements coverage. Based on: ISO/IEC 42001:2023."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 11
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 11
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

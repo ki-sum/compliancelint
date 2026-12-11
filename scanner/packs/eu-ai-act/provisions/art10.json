@@ -1,0 +1,908 @@
+{
+ "key": "art10",
+ "number": 10,
+ "title": "Data and Data Governance",
+ "slug": "art10-data-governance",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art10"
+     }
+    }
+   },
+   {
+    "let": "has_data_doc",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_data_governance_doc"
+      }
+     ]
+    }
+   },
+   {
+    "let": "data_doc_paths",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "data_doc_paths"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_examination",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_bias_examination"
+      }
+     ]
+    }
+   },
+   {
+    "let": "examination_evidence",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "bias_examination_evidence"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_bias",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_bias_mitigation"
+      }
+     ]
+    }
+   },
+   {
+    "let": "bias_evidence",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "bias_evidence"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_lineage",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_data_lineage"
+      }
+     ]
+    }
+   },
+   {
+    "let": "doc_evidence",
+    "value": {
+     "or": [
+      {
+       "var": "data_doc_paths"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "let": "bias_ev",
+    "value": {
+     "or": [
+      {
+       "var": "bias_evidence"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "let": "examination_ev",
+    "value": {
+     "or": [
+      {
+       "var": "examination_evidence"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART10-OBL-1"
+       },
+       "answer": {
+        "var": "has_data_doc"
+       },
+       "true_description": {
+        "ifx": [
+         {
+          "var": "data_doc_paths"
+         },
+         {
+          "f": [
+           "Data governance documentation found: ",
+           {
+            "v": {
+             "join": [
+              {
+               "c": ", "
+              },
+              {
+               "var": "data_doc_paths"
+              }
+             ]
+            },
+            "conv": null,
+            "spec": null
+           },
+           "."
+          ]
+         },
+         {
+          "c": "Data governance documentation found."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No data governance documentation found. Art. 10(1) requires training, validation and testing data sets to meet quality criteria."
+       },
+       "none_description": {
+        "c": "AI could not determine whether data governance documentation exists."
+       },
+       "evidence": {
+        "var": "doc_evidence"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART10-OBL-2"
+       },
+       "answer": {
+        "var": "has_data_doc"
+       },
+       "true_description": {
+        "c": "Data governance documentation found. Verify it covers all Art. 10(2) requirements: (a) design choices, (b) data collection/origin, (c) data preparation, (d) assumptions, (e) availability/suitability assessment."
+       },
+       "false_description": {
+        "c": "No data governance documentation found. Art. 10(2) requires data governance and management practices covering design choices, collection processes, preparation operations, assumptions, and availability assessment."
+       },
+       "none_description": {
+        "c": "AI could not determine whether data governance practices are documented."
+       },
+       "evidence": {
+        "var": "doc_evidence"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART10-OBL-2f"
+       },
+       "answer": {
+        "var": "has_examination"
+       },
+       "true_description": {
+        "bin": [
+         "+",
+         {
+          "ifx": [
+           {
+            "var": "examination_evidence"
+           },
+           {
+            "f": [
+             "Evidence of a bias examination found: ",
+             {
+              "v": {
+               "join": [
+                {
+                 "c": ", "
+                },
+                {
+                 "var": "examination_evidence"
+                }
+               ]
+              },
+              "conv": null,
+              "spec": null
+             },
+             "."
+            ]
+           },
+           {
+            "c": "Evidence of a bias examination found."
+           }
+          ]
+         },
+         {
+          "c": " The scan does not assess whether the examination is sufficient."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No examination of the data sets for possible biases was found. For high-risk AI systems, Art. 10(2)(f) requires the data sets (only the testing data sets where the system does not use techniques involving the training of AI models, Art. 10(6)) to be examined in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law, especially where data outputs influence inputs for future operations."
+       },
+       "none_description": {
+        "c": "AI could not determine whether bias examination has been performed."
+       },
+       "evidence": {
+        "var": "examination_ev"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART10-OBL-2g"
+       },
+       "answer": {
+        "var": "has_bias"
+       },
+       "true_description": {
+        "c": "Measures to detect, prevent or mitigate possible biases found. The scan does not assess whether they are appropriate to the biases identified under Art. 10(2)(f), as Art. 10(2)(g) requires."
+       },
+       "false_description": {
+        "c": "No measures to detect, prevent and mitigate possible biases were found. Art. 10(2)(g) requires appropriate measures to detect, prevent and mitigate possible biases identified according to Art. 10(2)(f)."
+       },
+       "none_description": {
+        "c": "AI could not determine whether bias mitigation measures exist."
+       },
+       "evidence": {
+        "var": "bias_ev"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART10-OBL-2h"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Data gap identification requires human review. Art. 10(2)(h) requires identification of relevant data gaps or shortcomings that prevent compliance, and how they can be addressed."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART10-OBL-3"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Data quality assessment requires human review. Art. 10(3) requires data sets to be relevant, sufficiently representative, and to the best extent possible free of errors and complete."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART10-OBL-3b"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Statistical properties assessment requires human review. Art. 10(3) requires appropriate statistical properties, including as regards the persons or groups the system is intended to be used on."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART10-OBL-4"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Deployment context assessment requires human review. Art. 10(4) requires data to account for geographical, contextual, behavioural and functional setting particularities."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_data_governance_doc"
+       },
+       {
+        "var": "has_data_doc"
+       }
+      ],
+      [
+       {
+        "c": "data_doc_paths"
+       },
+       {
+        "var": "data_doc_paths"
+       }
+      ],
+      [
+       {
+        "c": "has_bias_examination"
+       },
+       {
+        "var": "has_examination"
+       }
+      ],
+      [
+       {
+        "c": "bias_examination_evidence"
+       },
+       {
+        "var": "examination_evidence"
+       }
+      ],
+      [
+       {
+        "c": "has_bias_mitigation"
+       },
+       {
+        "var": "has_bias"
+       }
+      ],
+      [
+       {
+        "c": "bias_evidence"
+       },
+       {
+        "var": "bias_evidence"
+       }
+      ],
+      [
+       {
+        "c": "has_data_lineage"
+       },
+       {
+        "var": "has_lineage"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_data_governance_doc"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 10(1)-(2)"
+            },
+            "action": {
+             "c": "Create data governance documentation"
+            },
+            "details": {
+             "c": "Art. 10(2) requires documented data governance practices covering: (a) design choices, (b) data collection and origin, (c) data preparation operations, (d) assumptions, (e) availability assessment. Create a data_governance.md or datasheet."
+            },
+            "effort": {
+             "c": "8-16 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_bias_examination"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 10(2)(f)"
+            },
+            "action": {
+             "c": "Examine the data sets for possible biases"
+            },
+            "details": {
+             "c": "For a high-risk AI system, Art. 10(2)(f) requires the training, validation and testing data sets (only the testing data sets where the system does not use techniques involving the training of AI models, Art. 10(6)) to be examined in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law, especially where data outputs influence inputs for future operations. Consider proxies for protected characteristics, not only the characteristics themselves. Record the examination, the data sets examined, the results and any limitations, so they can be shown in the technical documentation (Art. 11, Annex IV). Results on synthetic test data do not by themselves show how the system behaves on real data. Art. 4a(1) sets the conditions under which providers may exceptionally process special categories of personal data for bias detection and correction, in addition to the GDPR."
+            },
+            "effort": {
+             "c": "4-16 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_bias_mitigation"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 10(2)(g)"
+            },
+            "action": {
+             "c": "Put measures in place to detect, prevent and mitigate biases"
+            },
+            "details": {
+             "c": "Art. 10(2)(g) requires appropriate measures to detect, prevent and mitigate possible biases identified according to Art. 10(2)(f), so the measures should address what the examination found. Examples, depending on the biases found: removing or limiting proxy factors in the inputs, group-outcome tests before releases, monitoring outcomes after launch. Libraries such as fairlearn or aif360 can support the analysis."
+            },
+            "effort": {
+             "c": "4-16 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 10(3)"
+        },
+        "action": {
+         "c": "Document data quality assessment"
+        },
+        "details": {
+         "c": "Art. 10(3) requires data to be relevant, representative, error-free (best effort), and complete. Document your data quality analysis including statistical properties and demographic representation."
+        },
+        "effort": {
+         "c": "4-8 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 10(4)"
+        },
+        "action": {
+         "c": "Document deployment context coverage"
+        },
+        "details": {
+         "c": "Art. 10(4) requires data to account for geographical, contextual, behavioural and functional setting particularities. Document how your data covers the intended deployment context."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 10
+       },
+       "article_title": {
+        "c": "Data and Data Governance"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 10 is primarily a data quality and documentation requirement. Automated scanning detects tooling and documentation presence but cannot assess data quality. Human expert review is essential."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 10
+       },
+       "article_title": {
+        "c": "Data and Data Governance"
+       },
+       "one_sentence": {
+        "c": "High-risk AI systems must use training, validation and testing data that meets quality criteria with documented governance practices."
+       },
+       "official_summary": {
+        "c": "Art. 10 requires data governance covering design choices, collection processes, preparation operations, assumptions, and availability. Data must be examined for biases with appropriate mitigation. Datasets must be relevant, representative, error-free (best effort), and complete. Art. 10(1) and (6) refer to Art. 4a(1), under which providers may exceptionally process special categories of personal data for bias detection and correction under strict conditions."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 4a": "Processing of special categories of personal data for bias detection and correction (Art. 4a(1) replaces former Art. 10(5); Art. 4a(2) extends the permission to additional providers and deployers).",
+         "Art. 9": "Risk management (data risks feed into risk assessment)",
+         "Art. 15": "Accuracy (data quality directly affects accuracy)",
+         "Art. 71": "EU database for high-risk AI systems listed in Annex III",
+         "GDPR": "Art. 4a(1) applies in addition to Regulation (EU) 2016/679"
+        }
+       },
+       "recital": {
+        "c": "Recital 67 addresses the quality of data sets and data governance for high-risk AI systems. Its verbatim text is in the official text of the Regulation."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of data governance documentation",
+          "Detection of bias detection/mitigation tooling",
+          "Detection of data pipeline code",
+          "Detection of data versioning systems"
+         ],
+         "requires_human_judgment": [
+          "Data quality assessment (relevance, representativeness, completeness)",
+          "Statistical property adequacy",
+          "Deployment context coverage",
+          "Data gap identification",
+          "Bias examination thoroughness",
+          "Special category data processing necessity"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) documented data governance practices covering Art. 10(2)(a-h), (2) bias examination and mitigation evidence, (3) data quality documentation, (4) deployment context analysis. Based on: ISO/IEC 5259 series, ISO/IEC TR 24027:2021."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 10
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 10
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

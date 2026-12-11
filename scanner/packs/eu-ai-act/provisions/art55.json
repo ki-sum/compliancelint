@@ -1,0 +1,1105 @@
+{
+ "key": "art55",
+ "number": 55,
+ "title": "Obligations of Providers of General-Purpose AI Models with Systemic Risk",
+ "slug": "art55-gpai-systemic-risk",
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art55"
+     }
+    }
+   },
+   {
+    "let": "has_systemic_risk",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_systemic_risk"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_model_evaluation",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_model_evaluation"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_adversarial_testing",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_adversarial_testing"
+      }
+     ]
+    }
+   },
+   {
+    "let": "evaluation_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "evaluation_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_incident_tracking",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_incident_tracking"
+      }
+     ]
+    }
+   },
+   {
+    "let": "incident_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "incident_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_cybersecurity_protection",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_cybersecurity_protection"
+      }
+     ]
+    }
+   },
+   {
+    "let": "cybersecurity_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "cybersecurity_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "has_systemic_risk"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "for": {
+         "target": "obl_id",
+         "iter": {
+          "c": [
+           "ART55-OBL-1a",
+           "ART55-OBL-1b",
+           "ART55-OBL-1c",
+           "ART55-OBL-1d",
+           "ART55-PERM-2",
+           "ART55-OBL-2"
+          ]
+         },
+         "steps": [
+          {
+           "append": [
+            "findings",
+            {
+             "new": [
+              "Finding",
+              {
+               "obligation_id": {
+                "var": "obl_id"
+               },
+               "file_path": {
+                "c": "project-wide"
+               },
+               "line_number": {
+                "c": null
+               },
+               "level": {
+                "enum": "ComplianceLevel.NOT_APPLICABLE"
+               },
+               "confidence": {
+                "enum": "Confidence.MEDIUM"
+               },
+               "description": {
+                "c": "GPAI model does not have systemic risk — Art. 55 obligations only apply to GPAI models classified as having systemic risk per Art. 51."
+               },
+               "gap_type": {
+                "enum": "GapType.PROCESS"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "let": "details",
+        "value": {
+         "dict": [
+          [
+           {
+            "c": "has_systemic_risk"
+           },
+           {
+            "var": "has_systemic_risk"
+           }
+          ],
+          [
+           {
+            "c": "note"
+           },
+           {
+            "c": "Art. 55 not applicable — model does not have systemic risk."
+           }
+          ]
+         ]
+        }
+       },
+       {
+        "engine": true
+       },
+       {
+        "finish": {
+         "confidence": "LOW"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "var": "has_model_evaluation"
+          },
+          [
+           [
+            "is not",
+            {
+             "c": null
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "var": "has_adversarial_testing"
+          },
+          [
+           [
+            "is not",
+            {
+             "c": null
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "let": "combined",
+        "value": {
+         "and": [
+          {
+           "var": "has_model_evaluation"
+          },
+          {
+           "var": "has_adversarial_testing"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "var": "has_model_evaluation"
+          },
+          [
+           [
+            "is",
+            {
+             "c": null
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "var": "has_adversarial_testing"
+          },
+          [
+           [
+            "is",
+            {
+             "c": null
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "let": "combined",
+        "value": {
+         "c": null
+        }
+       }
+      ]
+     },
+     {
+      "when": {
+       "or": [
+        {
+         "cmp": [
+          {
+           "var": "has_model_evaluation"
+          },
+          [
+           [
+            "is",
+            {
+             "c": false
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "var": "has_adversarial_testing"
+          },
+          [
+           [
+            "is",
+            {
+             "c": false
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "let": "combined",
+        "value": {
+         "c": false
+        }
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "let": "combined",
+        "value": {
+         "c": null
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART55-OBL-1a"
+       },
+       "answer": {
+        "var": "combined"
+       },
+       "true_description": {
+        "c": "Model evaluation and adversarial testing documentation found. Verify evaluation uses standardised protocols reflecting the state of the art and that adversarial testing targets systemic risk identification and mitigation."
+       },
+       "false_description": {
+        "c": "Model evaluation or adversarial testing not found. Art. 55(1)(a) requires performing model evaluation per standardised protocols and conducting documented adversarial testing to identify and mitigate systemic risks."
+       },
+       "none_description": {
+        "c": "Cannot determine whether model evaluation and adversarial testing are performed. Art. 55(1)(a) requires standardised evaluation and documented adversarial testing."
+       },
+       "evidence": {
+        "ifx": [
+         {
+          "call": [
+           "isinstance",
+           [
+            {
+             "var": "evaluation_evidence"
+            },
+            {
+             "var": "list"
+            }
+           ]
+          ]
+         },
+         {
+          "var": "evaluation_evidence"
+         },
+         {
+          "c": []
+         }
+        ]
+       },
+       "gap_type": {
+        "enum": "GapType.TECHNICAL"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART55-OBL-1b"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Systemic risk assessment requires human review. Art. 55(1)(b) requires assessing and mitigating possible systemic risks at Union level, including their sources, that may stem from the development, placing on the market, or use of the GPAI model."
+        },
+        "remediation": {
+         "c": "Conduct a formal systemic risk assessment covering: potential for large-scale harm, risks from development/deployment/use, risk sources, and mitigation measures. Document the assessment and its conclusions."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART55-OBL-1c"
+       },
+       "answer": {
+        "var": "has_incident_tracking"
+       },
+       "true_description": {
+        "c": "Incident tracking system found. Verify it covers serious incidents, includes corrective measures, and enables reporting to the AI Office and national competent authorities without undue delay."
+       },
+       "false_description": {
+        "c": "No incident tracking system found. Art. 55(1)(c) requires tracking, documenting, and reporting serious incidents and corrective measures to the AI Office without undue delay."
+       },
+       "none_description": {
+        "c": "Cannot determine whether incident tracking is in place. Art. 55(1)(c) requires incident tracking, documentation, and reporting to the AI Office."
+       },
+       "evidence": {
+        "ifx": [
+         {
+          "call": [
+           "isinstance",
+           [
+            {
+             "var": "incident_evidence"
+            },
+            {
+             "var": "list"
+            }
+           ]
+          ]
+         },
+         {
+          "var": "incident_evidence"
+         },
+         {
+          "c": []
+         }
+        ]
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART55-OBL-1d"
+       },
+       "answer": {
+        "var": "has_cybersecurity_protection"
+       },
+       "true_description": {
+        "c": "Cybersecurity protection measures found. Verify they provide adequate protection for both the GPAI model and the physical infrastructure."
+       },
+       "false_description": {
+        "c": "No cybersecurity protection measures found. Art. 55(1)(d) requires ensuring an adequate level of cybersecurity protection for the GPAI model with systemic risk and the physical infrastructure of the model."
+       },
+       "none_description": {
+        "c": "Cannot determine whether cybersecurity protection is adequate. Art. 55(1)(d) requires adequate cybersecurity for model and infrastructure."
+       },
+       "evidence": {
+        "ifx": [
+         {
+          "call": [
+           "isinstance",
+           [
+            {
+             "var": "cybersecurity_evidence"
+            },
+            {
+             "var": "list"
+            }
+           ]
+          ]
+         },
+         {
+          "var": "cybersecurity_evidence"
+         },
+         {
+          "c": []
+         }
+        ]
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_systemic_risk"
+       },
+       {
+        "var": "has_systemic_risk"
+       }
+      ],
+      [
+       {
+        "c": "has_model_evaluation"
+       },
+       {
+        "var": "has_model_evaluation"
+       }
+      ],
+      [
+       {
+        "c": "has_adversarial_testing"
+       },
+       {
+        "var": "has_adversarial_testing"
+       }
+      ],
+      [
+       {
+        "c": "has_incident_tracking"
+       },
+       {
+        "var": "has_incident_tracking"
+       }
+      ],
+      [
+       {
+        "c": "has_cybersecurity_protection"
+       },
+       {
+        "var": "has_cybersecurity_protection"
+       }
+      ],
+      [
+       {
+        "c": "note"
+       },
+       {
+        "c": "Art. 55 imposes additional obligations on GPAI model providers with systemic risk, in addition to Art. 53 general GPAI obligations."
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_systemic_risk"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "return": {
+         "new": [
+          "ActionPlan",
+          {
+           "article_number": {
+            "c": 55
+           },
+           "article_title": {
+            "c": "Obligations of Providers of General-Purpose AI Models with Systemic Risk"
+           },
+           "project_path": {
+            "attr": [
+             {
+              "var": "scan_result"
+             },
+             "project_path"
+            ]
+           },
+           "actions": {
+            "c": []
+           },
+           "disclaimer": {
+            "c": "Art. 55 does not apply — model not classified as having systemic risk."
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_model_evaluation"
+          }
+         ]
+        },
+        [
+         [
+          "is not",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 55(1)(a)"
+            },
+            "action": {
+             "c": "Perform standardised model evaluation with adversarial testing"
+            },
+            "details": {
+             "c": "Art. 55(1)(a) requires model evaluation per standardised protocols and documented adversarial testing to identify and mitigate systemic risks.\n\n  Steps:\n  1. Select evaluation benchmarks relevant to your model's capabilities\n  2. Run benchmarks per standardised protocols (e.g., NIST AI 600-1)\n  3. Conduct red-teaming / adversarial testing for systemic risks\n  4. Document all results, including identified risks and mitigations"
+            },
+            "effort": {
+             "c": "1-4 weeks (depending on model complexity)"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "has_adversarial_testing"
+            }
+           ]
+          },
+          [
+           [
+            "is not",
+            {
+             "c": true
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "has_model_evaluation"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": true
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 55(1)(a)"
+            },
+            "action": {
+             "c": "Document adversarial testing results"
+            },
+            "details": {
+             "c": "Model evaluation found but adversarial testing documentation is missing. Art. 55(1)(a) specifically requires adversarial testing with documentation."
+            },
+            "effort": {
+             "c": "1-2 weeks"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "CRITICAL"
+        },
+        "article": {
+         "c": "Art. 55(1)(b)"
+        },
+        "action": {
+         "c": "Conduct formal systemic risk assessment at Union level"
+        },
+        "details": {
+         "c": "Art. 55(1)(b) requires assessing and mitigating systemic risks at Union level. This includes identifying risk sources from development, market placement, and use."
+        },
+        "effort": {
+         "c": "2-4 weeks (legal and domain expert involvement recommended)"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_incident_tracking"
+          }
+         ]
+        },
+        [
+         [
+          "is not",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 55(1)(c)"
+            },
+            "action": {
+             "c": "Establish incident tracking and reporting procedures"
+            },
+            "details": {
+             "c": "Art. 55(1)(c) requires tracking, documenting, and reporting serious incidents and corrective measures to the AI Office without undue delay.\n\n  Steps:\n  1. Set up incident tracking system (e.g., dedicated issue tracker)\n  2. Define what constitutes a 'serious incident' for your model\n  3. Create reporting templates for AI Office communication\n  4. Establish escalation and response procedures"
+            },
+            "effort": {
+             "c": "1-2 weeks"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_cybersecurity_protection"
+          }
+         ]
+        },
+        [
+         [
+          "is not",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 55(1)(d)"
+            },
+            "action": {
+             "c": "Ensure adequate cybersecurity protection for model and infrastructure"
+            },
+            "details": {
+             "c": "Art. 55(1)(d) requires adequate cybersecurity for the GPAI model and its physical infrastructure.\n\n  Steps:\n  1. Assess current security posture of model and infrastructure\n  2. Implement access controls, encryption, and monitoring\n  3. Conduct vulnerability assessments\n  4. Document security measures and incident response plan"
+            },
+            "effort": {
+             "c": "2-4 weeks"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 55
+       },
+       "article_title": {
+        "c": "Obligations of Providers of General-Purpose AI Models with Systemic Risk"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 55 obligations are in addition to Art. 53 general GPAI obligations. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 55
+       },
+       "article_title": {
+        "c": "Obligations of Providers of General-Purpose AI Models with Systemic Risk"
+       },
+       "one_sentence": {
+        "c": "Article 55 requires providers of GPAI models with systemic risk to perform model evaluation, assess systemic risks, track incidents, and ensure cybersecurity."
+       },
+       "official_summary": {
+        "c": "Art. 55 imposes additional obligations on providers of general-purpose AI models classified as having systemic risk (per Art. 51). In addition to Art. 53 obligations, providers must: (a) perform model evaluation using standardised protocols including adversarial testing to identify and mitigate systemic risks; (b) assess and mitigate possible systemic risks at Union level; (c) track, document, and report serious incidents and corrective measures to the AI Office without undue delay; (d) ensure adequate cybersecurity protection for the model and its physical infrastructure."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 51": "Classification of GPAI models with systemic risk",
+         "Art. 53": "General obligations for all GPAI model providers",
+         "Art. 54": "Authorised representatives for third-country providers",
+         "Art. 55(2)": "Code of practice compliance as presumption of conformity"
+        }
+       },
+       "recital": {
+        "c": "Recital 110: Providers of general-purpose AI models with systemic risk should be subject to additional obligations, including performing model evaluation, assessing and mitigating systemic risks, and ensuring adequate cybersecurity."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of model evaluation scripts and benchmark results",
+          "Detection of adversarial testing documentation",
+          "Detection of incident tracking systems or procedures",
+          "Detection of cybersecurity policies and access controls"
+         ],
+         "requires_human_judgment": [
+          "Whether model evaluation uses appropriate standardised protocols",
+          "Whether systemic risks at Union level are adequately assessed",
+          "Whether incident reporting procedures meet 'without undue delay' requirement",
+          "Whether cybersecurity level is 'adequate' for the systemic risk"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 provides: (1) model evaluation and adversarial testing detection, (2) incident tracking system detection, (3) cybersecurity protection detection. Note: systemic risk assessment (Art. 55(1)(b)) always requires human judgment and cannot be automated."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 55
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 55
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

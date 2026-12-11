@@ -1,0 +1,1689 @@
+{
+ "key": "art48",
+ "number": 48,
+ "title": "CE marking",
+ "slug": "art48-ce-marking",
+ "consts": [
+  {
+   "let": "_HUMAN_GATE_HINT",
+   "value": {
+    "c": "Complete this Human Gate at compliancelint.dev/dashboard → Human Gates"
+   }
+  },
+  {
+   "let": "_NOTIFIED_BODY_OPEN",
+   "value": {
+    "c": "AI could not determine whether a notified body is responsible for the conformity assessment procedure set out in Art. 43. "
+   }
+  },
+  {
+   "let": "_PROMOTIONAL_MATERIAL_OPEN",
+   "value": {
+    "c": "AI could not determine whether the project contains promotional material which mentions that the high-risk AI system fulfils the requirements for CE marking. "
+   }
+  },
+  {
+   "let": "_PERMITTED_PERFORMER",
+   "value": {
+    "c": "the notified body itself, or, under the notified body's instructions, the provider or the provider's authorised representative"
+   }
+  }
+ ],
+ "functions": {
+  "_manual_record": {
+   "params": [
+    "finding",
+    "remediation"
+   ],
+   "method": true,
+   "steps": [
+    {
+     "setattr": [
+      {
+       "var": "finding"
+      },
+      "remediation"
+     ],
+     "value": {
+      "var": "remediation"
+     }
+    },
+    {
+     "setattr": [
+      {
+       "var": "finding"
+      },
+      "human_gate_hint"
+     ],
+     "value": {
+      "var": "_HUMAN_GATE_HINT"
+     }
+    },
+    {
+     "return": {
+      "var": "finding"
+     }
+    }
+   ]
+  }
+ },
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art48"
+     }
+    }
+   },
+   {
+    "let": "has_ce_marking",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_ce_marking"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_digital_ce_marking",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_digital_ce_marking"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_notified_body_number",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_notified_body_number"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_notified_body_number_in_promotion",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_notified_body_number_in_promotion"
+      }
+     ]
+    }
+   },
+   {
+    "let": "follows_general_ce_marking_principles",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "follows_general_ce_marking_principles"
+      }
+     ]
+    }
+   },
+   {
+    "let": "notified_body_number_affixed_by_permitted_actor",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "notified_body_number_affixed_by_permitted_actor"
+      }
+     ]
+    }
+   },
+   {
+    "let": "ce_marking_indicates_other_union_law_compliance",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "ce_marking_indicates_other_union_law_compliance"
+      }
+     ]
+    }
+   },
+   {
+    "let": "is_provided_digitally",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "is_provided_digitally"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_notified_body_assessment",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_notified_body_assessment"
+      }
+     ]
+    }
+   },
+   {
+    "let": "is_subject_to_other_ce_marking_law",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "is_subject_to_other_ce_marking_law"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_ce_marking_promotional_material",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_ce_marking_promotional_material"
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "fn": [
+       "_manual_record",
+       [
+        {
+         "from_answer": {
+          "obligation_id": {
+           "c": "ART48-OBL-1"
+          },
+          "answer": {
+           "var": "follows_general_ce_marking_principles"
+          },
+          "true_description": {
+           "c": "Project evidence indicates that the CE marking may comply with the general principles set out in Article 30 of Regulation (EC) No 765/2008. Confirm this in Human Gates."
+          },
+          "false_description": {
+           "c": "Project evidence indicates that the CE marking does not follow the general principles set out in Article 30 of Regulation (EC) No 765/2008, to which Article 48(1) makes the CE marking subject."
+          },
+          "none_description": {
+           "c": "Whether the CE marking follows the general principles set out in Article 30 of Regulation (EC) No 765/2008 requires human review. AI could not determine it from the project."
+          },
+          "gap_type": {
+           "enum": "GapType.PROCESS"
+          }
+         }
+        }
+       ],
+       {
+        "remediation": {
+         "c": "Review the CE marking of the high-risk AI system against the general principles set out in Article 30 of Regulation (EC) No 765/2008 and record the result."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_provided_digitally"
+        },
+        [
+         [
+          "is not",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART48-OBL-2"
+           },
+           "answer": {
+            "ifx": [
+             {
+              "cmp": [
+               {
+                "var": "is_provided_digitally"
+               },
+               [
+                [
+                 "is",
+                 {
+                  "c": true
+                 }
+                ]
+               ]
+              ]
+             },
+             {
+              "var": "has_digital_ce_marking"
+             },
+             {
+              "c": null
+             }
+            ]
+           },
+           "true_description": {
+            "c": "A digital CE marking was found for this digitally provided system. Verify that it can easily be accessed via the interface from which the system is accessed or via an easily accessible machine-readable code or other electronic means."
+           },
+           "false_description": {
+            "c": "No easily accessible digital CE marking was found for this digitally provided system. Art. 48(2) requires a digital CE marking that can easily be accessed via the interface from which the system is accessed or via an easily accessible machine-readable code or other electronic means."
+           },
+           "none_description": {
+            "ifx": [
+             {
+              "cmp": [
+               {
+                "var": "is_provided_digitally"
+               },
+               [
+                [
+                 "is",
+                 {
+                  "c": null
+                 }
+                ]
+               ]
+              ]
+             },
+             {
+              "c": "AI could not determine whether this high-risk AI system is provided digitally. Art. 48(2) requires a digital CE marking only for systems provided digitally; confirm how the system is provided."
+             },
+             {
+              "c": "AI could not determine whether this digitally provided system uses a digital CE marking that can easily be accessed as Art. 48(2) requires."
+             }
+            ]
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART48-OBL-3"
+       },
+       "answer": {
+        "var": "has_ce_marking"
+       },
+       "true_description": {
+        "c": "A CE marking was found for the high-risk AI system. Verify that it is affixed visibly, legibly and indelibly or, where that is not possible or not warranted on account of the nature of the system, to the packaging or to the accompanying documentation."
+       },
+       "false_description": {
+        "c": "No CE marking was found for the high-risk AI system. Art. 48(3) requires the CE marking to be affixed visibly, legibly and indelibly or, where that is not possible or not warranted on account of the nature of the system, to the packaging or to the accompanying documentation."
+       },
+       "none_description": {
+        "c": "AI could not determine whether the CE marking is affixed to the high-risk AI system, its packaging or its accompanying documentation as Art. 48(3) requires."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "has_notified_body_assessment"
+        },
+        [
+         [
+          "is not",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "let": "notified_body",
+        "value": {
+         "cmp": [
+          {
+           "var": "has_notified_body_assessment"
+          },
+          [
+           [
+            "is",
+            {
+             "c": true
+            }
+           ]
+          ]
+         ]
+        }
+       },
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART48-OBL-4a"
+           },
+           "answer": {
+            "ifx": [
+             {
+              "var": "notified_body"
+             },
+             {
+              "var": "has_notified_body_number"
+             },
+             {
+              "c": null
+             }
+            ]
+           },
+           "true_description": {
+            "c": "The CE marking is followed by an identification number of a notified body. Verify that it is the number of the notified body responsible for the conformity assessment procedure set out in Art. 43."
+           },
+           "false_description": {
+            "c": "The CE marking is not followed by the identification number of the notified body. Art. 48(4) requires the CE marking to be followed by the identification number of the notified body responsible for the conformity assessment procedure set out in Art. 43."
+           },
+           "none_description": {
+            "ifx": [
+             {
+              "var": "notified_body"
+             },
+             {
+              "c": "AI could not determine whether the CE marking is followed by the identification number of the notified body as Art. 48(4) requires."
+             },
+             {
+              "bin": [
+               "+",
+               {
+                "var": "_NOTIFIED_BODY_OPEN"
+               },
+               {
+                "c": "Art. 48(4) requires its identification number after the CE marking only where a notified body is involved; confirm the conformity assessment procedure that applies."
+               }
+              ]
+             }
+            ]
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "append": [
+         "findings",
+         {
+          "fn": [
+           "_manual_record",
+           [
+            {
+             "from_answer": {
+              "obligation_id": {
+               "c": "ART48-OBL-4b"
+              },
+              "answer": {
+               "ifx": [
+                {
+                 "var": "notified_body"
+                },
+                {
+                 "var": "notified_body_number_affixed_by_permitted_actor"
+                },
+                {
+                 "c": null
+                }
+               ]
+              },
+              "true_description": {
+               "bin": [
+                "+",
+                {
+                 "bin": [
+                  "+",
+                  {
+                   "c": "The evidence indicates that the identification number of the notified body was affixed by a permitted performer under Art. 48(4): "
+                  },
+                  {
+                   "var": "_PERMITTED_PERFORMER"
+                  }
+                 ]
+                },
+                {
+                 "c": ". Confirm this in Human Gates."
+                }
+               ]
+              },
+              "false_description": {
+               "bin": [
+                "+",
+                {
+                 "bin": [
+                  "+",
+                  {
+                   "c": "The evidence establishes that the identification number of the notified body was not affixed by a permitted performer under Art. 48(4): "
+                  },
+                  {
+                   "var": "_PERMITTED_PERFORMER"
+                  }
+                 ]
+                },
+                {
+                 "c": "."
+                }
+               ]
+              },
+              "none_description": {
+               "ifx": [
+                {
+                 "var": "notified_body"
+                },
+                {
+                 "bin": [
+                  "+",
+                  {
+                   "bin": [
+                    "+",
+                    {
+                     "c": "Whether the identification number of the notified body was affixed by a permitted performer under Art. 48(4) requires human review. Permitted: "
+                    },
+                    {
+                     "var": "_PERMITTED_PERFORMER"
+                    }
+                   ]
+                  },
+                  {
+                   "c": "."
+                  }
+                 ]
+                },
+                {
+                 "bin": [
+                  "+",
+                  {
+                   "var": "_NOTIFIED_BODY_OPEN"
+                  },
+                  {
+                   "c": "Art. 48(4) sets who affixes its identification number only where a notified body is involved; confirm the conformity assessment procedure that applies."
+                  }
+                 ]
+                }
+               ]
+              },
+              "gap_type": {
+               "enum": "GapType.PROCESS"
+              }
+             }
+            }
+           ],
+           {
+            "remediation": {
+             "c": "Record who affixed the identification number of the notified body. Article 16(h) requires the provider to affix the CE marking in accordance with Article 48; Article 48(4) allows the notified body's identification number to be affixed by the notified body itself or, under its instructions, by the provider or by the provider's authorised representative."
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "var": "has_ce_marking_promotional_material"
+            },
+            [
+             [
+              "is",
+              {
+               "c": false
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "findings",
+             {
+              "new": [
+               "Finding",
+               {
+                "obligation_id": {
+                 "c": "ART48-OBL-4c"
+                },
+                "file_path": {
+                 "c": "project-wide"
+                },
+                "line_number": {
+                 "c": null
+                },
+                "level": {
+                 "enum": "ComplianceLevel.NOT_APPLICABLE"
+                },
+                "confidence": {
+                 "enum": "Confidence.HIGH"
+                },
+                "description": {
+                 "c": "The project contains no promotional material which mentions that the high-risk AI system fulfils the requirements for CE marking (has_ce_marking_promotional_material=False), so the Art. 48(4) duty to indicate the identification number of the notified body in such material does not apply."
+                },
+                "gap_type": {
+                 "enum": "GapType.PROCESS"
+                },
+                "is_informational": {
+                 "c": true
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "else": [
+           {
+            "let": "promotional_material",
+            "value": {
+             "cmp": [
+              {
+               "var": "has_ce_marking_promotional_material"
+              },
+              [
+               [
+                "is",
+                {
+                 "c": true
+                }
+               ]
+              ]
+             ]
+            }
+           },
+           {
+            "let": "open_conditions",
+            "value": {
+             "bin": [
+              "+",
+              {
+               "ifx": [
+                {
+                 "var": "notified_body"
+                },
+                {
+                 "c": ""
+                },
+                {
+                 "var": "_NOTIFIED_BODY_OPEN"
+                }
+               ]
+              },
+              {
+               "ifx": [
+                {
+                 "var": "promotional_material"
+                },
+                {
+                 "c": ""
+                },
+                {
+                 "var": "_PROMOTIONAL_MATERIAL_OPEN"
+                }
+               ]
+              }
+             ]
+            }
+           },
+           {
+            "append": [
+             "findings",
+             {
+              "from_answer": {
+               "obligation_id": {
+                "c": "ART48-OBL-4c"
+               },
+               "answer": {
+                "ifx": [
+                 {
+                  "and": [
+                   {
+                    "var": "notified_body"
+                   },
+                   {
+                    "var": "promotional_material"
+                   }
+                  ]
+                 },
+                 {
+                  "var": "has_notified_body_number_in_promotion"
+                 },
+                 {
+                  "c": null
+                 }
+                ]
+               },
+               "true_description": {
+                "c": "Promotional material that mentions that the high-risk AI system fulfils the requirements for CE marking indicates the identification number of the notified body responsible for the conformity assessment procedures set out in Article 43. Verify that all such promotional material indicates that number."
+               },
+               "false_description": {
+                "c": "Promotional material mentions that the system fulfils the requirements for CE marking without indicating the identification number of the notified body. Art. 48(4) requires the number in any such promotional material."
+               },
+               "none_description": {
+                "ifx": [
+                 {
+                  "and": [
+                   {
+                    "var": "notified_body"
+                   },
+                   {
+                    "var": "promotional_material"
+                   }
+                  ]
+                 },
+                 {
+                  "c": "AI could not determine whether promotional material that mentions CE conformity indicates the identification number of the notified body as Art. 48(4) requires."
+                 },
+                 {
+                  "bin": [
+                   "+",
+                   {
+                    "var": "open_conditions"
+                   },
+                   {
+                    "c": "Art. 48(4) requires the identification number of the notified body in promotional material only where a notified body is involved and such material exists; confirm the open point."
+                   }
+                  ]
+                 }
+                ]
+               },
+               "gap_type": {
+                "enum": "GapType.PROCESS"
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_subject_to_other_ce_marking_law"
+        },
+        [
+         [
+          "is not",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "let": "other_law",
+        "value": {
+         "cmp": [
+          {
+           "var": "is_subject_to_other_ce_marking_law"
+          },
+          [
+           [
+            "is",
+            {
+             "c": true
+            }
+           ]
+          ]
+         ]
+        }
+       },
+       {
+        "append": [
+         "findings",
+         {
+          "fn": [
+           "_manual_record",
+           [
+            {
+             "from_answer": {
+              "obligation_id": {
+               "c": "ART48-OBL-5"
+              },
+              "answer": {
+               "ifx": [
+                {
+                 "var": "other_law"
+                },
+                {
+                 "var": "ce_marking_indicates_other_union_law_compliance"
+                },
+                {
+                 "c": null
+                }
+               ]
+              },
+              "true_description": {
+               "c": "The evidence indicates that the CE marking indicates that the high-risk AI system also fulfils the requirements of the other Union law which provides for the affixing of the CE marking. Confirm this in Human Gates."
+              },
+              "false_description": {
+               "c": "The CE marking does not indicate that the high-risk AI system also fulfils the requirements of the other Union law which provides for the affixing of the CE marking, as Art. 48(5) requires."
+              },
+              "none_description": {
+               "ifx": [
+                {
+                 "var": "other_law"
+                },
+                {
+                 "c": "Other Union law which also provides for the affixing of the CE marking applies to this high-risk AI system. Whether the CE marking indicates that the system also fulfils the requirements of that other law, as Art. 48(5) requires, requires human review."
+                },
+                {
+                 "c": "AI could not determine whether this high-risk AI system is subject to other Union law which also provides for the affixing of the CE marking. Art. 48(5) applies only in that case; confirm which Union law applies to the system."
+                }
+               ]
+              },
+              "gap_type": {
+               "enum": "GapType.PROCESS"
+              }
+             }
+            }
+           ],
+           {
+            "remediation": {
+             "c": "Identify the other Union law that also provides for the affixing of the CE marking and confirm whether the high-risk AI system fulfils the requirements of that other law."
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_ce_marking"
+       },
+       {
+        "var": "has_ce_marking"
+       }
+      ],
+      [
+       {
+        "c": "has_digital_ce_marking"
+       },
+       {
+        "var": "has_digital_ce_marking"
+       }
+      ],
+      [
+       {
+        "c": "has_notified_body_number"
+       },
+       {
+        "var": "has_notified_body_number"
+       }
+      ],
+      [
+       {
+        "c": "has_notified_body_number_in_promotion"
+       },
+       {
+        "var": "has_notified_body_number_in_promotion"
+       }
+      ],
+      [
+       {
+        "c": "follows_general_ce_marking_principles"
+       },
+       {
+        "var": "follows_general_ce_marking_principles"
+       }
+      ],
+      [
+       {
+        "c": "notified_body_number_affixed_by_permitted_actor"
+       },
+       {
+        "var": "notified_body_number_affixed_by_permitted_actor"
+       }
+      ],
+      [
+       {
+        "c": "ce_marking_indicates_other_union_law_compliance"
+       },
+       {
+        "var": "ce_marking_indicates_other_union_law_compliance"
+       }
+      ],
+      [
+       {
+        "c": "is_provided_digitally"
+       },
+       {
+        "var": "is_provided_digitally"
+       }
+      ],
+      [
+       {
+        "c": "has_notified_body_assessment"
+       },
+       {
+        "var": "has_notified_body_assessment"
+       }
+      ],
+      [
+       {
+        "c": "is_subject_to_other_ce_marking_law"
+       },
+       {
+        "var": "is_subject_to_other_ce_marking_law"
+       }
+      ],
+      [
+       {
+        "c": "has_ce_marking_promotional_material"
+       },
+       {
+        "var": "has_ce_marking_promotional_material"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_ce_marking"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 48(3)"
+            },
+            "action": {
+             "c": "Affix the CE marking to the high-risk AI system"
+            },
+            "details": {
+             "c": "Art. 48(3) requires the CE marking to be affixed visibly, legibly and indelibly for high-risk AI systems. Where that is not possible or not warranted on account of the nature of the system, affix it to the packaging or to the accompanying documentation, as appropriate."
+            },
+            "effort": {
+             "c": "1-4 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "is_provided_digitally"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": true
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "has_digital_ce_marking"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": false
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 48(2)"
+            },
+            "action": {
+             "c": "Provide an easily accessible digital CE marking"
+            },
+            "details": {
+             "c": "Art. 48(2) requires a digital CE marking for high-risk AI systems provided digitally. It must be easily accessible via the interface from which the system is accessed or via an easily accessible machine-readable code or other electronic means."
+            },
+            "effort": {
+             "c": "2-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_notified_body_assessment"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "get": [
+              {
+               "var": "details"
+              },
+              {
+               "c": "has_notified_body_number"
+              }
+             ]
+            },
+            [
+             [
+              "is",
+              {
+               "c": false
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "actions",
+             {
+              "new": [
+               "ActionItem",
+               {
+                "priority": {
+                 "c": "HIGH"
+                },
+                "article": {
+                 "c": "Art. 48(4)"
+                },
+                "action": {
+                 "c": "Add the notified body's identification number after the CE marking"
+                },
+                "details": {
+                 "c": "Where applicable, Art. 48(4) requires the CE marking to be followed by the identification number of the notified body responsible for the conformity assessment procedures set out in Art. 43."
+                },
+                "effort": {
+                 "c": "1-2 hours"
+                },
+                "action_type": {
+                 "c": "human_judgment_required"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "get": [
+              {
+               "var": "details"
+              },
+              {
+               "c": "notified_body_number_affixed_by_permitted_actor"
+              }
+             ]
+            },
+            [
+             [
+              "is",
+              {
+               "c": false
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "actions",
+             {
+              "new": [
+               "ActionItem",
+               {
+                "priority": {
+                 "c": "HIGH"
+                },
+                "article": {
+                 "c": "Art. 48(4)"
+                },
+                "action": {
+                 "c": "Have the notified body's identification number affixed by a permitted performer"
+                },
+                "details": {
+                 "c": "Where applicable, Art. 48(4) provides that the identification number is affixed by the notified body itself or, under the notified body's instructions, by the provider or by the provider's authorised representative."
+                },
+                "effort": {
+                 "c": "1-4 hours"
+                },
+                "action_type": {
+                 "c": "human_judgment_required"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "choose": [
+         {
+          "when": {
+           "and": [
+            {
+             "cmp": [
+              {
+               "get": [
+                {
+                 "var": "details"
+                },
+                {
+                 "c": "has_ce_marking_promotional_material"
+                }
+               ]
+              },
+              [
+               [
+                "is",
+                {
+                 "c": true
+                }
+               ]
+              ]
+             ]
+            },
+            {
+             "cmp": [
+              {
+               "get": [
+                {
+                 "var": "details"
+                },
+                {
+                 "c": "has_notified_body_number_in_promotion"
+                }
+               ]
+              },
+              [
+               [
+                "is",
+                {
+                 "c": false
+                }
+               ]
+              ]
+             ]
+            }
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "actions",
+             {
+              "new": [
+               "ActionItem",
+               {
+                "priority": {
+                 "c": "MEDIUM"
+                },
+                "article": {
+                 "c": "Art. 48(4)"
+                },
+                "action": {
+                 "c": "Indicate the notified body's identification number in promotional material"
+                },
+                "details": {
+                 "c": "Where applicable, Art. 48(4) requires the identification number of the notified body to be indicated in any promotional material which mentions that the high-risk AI system fulfils the requirements for CE marking."
+                },
+                "effort": {
+                 "c": "1-4 hours"
+                },
+                "action_type": {
+                 "c": "human_judgment_required"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "is_subject_to_other_ce_marking_law"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": true
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "ce_marking_indicates_other_union_law_compliance"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": false
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 48(5)"
+            },
+            "action": {
+             "c": "Make sure the CE marking also covers the other Union law"
+            },
+            "details": {
+             "c": "Art. 48(5): where the high-risk AI system is subject to other Union law which also provides for the affixing of the CE marking, the CE marking indicates that the system also fulfils the requirements of that other law."
+            },
+            "effort": {
+             "c": "Varies with the other Union law"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "breach",
+    "value": {
+     "cmp": [
+      {
+       "get": [
+        {
+         "var": "details"
+        },
+        {
+         "c": "follows_general_ce_marking_principles"
+        }
+       ]
+      },
+      [
+       [
+        "is",
+        {
+         "c": false
+        }
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "ifx": [
+          {
+           "var": "breach"
+          },
+          {
+           "c": "HIGH"
+          },
+          {
+           "c": "MEDIUM"
+          }
+         ]
+        },
+        "article": {
+         "c": "Art. 48(1)"
+        },
+        "action": {
+         "ifx": [
+          {
+           "var": "breach"
+          },
+          {
+           "c": "Bring the CE marking in line with Article 30 of Regulation (EC) No 765/2008"
+          },
+          {
+           "c": "Review the CE marking against Article 30 of Regulation (EC) No 765/2008"
+          }
+         ]
+        },
+        "details": {
+         "c": "Art. 48(1) makes the CE marking subject to the general principles set out in Article 30 of Regulation (EC) No 765/2008. Review the marking against those principles and record the result."
+        },
+        "effort": {
+         "c": "1-2 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 48
+       },
+       "article_title": {
+        "c": "CE marking"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "The CE marking cannot be fully verified from code. Human review is needed to confirm how and where the marking is affixed and whether a notified body is involved. Based on the ComplianceLint compliance checklist, which is not an official standard."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 48
+       },
+       "article_title": {
+        "c": "CE marking"
+       },
+       "one_sentence": {
+        "c": "The CE marking of a high-risk AI system is subject to the general principles set out in Article 30 of Regulation (EC) No 765/2008; for a system provided digitally, a digital CE marking shall be used only if it can easily be accessed via the interface from which the system is accessed or via an easily accessible machine-readable code or other electronic means; the marking shall be affixed visibly, legibly and indelibly or, where that is not possible or not warranted on account of the nature of the system, to the packaging or accompanying documentation; and, where applicable, it shall be followed by the identification number of the notified body responsible for the conformity assessment procedures set out in Article 43."
+       },
+       "official_summary": {
+        "c": "Art. 48 makes the CE marking of high-risk AI systems subject to the general principles set out in Article 30 of Regulation (EC) No 765/2008. For systems provided digitally a digital CE marking is used, only if it can easily be accessed via the interface from which the system is accessed or via an easily accessible machine-readable code or other electronic means. The CE marking is affixed visibly, legibly and indelibly or, where that is not possible or not warranted on account of the nature of the system, to the packaging or to the accompanying documentation, as appropriate. Where applicable, it is followed by the identification number of the notified body responsible for the Art. 43 conformity assessment procedures; that number is affixed by the notified body itself or, under its instructions, by the provider or by the provider's authorised representative, and is also indicated in promotional material which mentions that the system fulfils the requirements for CE marking. Where the high-risk AI system is subject to other Union law which also provides for the affixing of the CE marking, the CE marking indicates that the system also fulfils the requirements of that other law."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 16": "Art. 16(h) makes affixing the CE marking in accordance with Art. 48 a provider obligation",
+         "Art. 43": "Conformity assessment procedures, including those involving a notified body",
+         "Art. 47": "EU declaration of conformity drawn up for the high-risk AI system",
+         "Art. 49": "Registration in the EU database",
+         "Regulation (EC) No 765/2008 Art. 30": "General principles of the CE marking"
+        }
+       },
+       "recital": {
+        "c": "Recital 129 addresses the CE marking of high-risk AI systems. Its verbatim text is in the official text of the Regulation."
+       },
+       "automation_summary": {
+        "dict": [
+         [
+          {
+           "c": "fully_automatable"
+          },
+          {
+           "c": []
+          }
+         ],
+         [
+          {
+           "c": "partially_automatable"
+          },
+          {
+           "c": [
+            "Detection of a CE marking in the system, its packaging or its accompanying documentation",
+            "Detection of a digital CE marking in the interface of a digitally provided system",
+            "Detection of a notified body identification number after the CE marking",
+            "Detection of promotional material that mentions CE conformity, and of the notified body identification number in it"
+           ]
+          }
+         ],
+         [
+          {
+           "c": "requires_human_judgment"
+          },
+          {
+           "list": [
+            {
+             "c": "Whether the CE marking follows the general principles of Article 30 of Regulation (EC) No 765/2008"
+            },
+            {
+             "c": "Whether the CE marking is visible, legible and indelible"
+            },
+            {
+             "c": "Whether the digital CE marking can easily be accessed"
+            },
+            {
+             "c": "Whether a notified body is responsible for the Art. 43 conformity assessment procedure"
+            },
+            {
+             "bin": [
+              "+",
+              {
+               "c": "Whether the notified body identification number was affixed by a permitted performer: "
+              },
+              {
+               "var": "_PERMITTED_PERFORMER"
+              }
+             ]
+            },
+            {
+             "c": "Whether other Union law also provides for the affixing of the CE marking, and whether the CE marking indicates that the system also fulfils it"
+            }
+           ]
+          }
+         ]
+        ]
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) a CE marking affixed visibly, legibly and indelibly, or to the packaging or the accompanying documentation, (2) for systems provided digitally, an easily accessible digital CE marking, (3) where a notified body is involved, its identification number after the CE marking, affixed by a permitted performer, and in promotional material that mentions CE conformity. Based on: EU AI Act Art. 48(1)-(5)."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 48
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "c": "None specified: Art. 48 refers to the general principles of the CE marking in Article 30 of Regulation (EC) No 765/2008"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

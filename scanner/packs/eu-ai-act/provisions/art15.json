@@ -1,0 +1,671 @@
+{
+ "key": "art15",
+ "number": 15,
+ "title": "Accuracy, Robustness and Cybersecurity",
+ "slug": "art15-accuracy-robustness",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art15"
+     }
+    }
+   },
+   {
+    "let": "has_accuracy",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_accuracy_testing"
+      }
+     ]
+    }
+   },
+   {
+    "let": "accuracy_evidence",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "accuracy_evidence"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_robustness",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_robustness_testing"
+      }
+     ]
+    }
+   },
+   {
+    "let": "robustness_evidence",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "robustness_evidence"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_fallback",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_fallback_behavior"
+      }
+     ]
+    }
+   },
+   {
+    "let": "acc_ev",
+    "value": {
+     "or": [
+      {
+       "var": "accuracy_evidence"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "let": "rob_ev",
+    "value": {
+     "or": [
+      {
+       "var": "robustness_evidence"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART15-OBL-1"
+       },
+       "answer": {
+        "var": "has_accuracy"
+       },
+       "true_description": {
+        "ifx": [
+         {
+          "var": "accuracy_evidence"
+         },
+         {
+          "f": [
+           "Accuracy testing found: ",
+           {
+            "v": {
+             "join": [
+              {
+               "c": ", "
+              },
+              {
+               "var": "accuracy_evidence"
+              }
+             ]
+            },
+            "conv": null,
+            "spec": null
+           },
+           "."
+          ]
+         },
+         {
+          "c": "Accuracy testing infrastructure found."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No accuracy testing detected. Art. 15(1) requires appropriate levels of accuracy, robustness, and cybersecurity throughout the lifecycle."
+       },
+       "none_description": {
+        "c": "AI could not determine whether accuracy testing exists."
+       },
+       "evidence": {
+        "var": "acc_ev"
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART15-OBL-3"
+       },
+       "answer": {
+        "var": "has_accuracy"
+       },
+       "true_description": {
+        "c": "Accuracy metrics found. Verify they are declared in the accompanying instructions of use per Art. 15(3)."
+       },
+       "false_description": {
+        "c": "No accuracy metrics detected. Art. 15(3) requires accuracy levels and relevant metrics to be declared in instructions of use."
+       },
+       "none_description": {
+        "c": "AI could not determine whether accuracy metrics are declared."
+       },
+       "evidence": {
+        "var": "acc_ev"
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART15-OBL-4"
+       },
+       "answer": {
+        "var": "has_robustness"
+       },
+       "true_description": {
+        "ifx": [
+         {
+          "var": "robustness_evidence"
+         },
+         {
+          "f": [
+           "Robustness/error handling found: ",
+           {
+            "v": {
+             "join": [
+              {
+               "c": ", "
+              },
+              {
+               "var": "robustness_evidence"
+              }
+             ]
+            },
+            "conv": null,
+            "spec": null
+           },
+           "."
+          ]
+         },
+         {
+          "c": "Robustness testing infrastructure found."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No robustness or error handling detected. Art. 15(4) requires resilience regarding errors, faults or inconsistencies."
+       },
+       "none_description": {
+        "c": "AI could not determine whether robustness measures exist."
+       },
+       "evidence": {
+        "var": "rob_ev"
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART15-OBL-5"
+       },
+       "answer": {
+        "var": "has_fallback"
+       },
+       "true_description": {
+        "c": "Cybersecurity measures found. Art. 15(5) requires resilience against unauthorized third-party attempts to alter use or performance."
+       },
+       "false_description": {
+        "c": "No cybersecurity measures detected. Art. 15(5) requires resilience against unauthorized alteration of use, outputs or performance."
+       },
+       "none_description": {
+        "c": "AI could not determine whether cybersecurity measures exist."
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART15-OBL-5b"
+       },
+       "answer": {
+        "var": "has_fallback"
+       },
+       "true_description": {
+        "c": "Security measures found. Verify they address AI-specific vulnerabilities: data poisoning, model poisoning, adversarial examples, confidentiality attacks, model flaws per Art. 15(5)."
+       },
+       "false_description": {
+        "c": "No AI-specific security measures detected. Art. 15(5) requires measures to prevent data poisoning, model poisoning, adversarial examples, confidentiality attacks, and model flaws."
+       },
+       "none_description": {
+        "c": "AI could not determine whether AI-specific security measures exist."
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_accuracy_testing"
+       },
+       {
+        "var": "has_accuracy"
+       }
+      ],
+      [
+       {
+        "c": "accuracy_evidence"
+       },
+       {
+        "var": "accuracy_evidence"
+       }
+      ],
+      [
+       {
+        "c": "has_robustness_testing"
+       },
+       {
+        "var": "has_robustness"
+       }
+      ],
+      [
+       {
+        "c": "robustness_evidence"
+       },
+       {
+        "var": "robustness_evidence"
+       }
+      ],
+      [
+       {
+        "c": "has_fallback_behavior"
+       },
+       {
+        "var": "has_fallback"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_accuracy_testing"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 15(1), 15(3)"
+            },
+            "action": {
+             "c": "Implement accuracy testing and declare metrics"
+            },
+            "details": {
+             "c": "Art. 15(1) requires appropriate accuracy. Art. 15(3) requires accuracy metrics declared in instructions of use. Define metrics (accuracy, precision, recall, F1, AUC), run evaluations, document results."
+            },
+            "effort": {
+             "c": "8-16 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_robustness_testing"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 15(4)"
+            },
+            "action": {
+             "c": "Implement robustness and error handling"
+            },
+            "details": {
+             "c": "Art. 15(4) requires resilience to errors, faults and inconsistencies. Add: input validation, error handling, graceful degradation, integration tests, and backup/fail-safe plans."
+            },
+            "effort": {
+             "c": "4-16 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_fallback_behavior"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 15(5)"
+            },
+            "action": {
+             "c": "Implement cybersecurity measures for AI-specific attacks"
+            },
+            "details": {
+             "c": "Art. 15(5) requires resilience against unauthorized alteration. Address: data poisoning prevention, adversarial input detection, model integrity verification, access control, rate limiting."
+            },
+            "effort": {
+             "c": "8-24 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 15
+       },
+       "article_title": {
+        "c": "Accuracy, Robustness and Cybersecurity"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 15 combines accuracy testing with cybersecurity requirements. Automated scanning detects testing infrastructure and security patterns but cannot assess appropriateness or completeness."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 15
+       },
+       "article_title": {
+        "c": "Accuracy, Robustness and Cybersecurity"
+       },
+       "one_sentence": {
+        "c": "High-risk AI systems must achieve appropriate accuracy, robustness, and cybersecurity, performing consistently throughout their lifecycle."
+       },
+       "official_summary": {
+        "c": "Art. 15 requires appropriate levels of accuracy, robustness, and cybersecurity. Accuracy metrics must be declared in instructions of use. Systems must be resilient to errors and unauthorized alteration, with specific measures against data poisoning, adversarial attacks, and model flaws. Feedback loops in online learning systems must be mitigated."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 9": "Risk management (accuracy/robustness feed into risk assessment)",
+         "Art. 13(3)(b)(ii)": "Accuracy metrics must be in instructions of use",
+         "Art. 10": "Data governance (data quality affects accuracy)"
+        }
+       },
+       "recital": {
+        "c": "Recital 74: Accuracy, robustness and cybersecurity are essential for high-risk AI systems to function reliably."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of accuracy testing infrastructure",
+          "Detection of error handling / fallback patterns",
+          "Detection of cybersecurity measures",
+          "Detection of adversarial defense tooling"
+         ],
+         "requires_human_judgment": [
+          "Whether accuracy levels are 'appropriate'",
+          "Whether robustness measures are adequate",
+          "Whether AI-specific vulnerabilities are addressed"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) accuracy metrics defined, (2) robustness testing, (3) error handling / fallback behavior, (4) cybersecurity measures, (5) AI-specific attack mitigation. Based on: ISO/IEC 42001:2023, NIST AI RMF."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 15
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 15
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

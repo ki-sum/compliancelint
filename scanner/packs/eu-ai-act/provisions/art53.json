@@ -1,0 +1,1262 @@
+{
+ "key": "art53",
+ "number": 53,
+ "title": "Obligations for Providers of General-Purpose AI Models",
+ "slug": "art53-obligations-gpai-providers",
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art53"
+     }
+    }
+   },
+   {
+    "let": "has_technical_documentation",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_technical_documentation"
+      }
+     ]
+    }
+   },
+   {
+    "let": "documentation_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "documentation_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_downstream_documentation",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_downstream_documentation"
+      }
+     ]
+    }
+   },
+   {
+    "let": "downstream_doc_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "downstream_doc_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_copyright_policy",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_copyright_policy"
+      }
+     ]
+    }
+   },
+   {
+    "let": "copyright_policy_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "copyright_policy_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_training_data_summary",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_training_data_summary"
+      }
+     ]
+    }
+   },
+   {
+    "let": "training_data_summary_public",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "training_data_summary_public"
+      }
+     ]
+    }
+   },
+   {
+    "let": "training_data_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "training_data_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "is_open_source_gpai",
+    "value": {
+     "self": [
+      "_shared_answer",
+      [
+       {
+        "var": "ctx"
+       },
+       {
+        "c": "is_open_source_gpai"
+       }
+      ],
+      {}
+     ]
+    }
+   },
+   {
+    "let": "has_systemic_risk",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_systemic_risk"
+      }
+     ]
+    }
+   },
+   {
+    "let": "open_source_exception_applies",
+    "value": {
+     "and": [
+      {
+       "cmp": [
+        {
+         "var": "is_open_source_gpai"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      {
+       "cmp": [
+        {
+         "var": "has_systemic_risk"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "var": "open_source_exception_applies"
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART53-OBL-1a"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Open-source GPAI model without systemic risk — Art. 53(1)(a) technical documentation obligation is exempted per Art. 53(2) open-source exception."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART53-OBL-1a"
+           },
+           "answer": {
+            "var": "has_technical_documentation"
+           },
+           "true_description": {
+            "c": "Technical documentation found for the GPAI model. Verify it includes training process, testing process, evaluation results, and meets the minimum requirements set out in Annex XI."
+           },
+           "false_description": {
+            "c": "No technical documentation found for the GPAI model. Art. 53(1)(a) requires providers to draw up and keep up-to-date technical documentation including training, testing, and evaluation information per Annex XI."
+           },
+           "none_description": {
+            "c": "AI could not determine whether technical documentation exists. Art. 53(1)(a) requires comprehensive model documentation per Annex XI for the AI Office and national authorities."
+           },
+           "evidence": {
+            "ifx": [
+             {
+              "call": [
+               "isinstance",
+               [
+                {
+                 "var": "documentation_evidence"
+                },
+                {
+                 "var": "list"
+                }
+               ]
+              ]
+             },
+             {
+              "var": "documentation_evidence"
+             },
+             {
+              "c": []
+             }
+            ]
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "var": "open_source_exception_applies"
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART53-OBL-1b"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Open-source GPAI model without systemic risk — Art. 53(1)(b) downstream documentation obligation is exempted per Art. 53(2) open-source exception."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART53-OBL-1b"
+           },
+           "answer": {
+            "var": "has_downstream_documentation"
+           },
+           "true_description": {
+            "c": "Downstream provider documentation found. Verify it enables downstream AI system providers to understand capabilities and limitations, and meets Annex XII minimum elements."
+           },
+           "false_description": {
+            "c": "No downstream provider documentation found. Art. 53(1)(b) requires GPAI providers to make available documentation enabling downstream AI system providers to understand model capabilities and limitations per Annex XII."
+           },
+           "none_description": {
+            "c": "AI could not determine whether downstream documentation exists. Art. 53(1)(b) requires documentation for downstream providers per Annex XII minimum elements."
+           },
+           "evidence": {
+            "ifx": [
+             {
+              "call": [
+               "isinstance",
+               [
+                {
+                 "var": "downstream_doc_evidence"
+                },
+                {
+                 "var": "list"
+                }
+               ]
+              ]
+             },
+             {
+              "var": "downstream_doc_evidence"
+             },
+             {
+              "c": []
+             }
+            ]
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART53-OBL-1c"
+       },
+       "answer": {
+        "var": "has_copyright_policy"
+       },
+       "true_description": {
+        "c": "Copyright compliance policy found. Verify the policy covers identification and compliance with reservation of rights (opt-out) per Directive 2019/790 Art. 4(3), including use of state-of-the-art technologies for compliance."
+       },
+       "false_description": {
+        "c": "No copyright compliance policy found. Art. 53(1)(c) requires GPAI providers to put in place a policy to comply with Union copyright law, in particular identifying and complying with reservation of rights per Directive 2019/790 Art. 4(3)."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a copyright compliance policy exists. Art. 53(1)(c) requires a policy for Union copyright law compliance, including reservation of rights identification."
+       },
+       "evidence": {
+        "ifx": [
+         {
+          "call": [
+           "isinstance",
+           [
+            {
+             "var": "copyright_policy_evidence"
+            },
+            {
+             "var": "list"
+            }
+           ]
+          ]
+         },
+         {
+          "var": "copyright_policy_evidence"
+         },
+         {
+          "c": []
+         }
+        ]
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART53-OBL-1d"
+       },
+       "answer": {
+        "var": "has_training_data_summary"
+       },
+       "true_description": {
+        "c": "Training data summary found. Verify the summary is sufficiently detailed and publicly available as required by Art. 53(1)(d), according to the AI Office template."
+       },
+       "false_description": {
+        "c": "No training data summary found. Art. 53(1)(d) requires GPAI providers to draw up and make publicly available a sufficiently detailed summary about training content, according to the AI Office template."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a training data summary exists. Art. 53(1)(d) requires a public, sufficiently detailed summary about training content per the AI Office template."
+       },
+       "evidence": {
+        "ifx": [
+         {
+          "call": [
+           "isinstance",
+           [
+            {
+             "var": "training_data_evidence"
+            },
+            {
+             "var": "list"
+            }
+           ]
+          ]
+         },
+         {
+          "var": "training_data_evidence"
+         },
+         {
+          "c": []
+         }
+        ]
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_open_source_gpai"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "var": "has_systemic_risk"
+            },
+            [
+             [
+              "is",
+              {
+               "c": true
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "findings",
+             {
+              "new": [
+               "Finding",
+               {
+                "obligation_id": {
+                 "c": "ART53-EXC-2"
+                },
+                "file_path": {
+                 "c": "project-wide"
+                },
+                "line_number": {
+                 "c": null
+                },
+                "level": {
+                 "enum": "ComplianceLevel.NON_COMPLIANT"
+                },
+                "confidence": {
+                 "enum": "Confidence.MEDIUM"
+                },
+                "description": {
+                 "c": "Open-source GPAI model WITH systemic risk — the Art. 53(2) open-source exception does not apply. All Art. 53(1) obligations remain in force despite the open-source licence."
+                },
+                "gap_type": {
+                 "enum": "GapType.PROCESS"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "else": [
+           {
+            "append": [
+             "findings",
+             {
+              "new": [
+               "Finding",
+               {
+                "obligation_id": {
+                 "c": "ART53-EXC-2"
+                },
+                "file_path": {
+                 "c": "project-wide"
+                },
+                "line_number": {
+                 "c": null
+                },
+                "level": {
+                 "enum": "ComplianceLevel.COMPLIANT"
+                },
+                "confidence": {
+                 "enum": "Confidence.MEDIUM"
+                },
+                "description": {
+                 "c": "Open-source GPAI model without systemic risk — Art. 53(2) exception applies. Art. 53(1)(a) and (1)(b) obligations are exempted. Art. 53(1)(c) copyright policy and Art. 53(1)(d) training data summary still apply."
+                },
+                "gap_type": {
+                 "enum": "GapType.PROCESS"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_open_source_gpai"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART53-EXC-2"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Model is not open-source GPAI — Art. 53(2) exception does not apply. All Art. 53(1) obligations are in force."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART53-EXC-2"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "c": "Cannot determine whether the open-source GPAI exception (Art. 53(2)) applies. Requires assessment of licence type, parameter/weight public availability, and systemic risk status."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART53-OBL-3"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Authority cooperation requires human review. Art. 53(3) requires GPAI model providers to cooperate with the Commission and national competent authorities. This is an organizational process requirement that cannot be verified from source code."
+        },
+        "remediation": {
+         "c": "Establish a contact point and procedures for cooperation with the AI Office and national competent authorities. Document the liaison process and responsible personnel."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_technical_documentation"
+       },
+       {
+        "var": "has_technical_documentation"
+       }
+      ],
+      [
+       {
+        "c": "has_downstream_documentation"
+       },
+       {
+        "var": "has_downstream_documentation"
+       }
+      ],
+      [
+       {
+        "c": "has_copyright_policy"
+       },
+       {
+        "var": "has_copyright_policy"
+       }
+      ],
+      [
+       {
+        "c": "has_training_data_summary"
+       },
+       {
+        "var": "has_training_data_summary"
+       }
+      ],
+      [
+       {
+        "c": "training_data_summary_public"
+       },
+       {
+        "var": "training_data_summary_public"
+       }
+      ],
+      [
+       {
+        "c": "is_open_source_gpai"
+       },
+       {
+        "var": "is_open_source_gpai"
+       }
+      ],
+      [
+       {
+        "c": "has_systemic_risk"
+       },
+       {
+        "var": "has_systemic_risk"
+       }
+      ],
+      [
+       {
+        "c": "open_source_exception_applies"
+       },
+       {
+        "var": "open_source_exception_applies"
+       }
+      ],
+      [
+       {
+        "c": "note"
+       },
+       {
+        "c": "Art. 53 sets core obligations for GPAI model providers. Open-source GPAI models without systemic risk are exempt from technical documentation (1)(a) and downstream documentation (1)(b), but must still comply with copyright policy (1)(c) and training data summary (1)(d)."
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "has_technical_documentation"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": false
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "not": {
+          "get": [
+           {
+            "var": "details"
+           },
+           {
+            "c": "open_source_exception_applies"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 53(1)(a)"
+            },
+            "action": {
+             "c": "Create technical documentation per Annex XI"
+            },
+            "details": {
+             "c": "Art. 53(1)(a) requires comprehensive technical documentation including: model description, training process, testing process, evaluation results, and all Annex XI minimum elements. Create a model card or technical report covering these areas."
+            },
+            "effort": {
+             "c": "8-16 hours (depending on model complexity)"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "has_downstream_documentation"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": false
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "not": {
+          "get": [
+           {
+            "var": "details"
+           },
+           {
+            "c": "open_source_exception_applies"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 53(1)(b)"
+            },
+            "action": {
+             "c": "Create downstream provider documentation per Annex XII"
+            },
+            "details": {
+             "c": "Art. 53(1)(b) requires documentation for downstream AI system providers to understand capabilities and limitations. Create API documentation, integration guides, and capability/ limitation descriptions per Annex XII elements."
+            },
+            "effort": {
+             "c": "4-8 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_copyright_policy"
+          }
+         ]
+        },
+        [
+         [
+          "is not",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 53(1)(c)"
+            },
+            "action": {
+             "c": "Establish copyright compliance policy"
+            },
+            "details": {
+             "c": "Art. 53(1)(c) requires a copyright compliance policy covering Union copyright law, including identification and compliance with reservation of rights (opt-out) per Directive 2019/790 Art. 4(3). Document the policy and implement opt-out mechanisms."
+            },
+            "effort": {
+             "c": "4-8 hours (legal review recommended)"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_training_data_summary"
+          }
+         ]
+        },
+        [
+         [
+          "is not",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 53(1)(d)"
+            },
+            "action": {
+             "c": "Create and publish training data summary"
+            },
+            "details": {
+             "c": "Art. 53(1)(d) requires a sufficiently detailed, publicly available summary of training content per the AI Office template. Document data sources, types, volumes, and any notable characteristics."
+            },
+            "effort": {
+             "c": "4-8 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 53(3)"
+        },
+        "action": {
+         "c": "Establish authority cooperation procedures"
+        },
+        "details": {
+         "c": "Art. 53(3) requires cooperation with the Commission and national competent authorities. Designate a contact point and document liaison procedures."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 53
+       },
+       "article_title": {
+        "c": "Obligations for Providers of General-Purpose AI Models"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "GPAI provider obligations require documentation quality assessment that exceeds automated scanning capabilities. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 53
+       },
+       "article_title": {
+        "c": "Obligations for Providers of General-Purpose AI Models"
+       },
+       "one_sentence": {
+        "c": "Article 53 requires GPAI model providers to maintain technical documentation, provide downstream documentation, have a copyright policy, and publish a training data summary."
+       },
+       "official_summary": {
+        "c": "Art. 53 establishes four core obligations for providers of general-purpose AI models: (a) draw up and maintain technical documentation per Annex XI; (b) provide documentation to downstream AI system providers per Annex XII; (c) put in place a copyright compliance policy including reservation of rights (opt-out) per Directive 2019/790; (d) make publicly available a sufficiently detailed training data summary per the AI Office template. Art. 53(2) exempts open-source GPAI models (without systemic risk) from obligations (a) and (b). Art. 53(3) requires cooperation with the Commission and national authorities."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 3(63)": "Definition of general-purpose AI model",
+         "Art. 51": "Classification of GPAI models with systemic risk",
+         "Art. 53(2)": "Open-source exception (exempts 1(a) and 1(b))",
+         "Art. 55": "Additional obligations for systemic risk GPAI models",
+         "Art. 56": "Codes of practice for GPAI obligations",
+         "Annex XI": "Technical documentation requirements for GPAI models",
+         "Annex XII": "Information for downstream providers of GPAI models",
+         "Directive 2019/790": "Copyright in the Digital Single Market (Art. 4(3) reservation of rights)"
+        }
+       },
+       "recital": {
+        "c": "Recital 107: General-purpose AI models, in particular large generative AI models, capable of generating text, images, and other content, present unique innovation opportunities but also challenges to artists, authors, and other creators and the way their creative content is created, distributed, used, and consumed."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of technical documentation (model cards, Annex XI elements)",
+          "Detection of downstream provider documentation (API docs, Annex XII elements)",
+          "Detection of copyright policy documentation",
+          "Detection of training data summaries (data cards, data sheets)",
+          "Detection of open-source licence and model weight availability"
+         ],
+         "requires_human_judgment": [
+          "Whether documentation meets Annex XI/XII minimum requirements",
+          "Whether copyright policy is adequate and actually implemented",
+          "Whether training data summary is 'sufficiently detailed'",
+          "Whether open-source exception criteria are fully met",
+          "Authority cooperation process verification"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 provides: (1) technical documentation existence check per Annex XI elements, (2) downstream documentation check per Annex XII elements, (3) copyright policy detection, (4) training data summary public availability check, (5) open-source exception assessment. Note: content quality assessment of documentation always requires human judgment."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 53
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 53
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

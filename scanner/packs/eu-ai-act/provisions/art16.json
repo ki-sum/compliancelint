@@ -1,0 +1,1388 @@
+{
+ "key": "art16",
+ "number": 16,
+ "title": "Obligations of providers of high-risk AI systems",
+ "slug": "art16-provider-obligations",
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "pre": [
+   {
+    "let": "risk",
+    "value": {
+     "method": [
+      {
+       "method": [
+        {
+         "or": [
+          {
+           "attr": [
+            {
+             "var": "ctx"
+            },
+            "risk_classification"
+           ]
+          },
+          {
+           "c": ""
+          }
+         ]
+        },
+        "lower",
+        []
+       ]
+      },
+      "strip",
+      []
+     ]
+    }
+   },
+   {
+    "let": "conf",
+    "value": {
+     "method": [
+      {
+       "method": [
+        {
+         "or": [
+          {
+           "attr": [
+            {
+             "var": "ctx"
+            },
+            "risk_classification_confidence"
+           ]
+          },
+          {
+           "c": ""
+          }
+         ]
+        },
+        "lower",
+        []
+       ]
+      },
+      "strip",
+      []
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "var": "risk"
+          },
+          [
+           [
+            "in",
+            {
+             "self_const": "_NOT_HIGH_RISK_VALUES"
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "var": "conf"
+          },
+          [
+           [
+            "in",
+            {
+             "tuple": [
+              {
+               "c": "high"
+              },
+              {
+               "c": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "return": {
+         "self": [
+          "_not_applicable_result",
+          [
+           {
+            "var": "project_path"
+           },
+           {
+            "or": [
+             {
+              "attr": [
+               {
+                "var": "ctx"
+               },
+               "primary_language"
+              ]
+             },
+             {
+              "c": "unknown"
+             }
+            ]
+           },
+           {
+            "c": "ART16"
+           }
+          ],
+          {
+           "legal_basis": {
+            "c": "Art. 6"
+           },
+           "reason": {
+            "f": [
+             "Art. 16 obligations apply only to providers of high-risk AI systems (as classified under Art. 6). This system has been classified as '",
+             {
+              "v": {
+               "attr": [
+                {
+                 "var": "ctx"
+                },
+                "risk_classification"
+               ]
+              },
+              "conv": null,
+              "spec": null
+             },
+             "' with ",
+             {
+              "v": {
+               "var": "conf"
+              },
+              "conv": null,
+              "spec": null
+             },
+             " confidence."
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art16"
+     }
+    }
+   },
+   {
+    "let": "has_section_2_compliance",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_section_2_compliance"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_provider_identification",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_provider_identification"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_qms",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_qms"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_documentation_kept",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_documentation_kept"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_log_retention",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_log_retention"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_conformity_assessment",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_conformity_assessment"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_eu_declaration",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_eu_declaration"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_ce_marking",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_ce_marking"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_registration",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_registration"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_corrective_actions_process",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_corrective_actions_process"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_conformity_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_conformity_evidence"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_accessibility_compliance",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_accessibility_compliance"
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART16-OBL-1a"
+       },
+       "answer": {
+        "var": "has_section_2_compliance"
+       },
+       "true_description": {
+        "c": "Section 2 requirements (Art. 8-15) appear to be addressed. Verify full compliance via individual article scans for Art. 9-15."
+       },
+       "false_description": {
+        "c": "Section 2 requirements (Art. 8-15) are not fully met. Art. 16(a) requires compliance with risk management, data governance, technical documentation, record-keeping, transparency, human oversight, and accuracy/robustness requirements."
+       },
+       "none_description": {
+        "c": "AI could not determine overall Section 2 compliance. Run individual article scans (Art. 9-15) for detailed assessment."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART16-OBL-1b"
+       },
+       "answer": {
+        "var": "has_provider_identification"
+       },
+       "true_description": {
+        "c": "Provider identification found on the system, packaging, or documentation. Verify it includes name, registered trade name or trade mark, and contact address."
+       },
+       "false_description": {
+        "c": "No provider identification found. Art. 16(b) requires the provider's name, registered trade name or trade mark, and contact address on the system, its packaging, or accompanying documentation."
+       },
+       "none_description": {
+        "c": "AI could not determine whether provider identification is present. Check README, package metadata, or product documentation for provider details."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART16-OBL-1c"
+       },
+       "answer": {
+        "var": "has_qms"
+       },
+       "true_description": {
+        "c": "Quality management system documentation found. Verify it complies with Art. 17 requirements."
+       },
+       "false_description": {
+        "c": "No quality management system found. Art. 16(c) requires a QMS compliant with Art. 17."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a quality management system is in place. Review project documentation for QMS policies and procedures."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART16-OBL-1d"
+       },
+       "answer": {
+        "var": "has_documentation_kept"
+       },
+       "true_description": {
+        "c": "Technical documentation found. Verify it meets Art. 18 documentation requirements."
+       },
+       "false_description": {
+        "c": "No technical documentation found as required by Art. 18. Art. 16(d) requires keeping the documentation referred to in Art. 18."
+       },
+       "none_description": {
+        "c": "AI could not determine whether Art. 18 documentation is maintained."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART16-OBL-1e"
+       },
+       "answer": {
+        "var": "has_log_retention"
+       },
+       "true_description": {
+        "c": "Log retention mechanism found. Verify automatically generated logs are kept per Art. 19 requirements."
+       },
+       "false_description": {
+        "c": "No log retention mechanism found. Art. 16(e) requires keeping automatically generated logs as referred to in Art. 19, when under the provider's control."
+       },
+       "none_description": {
+        "c": "AI could not determine whether logs are retained. Check for log storage, archival, or retention configuration."
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART16-OBL-1f"
+       },
+       "answer": {
+        "var": "has_conformity_assessment"
+       },
+       "true_description": {
+        "c": "Conformity assessment evidence found. Verify it follows the procedure in Art. 43 and was completed prior to market placement."
+       },
+       "false_description": {
+        "c": "No conformity assessment evidence found. Art. 16(f) requires the system to undergo the relevant conformity assessment per Art. 43 prior to being placed on the market or put into service."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a conformity assessment has been completed."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART16-OBL-1g"
+       },
+       "answer": {
+        "var": "has_eu_declaration"
+       },
+       "true_description": {
+        "c": "EU declaration of conformity found. Verify it complies with Art. 47 requirements."
+       },
+       "false_description": {
+        "c": "No EU declaration of conformity found. Art. 16(g) requires drawing up an EU declaration of conformity in accordance with Art. 47."
+       },
+       "none_description": {
+        "c": "AI could not determine whether an EU declaration of conformity exists."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART16-OBL-1h"
+       },
+       "answer": {
+        "var": "has_ce_marking"
+       },
+       "true_description": {
+        "c": "CE marking reference found. Verify it is affixed to the system, packaging, or documentation per Art. 48 requirements."
+       },
+       "false_description": {
+        "c": "No CE marking found. Art. 16(h) requires affixing the CE marking to the system or its packaging or documentation per Art. 48."
+       },
+       "none_description": {
+        "c": "AI could not determine whether CE marking is present. This typically requires physical or product-level verification."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART16-OBL-1i"
+       },
+       "answer": {
+        "var": "has_registration"
+       },
+       "true_description": {
+        "c": "EU database registration evidence found. Verify registration is complete per Art. 49(1)."
+       },
+       "false_description": {
+        "c": "No EU database registration evidence found. Art. 16(i) requires compliance with Art. 49(1) registration obligations."
+       },
+       "none_description": {
+        "c": "AI could not determine whether EU database registration is completed."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART16-OBL-1j"
+       },
+       "answer": {
+        "var": "has_corrective_actions_process"
+       },
+       "true_description": {
+        "c": "Corrective action procedures found. Verify they meet Art. 20 requirements for corrective actions and information provision."
+       },
+       "false_description": {
+        "c": "No corrective action procedures found. Art. 16(j) requires taking necessary corrective actions and providing information as required in Art. 20."
+       },
+       "none_description": {
+        "c": "AI could not determine whether corrective action procedures exist."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART16-OBL-1k"
+       },
+       "answer": {
+        "var": "has_conformity_evidence"
+       },
+       "true_description": {
+        "c": "Compliance evidence documentation found. Verify it is sufficient to demonstrate Section 2 conformity upon request by a national competent authority."
+       },
+       "false_description": {
+        "c": "No compliance evidence documentation found. Art. 16(k) requires the ability to demonstrate conformity with Section 2 requirements upon a reasoned request of a national competent authority."
+       },
+       "none_description": {
+        "c": "AI could not determine whether conformity evidence is available. Review audit-ready materials and conformity assessment records."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART16-OBL-1l"
+       },
+       "answer": {
+        "var": "has_accessibility_compliance"
+       },
+       "true_description": {
+        "c": "Accessibility compliance evidence found. Verify it meets Directives (EU) 2016/2102 and (EU) 2019/882."
+       },
+       "false_description": {
+        "c": "No accessibility compliance evidence found. Art. 16(l) requires compliance with accessibility requirements in Directives (EU) 2016/2102 and (EU) 2019/882."
+       },
+       "none_description": {
+        "c": "AI could not determine whether accessibility requirements are met. Check for WCAG compliance, accessibility testing, or accessibility documentation."
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_section_2_compliance"
+       },
+       {
+        "var": "has_section_2_compliance"
+       }
+      ],
+      [
+       {
+        "c": "has_provider_identification"
+       },
+       {
+        "var": "has_provider_identification"
+       }
+      ],
+      [
+       {
+        "c": "has_qms"
+       },
+       {
+        "var": "has_qms"
+       }
+      ],
+      [
+       {
+        "c": "has_documentation_kept"
+       },
+       {
+        "var": "has_documentation_kept"
+       }
+      ],
+      [
+       {
+        "c": "has_log_retention"
+       },
+       {
+        "var": "has_log_retention"
+       }
+      ],
+      [
+       {
+        "c": "has_conformity_assessment"
+       },
+       {
+        "var": "has_conformity_assessment"
+       }
+      ],
+      [
+       {
+        "c": "has_eu_declaration"
+       },
+       {
+        "var": "has_eu_declaration"
+       }
+      ],
+      [
+       {
+        "c": "has_ce_marking"
+       },
+       {
+        "var": "has_ce_marking"
+       }
+      ],
+      [
+       {
+        "c": "has_registration"
+       },
+       {
+        "var": "has_registration"
+       }
+      ],
+      [
+       {
+        "c": "has_corrective_actions_process"
+       },
+       {
+        "var": "has_corrective_actions_process"
+       }
+      ],
+      [
+       {
+        "c": "has_conformity_evidence"
+       },
+       {
+        "var": "has_conformity_evidence"
+       }
+      ],
+      [
+       {
+        "c": "has_accessibility_compliance"
+       },
+       {
+        "var": "has_accessibility_compliance"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_section_2_compliance"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 16(a)"
+            },
+            "action": {
+             "c": "Address Section 2 (Art. 8-15) compliance gaps"
+            },
+            "details": {
+             "c": "Art. 16(a) requires compliance with all Section 2 requirements. Run individual article scans (Art. 9-15) to identify specific gaps and remediate each non-compliant area."
+            },
+            "effort": {
+             "c": "Variable (depends on gaps)"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_provider_identification"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 16(b)"
+            },
+            "action": {
+             "c": "Add provider identification to system documentation"
+            },
+            "details": {
+             "c": "Art. 16(b) requires the provider's name, registered trade name or trade mark, and contact address on the system, packaging, or documentation. Add these details to README, package metadata, or product documentation."
+            },
+            "effort": {
+             "c": "1 hour"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_qms"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 16(c)"
+            },
+            "action": {
+             "c": "Establish a quality management system per Art. 17"
+            },
+            "details": {
+             "c": "Art. 16(c) requires a QMS compliant with Art. 17. Create a quality manual covering all 13 aspects listed in Art. 17(1)(a)-(m)."
+            },
+            "effort": {
+             "c": "16-40 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_log_retention"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 16(e)"
+            },
+            "action": {
+             "c": "Configure log retention per Art. 19"
+            },
+            "details": {
+             "c": "Art. 16(e) requires keeping automatically generated logs when under provider control. Configure log retention for 184 days (at least six months) to meet Art. 19(1)."
+            },
+            "effort": {
+             "c": "2-4 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_conformity_assessment"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 16(f)"
+            },
+            "action": {
+             "c": "Complete conformity assessment per Art. 43"
+            },
+            "details": {
+             "c": "Art. 16(f) requires a conformity assessment per Art. 43 before market placement. Determine which procedure applies (internal control or third-party assessment) and complete it."
+            },
+            "effort": {
+             "c": "8-40 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_eu_declaration"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 16(g)"
+            },
+            "action": {
+             "c": "Draw up EU declaration of conformity per Art. 47"
+            },
+            "details": {
+             "c": "Art. 16(g) requires an EU declaration of conformity per Art. 47. Prepare the declaration covering all Annex V content requirements."
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_registration"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 16(i)"
+            },
+            "action": {
+             "c": "Register in EU database per Art. 49"
+            },
+            "details": {
+             "c": "Art. 16(i) requires registration in the EU database per Art. 49(1). Complete registration before placing the system on the market."
+            },
+            "effort": {
+             "c": "2-4 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 16(h)"
+        },
+        "action": {
+         "c": "Verify CE marking is properly affixed"
+        },
+        "details": {
+         "c": "Art. 16(h) requires CE marking on the system, packaging, or documentation per Art. 48. This typically requires physical or product-level verification."
+        },
+        "effort": {
+         "c": "1-2 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 16(l)"
+        },
+        "action": {
+         "c": "Verify accessibility compliance"
+        },
+        "details": {
+         "c": "Art. 16(l) requires compliance with Directives (EU) 2016/2102 (public sector accessibility) and (EU) 2019/882 (European Accessibility Act). Conduct accessibility testing or audit as appropriate."
+        },
+        "effort": {
+         "c": "4-16 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 16
+       },
+       "article_title": {
+        "c": "Obligations of providers of high-risk AI systems"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 16 is an umbrella article. Many obligations cross-reference other articles. Run individual article scans for detailed assessment of each requirement."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 16
+       },
+       "article_title": {
+        "c": "Obligations of providers of high-risk AI systems"
+       },
+       "one_sentence": {
+        "c": "Providers of high-risk AI systems must ensure compliance with 12 specific obligations covering technical requirements, documentation, conformity assessment, and post-market responsibilities."
+       },
+       "official_summary": {
+        "c": "Art. 16 is the umbrella obligation article for providers of high-risk AI systems. It requires providers to: (a) ensure Section 2 compliance (Art. 8-15), (b) identify themselves on the system, (c) maintain a QMS (Art. 17), (d) keep documentation (Art. 18), (e) retain logs (Art. 19), (f) complete conformity assessment (Art. 43), (g) draw up EU declaration (Art. 47), (h) affix CE marking (Art. 48), (i) register in EU database (Art. 49), (j) take corrective actions (Art. 20), (k) demonstrate conformity on request, and (l) comply with accessibility requirements."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 8-15": "Section 2 technical requirements for high-risk AI",
+         "Art. 17": "Quality management system",
+         "Art. 18": "Documentation obligations",
+         "Art. 19": "Log retention",
+         "Art. 20": "Corrective actions",
+         "Art. 43": "Conformity assessment procedures",
+         "Art. 47": "EU declaration of conformity",
+         "Art. 48": "CE marking",
+         "Art. 49": "EU database registration"
+        }
+       },
+       "recital": {
+        "c": "Recital 73: To ensure legal certainty, it is necessary to clarify that provider obligations under this Regulation are specific obligations that complement and do not replace obligations under other Union law."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [
+          "Section 2 compliance aggregation (cross-reference scan results)",
+          "Log retention mechanism detection"
+         ],
+         "partially_automatable": [
+          "Provider identification in documentation",
+          "QMS documentation detection",
+          "Technical documentation presence",
+          "Conformity assessment records",
+          "EU declaration presence",
+          "Registration evidence",
+          "Corrective action procedures",
+          "Accessibility compliance evidence"
+         ],
+         "requires_human_judgment": [
+          "CE marking physical verification",
+          "Conformity demonstration adequacy",
+          "Accessibility compliance completeness"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) all Section 2 articles passing scan, (2) provider identification in documentation, (3) QMS per Art. 17, (4) technical documentation per Art. 18, (5) log retention per Art. 19, (6) conformity assessment per Art. 43, (7) EU declaration per Art. 47, (8) CE marking per Art. 48, (9) EU database registration per Art. 49, (10) corrective action process per Art. 20, (11) audit-ready evidence, (12) accessibility compliance. Based on: ISO/IEC 42001:2023."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 16
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 16
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
