@@ -32,13 +32,15 @@ def _art5_evidence_pairs(art05_module):
 
 
 def _module_read_keys() -> list[tuple[str, str]]:
-    """Every literal key a module reads via `answers.get("...")`, per article."""
+    """Every literal key a module reads via `answers.get("...")` or `self._shared_answer(ctx, "...")`, per article."""
     pairs = []
     for path in sorted(glob.glob(os.path.join(SCANNER_ROOT, "modules", "art*", "module.py"))):
         art = "art" + str(int(re.search(r"art(\d+)", os.path.basename(os.path.dirname(path))).group(1)))
         with open(path, encoding="utf-8") as f:
             src = f.read()
-        for key in sorted(set(re.findall(r'answers\.get\(\s*"([a-z0-9_]+)"', src))):
+        keys = set(re.findall(r'answers\.get\(\s*"([a-z0-9_]+)"', src))
+        keys |= set(re.findall(r'_shared_answer\(\s*ctx,\s*"([a-z0-9_]+)"', src))
+        for key in sorted(keys):
             pairs.append((art, key))
     return pairs
 

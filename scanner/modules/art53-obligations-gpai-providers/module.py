@@ -100,7 +100,7 @@ class Art53Module(BaseArticleModule):
         has_training_data_summary = answers.get("has_training_data_summary")
         training_data_summary_public = answers.get("training_data_summary_public")
         training_data_evidence = answers.get("training_data_evidence", [])
-        is_open_source_gpai = answers.get("is_open_source_gpai")
+        is_open_source_gpai = self._shared_answer(ctx, "is_open_source_gpai")  # also asked in art54 (core/answers)
         has_systemic_risk = answers.get("has_systemic_risk")
 
         # Determine if open-source exception applies (Art. 53(2)):

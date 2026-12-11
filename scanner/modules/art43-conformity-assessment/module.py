@@ -93,12 +93,8 @@ class Art43Module(BaseArticleModule):
         has_internal_control_assessment = answers.get("has_internal_control_assessment")
         has_change_management_procedures = answers.get("has_change_management_procedures")
         # is_annex_i_product is answered under art8 / art11 (wizard: isAnnexIProduct); read it the
-        # way the obligation engine resolves context_skip_field — all articles flattened, last wins.
-        flat: dict = {}
-        for article_answers in (ctx.compliance_answers or {}).values() if ctx else ():
-            if isinstance(article_answers, dict):
-                flat.update(article_answers)
-        is_annex_i_product = flat.get("is_annex_i_product")
+        # way the obligation engine resolves context_skip_field (core/answers).
+        is_annex_i_product = self._shared_answer(ctx, "is_annex_i_product")
 
         if is_annex_i_product is True:
             # ── ART43-OBL-1 / OBL-2: Annex I products take the sectoral route ──

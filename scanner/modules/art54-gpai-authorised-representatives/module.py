@@ -89,7 +89,7 @@ class Art54Module(BaseArticleModule):
         representative_evidence = answers.get("representative_evidence", [])
         has_written_mandate = answers.get("has_written_mandate")
         mandate_evidence = answers.get("mandate_evidence", [])
-        is_open_source_gpai = answers.get("is_open_source_gpai")
+        is_open_source_gpai = self._shared_answer(ctx, "is_open_source_gpai")  # also asked in art53 (core/answers)
         has_systemic_risk = answers.get("has_systemic_risk")
 
         # Determine if open-source exception applies (Art. 54(6)):

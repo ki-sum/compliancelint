@@ -24,6 +24,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 
+from core.answers import resolve_answers
 from core.protocol import (
     Finding, ComplianceLevel, Confidence, ActionItem, GapType,
     ProjectIndex, SOURCE_EXTS, CONFIG_EXTS, DOC_EXTS,
@@ -441,12 +442,8 @@ class ObligationEngine:
         """
         gaps = self.coverage_gaps(existing_findings)
         findings = []
-        answers_flat = {}
-        if compliance_answers:
-            # Flatten all article answers into one dict for field lookup
-            for key, val in compliance_answers.items():
-                if isinstance(val, dict):
-                    answers_flat.update(val)
+        # All sections in one dict for field lookup, independent of key order (core/answers, engine Q-065)
+        answers_flat = resolve_answers(compliance_answers).flat
 
         # Types that never generate findings — even with scope_limitation.
         # Permissions and empowerments are rights, not obligations.

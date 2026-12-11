@@ -77,7 +77,7 @@ class Art24Module(BaseArticleModule):
 
         answers = ctx.get_article_answers("art24")
 
-        is_distributor = answers.get("is_distributor")
+        is_distributor = self._shared_answer(ctx, "is_distributor")  # also asked in _scope (core/answers)
         has_pre_market_verification = answers.get("has_pre_market_verification")
         has_conformity_review = answers.get("has_conformity_review")
         has_authority_documentation = answers.get("has_authority_documentation")

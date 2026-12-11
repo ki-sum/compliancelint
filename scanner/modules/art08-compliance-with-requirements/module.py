@@ -66,7 +66,7 @@ class Art08Module(BaseArticleModule):
 
         has_section_2_compliance = answers.get("has_section_2_compliance")
         section_2_evidence = answers.get("section_2_evidence") or []
-        is_annex_i_product = answers.get("is_annex_i_product")
+        is_annex_i_product = self._shared_answer(ctx, "is_annex_i_product")  # also asked in art11 (core/answers)
         has_annex_i_compliance = answers.get("has_annex_i_compliance")
 
         # ── ART08-OBL-1: Section 2 compliance (Art. 9-15) ──

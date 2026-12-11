@@ -18,6 +18,8 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Protocol, Optional, runtime_checkable
 
+from core.answers import describe_conflicts, resolve_answers
+
 
 # ── Shared Enums ──
 
@@ -1296,6 +1298,23 @@ class BaseArticleModule:
                 is_informational=True,
             ))
 
+        # Engine Q-065 (2026-12-11): sections that disagree on a shared fact are not settled silently.
+        conflicts = resolve_answers(ctx.compliance_answers).conflicts
+        if conflicts:
+            warnings.append(Finding(
+                obligation_id="META-WARN-3",
+                file_path="project-wide",
+                line_number=None,
+                level=ComplianceLevel.UNABLE_TO_DETERMINE,
+                confidence=Confidence.LOW,
+                description=(
+                    f"⚠️ The answers disagree: {describe_conflicts(conflicts)}. The _scope answer is used where "
+                    "there is one; otherwise the fact counts as unanswered."
+                ),
+                remediation="Give the same answer in each section of compliance_answers that asks it.",
+                is_informational=True,
+            ))
+
         return warnings
 
     def _build_index(self, project_path: str) -> ProjectIndex:
@@ -1498,12 +1517,14 @@ class BaseArticleModule:
 
     @staticmethod
     def _answers_flat(ctx) -> dict:
-        """Every article's answers in one dict (last wins) — how the obligation engine reads context fields."""
-        flat: dict = {}
-        for article_answers in ((ctx.compliance_answers or {}).values() if ctx else ()):
-            if isinstance(article_answers, dict):
-                flat.update(article_answers)
-        return flat
+        """Every section's answers in one dict, resolved as the obligation engine reads context fields
+        (core/answers.resolve_answers: no key-order dependence, a null never overrides a definite answer)."""
+        return resolve_answers(ctx.compliance_answers if ctx else None).flat
+
+    @classmethod
+    def _shared_answer(cls, ctx, name: str):
+        """A fact asked in several sections (core/answers.SHARED_ANSWER_FIELDS), resolved the same way everywhere."""
+        return cls._answers_flat(ctx).get(name)
 
     @staticmethod
     def _set_not_applicable(findings: list, obligation_ids, reason: str) -> list:

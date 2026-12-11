@@ -68,6 +68,13 @@ This project adheres to [Semantic Versioning](https://semver.org/).
   skipped without a word and `cl_get_ai_observation` always answered "run cl_sync first". Both now use the id
   `cl_sync` sends: `project_id` of `.compliancelintrc` (written by `npx compliancelint init`), else
   `.compliancelint/local/project.json`. Without one, `cl_get_ai_observation` says to run `npx compliancelint init`.
+- The same answers give the same result whatever the order of the sections in `compliance_answers`. Answers read
+  across sections were merged with the last section winning, and an unanswered (null) field could replace a definite
+  answer: with `_scope.is_distributor` false and `art24.is_distributor` true, Art. 24(2) to (4) came out not applicable
+  or unable to determine depending on the key order. Now a null never replaces an answer, the `_scope` answer (the
+  Profiling Wizard's when the dashboard is connected) wins over an article section, and article sections that
+  disagree count as unanswered. Concerns `is_importer`, `is_distributor`, `is_annex_i_product` and
+  `is_open_source_gpai`. A disagreement is reported in the scan (META-WARN-3) instead of being settled silently.
 
 ### Added
 - Every scan result and action plan starts with `results_basis`: "These results map the answers given by your own AI

@@ -78,7 +78,7 @@ class Art23Module(BaseArticleModule):
 
         answers = ctx.get_article_answers("art23")
 
-        is_importer = answers.get("is_importer")
+        is_importer = self._shared_answer(ctx, "is_importer")  # also asked in _scope (core/answers)
         has_pre_market_verification = answers.get("has_pre_market_verification")
         has_conformity_review = answers.get("has_conformity_review")
         has_importer_identification = answers.get("has_importer_identification")
