@@ -463,17 +463,65 @@ _DASHBOARD_SETTINGS_UNAVAILABLE = (
 )
 
 
-def _apply_saas_scan_settings(ctx, config, project_path: str, tool: str) -> str:
+def _pack_refusal(regulation: str) -> dict | None:
+    """None when the tools serve this regulation pack; otherwise the error to return. The pack must be installed
+    (core/packs.py); the tools scan, explain and plan only the default pack (the EU AI Act) so far."""
+    from core.packs import DEFAULT_PACK, installed_packs
+    installed = installed_packs()
+    if regulation not in installed:
+        return {
+            "error": f"Regulation '{regulation}' is not installed.",
+            "fix": f"Use one of the installed regulations: {', '.join(installed)}.",
+            "details": f"Installed regulation packs: {installed}.",
+        }
+    if regulation != DEFAULT_PACK:
+        return {
+            "error": f"Regulation '{regulation}' is installed, but the tools serve only '{DEFAULT_PACK}' so far.",
+            "fix": f"Use regulation='{DEFAULT_PACK}'.",
+            "details": f"Installed regulation packs: {installed}.",
+        }
+    return None
+
+
+def _not_entitled(regulation: str, entitled: list) -> dict:
+    """The answer for a regulation outside the account's plan (scan settings `entitled_packs`, engine D-033). The
+    dashboard enforces it too; this check only tells the user early."""
+    return {
+        "error": f"Regulation '{regulation}' is not in your plan.",
+        "fix": "Choose a plan that includes this regulation on the dashboard, or scan a regulation your plan covers.",
+        "details": f"Your plan covers: {sorted(entitled)}.",
+        "not_in_plan": regulation,
+    }
+
+
+def _entitled(saas_settings, regulation: str) -> bool:
+    """D-033: scan settings without `entitled_packs` cover the EU AI Act only; with it, the listed packs."""
+    from core.packs import DEFAULT_PACK
+    entitled = (saas_settings or {}).get("entitled_packs") if isinstance(saas_settings, dict) else None
+    if not isinstance(entitled, list):
+        return regulation == DEFAULT_PACK
+    return regulation in entitled
+
+
+def _apply_saas_scan_settings(ctx, config, project_path: str, tool: str, regulation: str = "eu-ai-act",
+                              entitled_out: list | None = None) -> str:
     """Dashboard settings (roles / risk / applicability / wizard answers) onto the scan context when connected —
     cl_scan_all and, since acceptance run E (2026-10-08), cl_scan, which ignored them.
 
-    Returns "applied", "unavailable" (connected, but the settings could not be fetched) or "not_connected"."""
+    Returns "applied", "unavailable" (connected, but the settings could not be fetched), "not_connected", or
+    "not_entitled" (the settings' `entitled_packs` do not include the regulation; nothing is applied; the listed
+    packs are added to `entitled_out`)."""
     if not config.saas_api_key:
         return "not_connected"
     saas_settings = _fetch_saas_scan_settings(config, project_path)
     if not saas_settings:
         logger.warning("%s — dashboard settings unavailable; scanning without them", tool)
         return "unavailable"
+    if not _entitled(saas_settings, regulation):
+        logger.warning("%s — %s is not in the plan (entitled_packs)", tool, regulation)
+        if entitled_out is not None:
+            entitled_out.extend(saas_settings.get("entitled_packs") or [])
+        return "not_entitled"
     scope = ctx.compliance_answers.get("_scope", {})
     _apply_saas_settings_to_scope(scope, saas_settings)
     ctx.compliance_answers["_scope"] = scope
@@ -1268,12 +1316,9 @@ def cl_scan(
             You MUST fill this with your exact model name and version — it is recorded in the
             compliance report for audit traceability. Do NOT abbreviate.
     """
-    if regulation != "eu-ai-act":
-        return json.dumps({
-            "error": f"Regulation '{regulation}' is not yet supported.",
-            "fix": "Use regulation='eu-ai-act'.",
-            "details": f"Supported: ['eu-ai-act']. Additional regulations are on the roadmap.",
-        })
+    refusal = _pack_refusal(regulation)
+    if refusal:
+        return json.dumps({"error": refusal.pop("error"), **refusal})
 
     # Parse project context
     ctx = None
@@ -1284,7 +1329,11 @@ def cl_scan(
             return dump_error(f"Invalid project_context JSON: {e}")
 
         # Dashboard settings, as cl_scan_all (acceptance run E, 2026-10-08: single-article scans ignored them).
-        _apply_saas_scan_settings(ctx, ProjectConfig.load(project_path), project_path, "cl_scan")
+        entitled: list = []
+        if _apply_saas_scan_settings(ctx, ProjectConfig.load(project_path), project_path, "cl_scan", regulation,
+                                     entitled) == "not_entitled":
+            refusal = _not_entitled(regulation, entitled)
+            return json.dumps({"error": refusal.pop("error"), **refusal})
 
         # ── Validation Gate for per-article scan ──
         from core.validation_gate import run_gate
@@ -1629,12 +1678,9 @@ def cl_explain(
         limit: Mode 2 only — atoms per response (default 10, max 20).
         offset: Mode 2 only — starting atom index (0-based).
     """
-    if regulation != "eu-ai-act":
-        return dump_error(
-            f"Regulation '{regulation}' is not yet supported.",
-            fix="Use regulation='eu-ai-act'.",
-            details="Supported: ['eu-ai-act']. Additional regulations are on the roadmap.",
-        )
+    refusal = _pack_refusal(regulation)
+    if refusal:
+        return dump_error(refusal.pop("error"), **refusal)
 
     # Mode 2 — per-obligation deep dive. Takes priority when both
     # obligation_id and article are provided (obligation_id is more
@@ -1884,14 +1930,9 @@ def cl_scan_all(project_path: str, project_context: str = "", ai_provider: str =
     import concurrent.futures
 
     _ARTICLE_TIMEOUT_SECS = 30   # max seconds per article before giving up
-    _SUPPORTED_REGULATIONS = {"eu-ai-act"}
-
-    if regulation not in _SUPPORTED_REGULATIONS:
-        return json.dumps({
-            "error": f"Regulation '{regulation}' is not yet supported.",
-            "fix": "Use regulation='eu-ai-act'.",
-            "details": f"Supported: {sorted(_SUPPORTED_REGULATIONS)}. Additional regulations are on the roadmap.",
-        })
+    refusal = _pack_refusal(regulation)
+    if refusal:
+        return json.dumps({"error": refusal.pop("error"), **refusal})
 
     if not os.path.isdir(project_path):
         return dump_error(f"Directory not found: {project_path}")
@@ -1925,7 +1966,11 @@ def cl_scan_all(project_path: str, project_context: str = "", ai_provider: str =
 
     # ── SaaS Source of Truth: fetch role/risk settings if connected ──
     config = ProjectConfig.load(project_path)
-    dashboard_settings = _apply_saas_scan_settings(ctx, config, project_path, "cl_scan_all")
+    entitled: list = []
+    dashboard_settings = _apply_saas_scan_settings(ctx, config, project_path, "cl_scan_all", regulation, entitled)
+    if dashboard_settings == "not_entitled":
+        refusal = _not_entitled(regulation, entitled)
+        return json.dumps({"error": refusal.pop("error"), **refusal})
 
     # ── Validation Gate: coerce + validate compliance_answers ──
     from core.validation_gate import run_gate
@@ -2948,12 +2993,9 @@ def cl_action_plan(project_path: str, regulation: str = "eu-ai-act", article: in
         regulation: Which regulation (default: "eu-ai-act").
         article: Specific article number (0 = all articles).
     """
-    if regulation != "eu-ai-act":
-        return json.dumps({
-            "error": f"Regulation '{regulation}' is not yet supported.",
-            "fix": "Use regulation='eu-ai-act'.",
-            "details": "Additional regulations are on the roadmap.",
-        })
+    refusal = _pack_refusal(regulation)
+    if refusal:
+        return json.dumps({"error": refusal.pop("error"), **refusal})
 
     if not os.path.isdir(project_path):
         return dump_error(f"Directory not found: {project_path}")
@@ -2998,6 +3040,9 @@ def cl_action_plan(project_path: str, regulation: str = "eu-ai-act", article: in
     # what applies to this repo. Series-2 recording, 2026-10-25 (QA #39): for a limited-risk chatbot the plan listed
     # 78 actions over all 45 article modules — GPAI systemic-risk duties as CRITICAL, high-risk duties as HIGH.
     plan_settings = _fetch_saas_scan_settings(ProjectConfig.load(project_path), project_path)
+    if isinstance(plan_settings, dict) and not _entitled(plan_settings, regulation):
+        refusal = _not_entitled(regulation, plan_settings.get("entitled_packs", []))
+        return json.dumps({"error": refusal.pop("error"), **refusal})
     applicable_obligations: set | None = None
     human_gate_obligations: set = set()
     applicable_article_numbers: set | None = None
