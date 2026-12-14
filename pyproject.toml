@@ -63,6 +63,9 @@ include = ["scanner*"]
 [tool.setuptools.package-data]
 scanner = [
     "modules/*/interim-standard.json",
+    # Article behaviour as pack data (scanner/core/pack_module.py)
+    "packs/*/pack.json",
+    "packs/*/provisions/*.json",
     "obligations/*.json",
     "sources/**/*.json",
     # Recitals + public regulation-version mirror (scanner/core/obligation_lookup.py)

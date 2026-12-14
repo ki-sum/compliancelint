@@ -1,0 +1,519 @@
+{
+ "key": "art8",
+ "number": 8,
+ "title": "Compliance with the requirements",
+ "slug": "art08-compliance-with-requirements",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "MEDIUM",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art8"
+     }
+    }
+   },
+   {
+    "let": "has_section_2_compliance",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_section_2_compliance"
+      }
+     ]
+    }
+   },
+   {
+    "let": "section_2_evidence",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "section_2_evidence"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "is_annex_i_product",
+    "value": {
+     "self": [
+      "_shared_answer",
+      [
+       {
+        "var": "ctx"
+       },
+       {
+        "c": "is_annex_i_product"
+       }
+      ],
+      {}
+     ]
+    }
+   },
+   {
+    "let": "has_annex_i_compliance",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_annex_i_compliance"
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART08-OBL-1"
+       },
+       "answer": {
+        "var": "has_section_2_compliance"
+       },
+       "true_description": {
+        "c": "System demonstrates compliance efforts with Section 2 requirements (Art. 9-15). Verify compliance is maintained considering intended purpose and state of the art, with risk management (Art. 9) taken into account."
+       },
+       "false_description": {
+        "c": "No evidence of compliance with Section 2 requirements (Art. 9-15). Art. 8(1) requires high-risk AI systems to comply with these requirements, taking into account intended purpose and the generally acknowledged state of the art."
+       },
+       "none_description": {
+        "c": "AI could not determine overall compliance with Section 2 requirements (Art. 9-15). Run individual article scans (Art. 9-15) for detailed assessment."
+       },
+       "evidence": {
+        "or": [
+         {
+          "var": "section_2_evidence"
+         },
+         {
+          "c": null
+         }
+        ]
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_annex_i_product"
+        },
+        [
+         [
+          "is not",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART08-OBL-2"
+           },
+           "answer": {
+            "var": "has_annex_i_compliance"
+           },
+           "true_description": {
+            "c": "Product compliance documentation found for applicable Union harmonisation legislation (Annex I Section A). Verify AI Act testing and reporting are integrated with existing sectoral documentation per Art. 8(2)."
+           },
+           "false_description": {
+            "c": "No evidence of compliance with applicable Union harmonisation legislation. Art. 8(2) requires providers of products containing AI systems to ensure full compliance with all applicable requirements under Annex I legislation."
+           },
+           "none_description": {
+            "c": "AI could not determine whether the product complies with applicable Union harmonisation legislation (Annex I Section A). Manual review of sectoral compliance documentation required."
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_section_2_compliance"
+       },
+       {
+        "var": "has_section_2_compliance"
+       }
+      ],
+      [
+       {
+        "c": "section_2_evidence"
+       },
+       {
+        "var": "section_2_evidence"
+       }
+      ],
+      [
+       {
+        "c": "is_annex_i_product"
+       },
+       {
+        "var": "is_annex_i_product"
+       }
+      ],
+      [
+       {
+        "c": "has_annex_i_compliance"
+       },
+       {
+        "var": "has_annex_i_compliance"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_section_2_compliance"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 8(1)"
+            },
+            "action": {
+             "c": "Ensure compliance with Section 2 requirements (Art. 9-15)"
+            },
+            "details": {
+             "c": "Art. 8(1) requires high-risk AI systems to comply with all Section 2 requirements. Run individual scans for Art. 9 (risk management), Art. 10 (data governance), Art. 11 (technical documentation), Art. 12 (record-keeping), Art. 13 (transparency), Art. 14 (human oversight), and Art. 15 (accuracy/robustness) to identify specific gaps."
+            },
+            "effort": {
+             "c": "Varies by article"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "is_annex_i_product"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": true
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "has_annex_i_compliance"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": false
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 8(2)"
+            },
+            "action": {
+             "c": "Ensure compliance with applicable Annex I harmonisation legislation"
+            },
+            "details": {
+             "c": "Art. 8(2) requires products containing AI systems to comply with both the AI Act and applicable Union harmonisation legislation (Annex I Section A). Consider integrating AI Act documentation into existing sectoral compliance procedures."
+            },
+            "effort": {
+             "c": "8-40 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 8(1)"
+        },
+        "action": {
+         "c": "Verify compliance considers intended purpose and state of the art"
+        },
+        "details": {
+         "c": "Art. 8(1) requires compliance to take into account the system's intended purpose and the generally acknowledged state of the art. Document how your compliance approach reflects these considerations."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 8
+       },
+       "article_title": {
+        "c": "Compliance with the requirements"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 8 is a meta-requirement that aggregates compliance across Art. 9-15. Run individual article scans for detailed gap analysis. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 8
+       },
+       "article_title": {
+        "c": "Compliance with the requirements"
+       },
+       "one_sentence": {
+        "c": "High-risk AI systems must comply with all Section 2 requirements (Art. 9-15), considering intended purpose and state of the art."
+       },
+       "official_summary": {
+        "c": "Art. 8 establishes that high-risk AI systems shall comply with the requirements in Section 2 (risk management, data governance, technical documentation, record-keeping, transparency, human oversight, accuracy/robustness). Compliance must take into account the intended purpose and the generally acknowledged state of the art. The risk management system (Art. 9) must be considered when ensuring compliance. For products subject to both the AI Act and Annex I Union harmonisation legislation, providers may integrate AI Act documentation into existing sectoral documentation."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 9": "Risk management system",
+         "Art. 10": "Data and data governance",
+         "Art. 11": "Technical documentation",
+         "Art. 12": "Record-keeping",
+         "Art. 13": "Transparency and provision of information to deployers",
+         "Art. 14": "Human oversight",
+         "Art. 15": "Accuracy, robustness and cybersecurity",
+         "Art. 16": "Obligations of providers (assigns Art. 8 compliance to providers)",
+         "Annex I Section A": "Union harmonisation legislation for product integration"
+        }
+       },
+       "recital": {
+        "c": "Recital 43: The requirements should apply to high-risk AI systems as regards the qualities of data sets used, technical documentation and record-keeping, transparency and the provision of information to deployers, human oversight measures, and robustness, accuracy and cybersecurity."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [
+          "Cross-reference check against Art. 9-15 scan results"
+         ],
+         "partially_automatable": [
+          "Detection of Annex I product compliance documentation",
+          "Detection of integrated testing/reporting procedures"
+         ],
+         "requires_human_judgment": [
+          "Whether compliance considers intended purpose",
+          "Whether state of the art is adequately reflected",
+          "Whether risk management is properly integrated",
+          "Annex I sectoral legislation applicability"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) evidence of compliance with all Section 2 articles (Art. 9-15), (2) risk management system integration, (3) for Annex I products: sectoral compliance documentation. Based on: EU AI Act Art. 8(1)-(2)."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 8
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 8
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

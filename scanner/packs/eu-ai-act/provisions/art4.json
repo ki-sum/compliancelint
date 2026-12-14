@@ -1,0 +1,400 @@
+{
+ "key": "art4",
+ "number": 4,
+ "title": "AI Literacy",
+ "slug": "art04-ai-literacy",
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art4"
+     }
+    }
+   },
+   {
+    "let": "has_ai_literacy_measures",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_ai_literacy_measures"
+      }
+     ]
+    }
+   },
+   {
+    "let": "literacy_description",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "literacy_description"
+      },
+      {
+       "c": ""
+      }
+     ]
+    }
+   },
+   {
+    "let": "literacy_evidence",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "literacy_evidence"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART04-OBL-1"
+       },
+       "answer": {
+        "var": "has_ai_literacy_measures"
+       },
+       "true_description": {
+        "ifx": [
+         {
+          "var": "literacy_description"
+         },
+         {
+          "f": [
+           "AI literacy documentation detected: ",
+           {
+            "v": {
+             "var": "literacy_description"
+            },
+            "conv": null,
+            "spec": null
+           },
+           "."
+          ]
+         },
+         {
+          "c": "AI literacy documentation or policy artifacts detected."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No AI literacy documentation detected. Art. 4(1) requires providers and deployers to take measures to support the development of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf."
+       },
+       "none_description": {
+        "c": "AI could not determine whether AI literacy measures are in place. Manual review of training programs, AI usage policies, and competency frameworks required."
+       },
+       "evidence": {
+        "or": [
+         {
+          "var": "literacy_evidence"
+         },
+         {
+          "c": null
+         }
+        ]
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       },
+       "file_path": {
+        "ifx": [
+         {
+          "var": "literacy_evidence"
+         },
+         {
+          "sub": [
+           {
+            "var": "literacy_evidence"
+           },
+           {
+            "c": 0
+           }
+          ]
+         },
+         {
+          "c": "project-wide"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_ai_literacy_measures"
+       },
+       {
+        "var": "has_ai_literacy_measures"
+       }
+      ],
+      [
+       {
+        "c": "literacy_description"
+       },
+       {
+        "var": "literacy_description"
+       }
+      ],
+      [
+       {
+        "c": "literacy_evidence"
+       },
+       {
+        "var": "literacy_evidence"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_ai_literacy_measures"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 4"
+            },
+            "action": {
+             "c": "Take measures to support the development of AI literacy of staff and other persons dealing with the operation and use of AI systems on your behalf"
+            },
+            "details": {
+             "c": "Art. 4(1) requires providers and deployers to take measures to support the development of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf, taking into account their technical knowledge, experience, education and training and the context in which the AI systems are to be used, and considering the persons or groups of persons on whom the AI systems are to be used. Art. 4(1) does not require those measures to be documented and does not prescribe a specific policy, training programme, competency framework or training-completion record. Examples of measures (none of them is required by Art. 4(1)): an AI usage policy defining acceptable use; training on operating and using the AI systems; role-based AI competency descriptions; records of the measures taken."
+            },
+            "effort": {
+             "c": "8-16 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "MEDIUM"
+            },
+            "article": {
+             "c": "Art. 4"
+            },
+            "action": {
+             "c": "Verify AI literacy measures take the required factors into account"
+            },
+            "details": {
+             "c": "Art. 4(1) requires the measures to take into account the technical knowledge, experience, education and training of the relevant persons and the context in which the AI systems are to be used, and to consider the persons or groups of persons on whom the AI systems are to be used. Review whether the measures you use, including any training where applicable, reflect those factors."
+            },
+            "effort": {
+             "c": "2-4 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 4
+       },
+       "article_title": {
+        "c": "AI Literacy"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 4 is primarily an organizational obligation. Automated scanning detects documentation artifacts (policies, training docs) but cannot assess whether actual AI literacy measures are appropriate. Human expert review is essential."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 4
+       },
+       "article_title": {
+        "c": "AI Literacy"
+       },
+       "one_sentence": {
+        "c": "Providers and deployers must take measures to support the development of AI literacy of their staff and others operating or using AI systems on their behalf."
+       },
+       "official_summary": {
+        "c": "Art. 4(1), as amended by Regulation (EU) 2026/1744, requires providers and deployers of AI systems to take measures to support the development of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf. The measures must take into account technical knowledge, experience, education and training, the context of use, and the persons or groups of persons on whom the AI systems are to be used. The obligation does not require providers or deployers to guarantee any specific level of AI literacy of any individual."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 3(1)": "Definition of AI system",
+         "Art. 2": "Scope — Art. 4 applies to all AI systems, not just high-risk",
+         "Art. 4(2)": "The Commission and the Member States support and facilitate the efforts of providers and deployers, in particular SMEs; the Commission publishes practical examples of how to comply.",
+         "Recital 20": "AI literacy should equip providers, deployers and affected persons to make informed decisions regarding AI systems"
+        }
+       },
+       "recital": {
+        "c": "Recital 8 of Regulation (EU) 2026/1744: Article 4 is amended to require providers and deployers to take measures to support the development of AI literacy of their staff and of other persons dealing with the operation and use of AI systems on their behalf."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of AI usage policies and training documentation",
+          "Detection of competency frameworks mentioning AI",
+          "Detection of onboarding materials with AI guidance"
+         ],
+         "requires_human_judgment": [
+          "Whether the measures support the development of AI literacy of staff and other persons dealing with the operation and use of AI systems on the provider's or deployer's behalf",
+          "Whether the measures take into account their technical knowledge, experience, education and training and the context of use",
+          "Whether the persons or groups of persons on whom the AI systems are to be used have been considered"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.2 looks for evidence of the measures taken under Art. 4(1), for example: (1) an AI usage policy, (2) staff training documentation or a competency framework, (3) evidence that the measures take the context of use and the persons concerned into account. Art. 4(1) does not prescribe these specific measures. Based on: ISO/IEC 42001:2023 Clause 7.2 (Competence), 7.3 (Awareness)."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 4
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 4
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

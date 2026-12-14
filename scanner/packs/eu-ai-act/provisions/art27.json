@@ -1,0 +1,435 @@
+{
+ "key": "art27",
+ "number": 27,
+ "title": "Fundamental Rights Impact Assessment",
+ "slug": "art27-fundamental-rights-impact",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art27"
+     }
+    }
+   },
+   {
+    "let": "has_fria_documentation",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_fria_documentation"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_fria_versioning",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_fria_versioning"
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART27-OBL-1"
+       },
+       "answer": {
+        "var": "has_fria_documentation"
+       },
+       "true_description": {
+        "c": "Fundamental Rights Impact Assessment (FRIA) documentation found. Verify it covers all six required elements: (a) description of processes, (b) period/frequency, (c) categories of affected persons, (d) specific risks, (e) human oversight measures, (f) risk materialisation measures."
+       },
+       "false_description": {
+        "c": "No Fundamental Rights Impact Assessment (FRIA) documentation found. Art. 27(1) requires deployers to perform an assessment covering six elements: processes, period/frequency, affected categories, specific risks, oversight measures, and risk materialisation measures."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a FRIA exists. Art. 27(1) requires a Fundamental Rights Impact Assessment for qualifying deployers."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART27-OBL-2"
+       },
+       "answer": {
+        "var": "has_fria_versioning"
+       },
+       "true_description": {
+        "c": "FRIA versioning/dating found. Verify the assessment was performed before first use and is updated when relevant elements change."
+       },
+       "false_description": {
+        "c": "No FRIA versioning or dating found. Art. 27(2) requires the FRIA to be performed before first use and updated when relevant elements have changed."
+       },
+       "none_description": {
+        "c": "AI could not determine whether the FRIA has proper versioning. Art. 27(2) requires the assessment before first use and updates on change."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_fria_documentation"
+       },
+       {
+        "var": "has_fria_documentation"
+       }
+      ],
+      [
+       {
+        "c": "has_fria_versioning"
+       },
+       {
+        "var": "has_fria_versioning"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_fria_documentation"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 27(1)"
+            },
+            "action": {
+             "c": "Create a Fundamental Rights Impact Assessment (FRIA)"
+            },
+            "details": {
+             "c": "Art. 27(1) requires a FRIA covering six elements:\n  (a) Description of deployer's processes using the AI system\n  (b) Period and frequency of intended use\n  (c) Categories of natural persons and groups likely to be affected\n  (d) Specific risks of harm likely to affect identified categories\n  (e) Description of human oversight measures\n  (f) Measures to be taken when risks materialise\n\nCreate a structured document (e.g., docs/fria.md) addressing each element."
+            },
+            "effort": {
+             "c": "8-16 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_fria_versioning"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 27(2)"
+            },
+            "action": {
+             "c": "Add versioning and dating to the FRIA"
+            },
+            "details": {
+             "c": "Art. 27(2) requires the FRIA to be performed before first use and updated when relevant elements change. Add version numbers, dates, and a change log to the FRIA document."
+            },
+            "effort": {
+             "c": "1-2 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 27(3)"
+        },
+        "action": {
+         "c": "Notify market surveillance authority of FRIA results"
+        },
+        "details": {
+         "c": "Art. 27(3) requires deployers to notify the relevant market surveillance authority of the results of the FRIA. Identify the appropriate authority and submit the assessment results."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "LOW"
+        },
+        "article": {
+         "c": "Art. 27(4)"
+        },
+        "action": {
+         "c": "Consider reusing an existing DPIA in the FRIA"
+        },
+        "details": {
+         "c": "Under Art. 27(4), as amended by Regulation (EU) 2026/1744, if a Data Protection Impact Assessment (DPIA) under GDPR Art. 35 or Art. 27 of Directive (EU) 2016/680 already meets any of the Art. 27 obligations, you may include cross-references to the relevant sections of that DPIA or include relevant parts of it in the FRIA. The FRIA itself is still required (Art. 27(1))."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 27
+       },
+       "article_title": {
+        "c": "Fundamental Rights Impact Assessment"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 27 is a deployer-addressed article. The FRIA is a substantive document requiring human judgment about fundamental rights impacts. Automated scanning can only detect the presence of documentation, not its adequacy. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 27
+       },
+       "article_title": {
+        "c": "Fundamental Rights Impact Assessment"
+       },
+       "one_sentence": {
+        "c": "Certain deployers of high-risk AI systems must perform a Fundamental Rights Impact Assessment before first use and keep it updated."
+       },
+       "official_summary": {
+        "c": "Art. 27 requires, before deployment, a FRIA for high-risk AI systems referred to in Art. 6(2) by deployers that are bodies governed by public law or private entities providing public services, except for systems intended for the area listed in Annex III point 2, and by deployers of systems referred to in Annex III points 5(b) and (c). The FRIA must cover the six elements in Art. 27(1). The obligation applies to first use; previous assessments may be relied on in similar cases and must be updated when relevant elements change. After the assessment, the deployer must notify the market surveillance authority of the results, subject to the possible Art. 46(1) exemption. Where a DPIA under GDPR Art. 35 or Directive (EU) 2016/680 Art. 27 already meets an Art. 27 obligation, the deployer may cross-reference the relevant DPIA sections or include relevant parts in the FRIA."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 6": "High-risk classification (prerequisite for Art. 27)",
+         "Art. 9": "Risk management system (related risk documentation)",
+         "Art. 26": "Deployer obligations (broader deployer duties)",
+         "Art. 35 GDPR": "Data Protection Impact Assessment (DPIA) whose relevant sections the FRIA may cross-reference or include (Art. 27(4))",
+         "Annex III 5(b)(c)": "High-risk categories triggering FRIA requirement"
+        }
+       },
+       "recital": {
+        "c": "Recital 96: The fundamental rights impact assessment identifies specific risks to the rights of individuals or groups likely to be affected and measures to be taken if those risks materialise; the AI Office should develop a questionnaire template to facilitate compliance."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "FRIA documentation existence detection",
+          "FRIA versioning and dating detection"
+         ],
+         "requires_human_judgment": [
+          "Whether FRIA content is substantively adequate",
+          "Whether all six required elements are covered",
+          "Whether the FRIA was completed for first use and updated where required",
+          "Whether the market surveillance authority was notified or an Art. 46(1) exemption applies",
+          "Whether DPIA sections cross-referenced or included in the FRIA meet the corresponding Art. 27 obligations"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.2 requires evidence of a FRIA covering the Art. 27(1) elements and completed for first use, evidence of notification where Art. 27(3) requires it, and, where DPIA material is reused under Art. 27(4), mapping showing which DPIA sections meet the corresponding Art. 27 obligations. Based on: ISO/IEC 42001:2023, ISO/IEC 23894:2023."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 27
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 27
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

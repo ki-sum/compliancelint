@@ -191,23 +191,11 @@ _SCHEMA_ARTICLE_KEYS: set[str] = set(_BOOL_FIELDS.keys()) | set(_LIST_FIELDS.key
 
 
 def _discover_all_article_keys() -> set[str]:
-    """Discover all article keys from modules directory.
-
-    Auto-discovers — adding a new regulation's modules directory
-    automatically adds its articles to the validation gate.
-    No hardcoded article lists.
-    """
-    import os
-    import re
-    keys = set(_SCHEMA_ARTICLE_KEYS)
-    modules_dir = os.path.join(os.path.dirname(__file__), "..", "modules")
-    if os.path.isdir(modules_dir):
-        for name in os.listdir(modules_dir):
-            m = re.match(r"art(\d+)", name)
-            if m:
-                # Normalize: strip leading zeros (art04 → art4)
-                keys.add(f"art{int(m.group(1))}")
-    return keys
+    """All article keys: the answers schema's and the default pack's provisions. No hardcoded article lists."""
+    from core.packs import provision_keys
+    # The articles of the default pack (packs/eu-ai-act/provisions; the module directories under modules/ are no
+    # longer one per article since R3.5).
+    return set(_SCHEMA_ARTICLE_KEYS) | provision_keys()
 
 
 # Discovered once at import time (fast — just reads directory names)

@@ -49,18 +49,11 @@ jobs:
         shell: bash
         run: |
           python -c "
-          import importlib.util, os, sys
-          modules_dir = 'modules'
+          from core.pack_module import article_entries, load_article_module
           loaded = 0
-          for entry in sorted(os.listdir(modules_dir)):
-              mp = os.path.join(modules_dir, entry, 'module.py')
-              if not os.path.isfile(mp): continue
-              spec = importlib.util.spec_from_file_location(f't.{entry}', mp, submodule_search_locations=[os.path.join(modules_dir, entry)])
-              mod = importlib.util.module_from_spec(spec)
-              if os.path.join(modules_dir, entry) not in sys.path:
-                  sys.path.insert(0, os.path.join(modules_dir, entry))
-              spec.loader.exec_module(mod)
-              inst = mod.create_module()
+          for entry in article_entries():
+              inst = load_article_module(entry)
+              inst.explain()
               loaded += 1
           assert loaded == 45, f'Expected 45 modules, got {loaded}'
           print(f'{loaded} modules loaded successfully')

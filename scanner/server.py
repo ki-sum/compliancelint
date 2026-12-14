@@ -12,7 +12,6 @@ Architecture:
 
 import asyncio
 import dataclasses
-import importlib.util
 import json
 import logging
 import os
@@ -39,6 +38,7 @@ from core.config import ProjectConfig
 from core.evidence import load_evidence, apply_evidence_to_findings
 from core.error_response import dump_error
 from core.obligation_lookup import unique_obligation_count
+from core.packs import parse_finding_id, parse_obligation_id, parse_provision_key
 from core import harmonised_standards as hs_texts
 from core.upgrade_hint import (
     append_upgrade_hint,
@@ -83,48 +83,33 @@ _modules: dict[int, BaseArticleModule] = {}
 
 
 def _discover_modules():
-    """Auto-discover all article modules from modules/ directory.
+    """Register the articles of the AI Act pack (packs/eu-ai-act/provisions) by module directory name.
 
-    Lazy strategy: only registers module paths at startup (fast).
+    Lazy strategy: only registers the provision files at startup (fast).
     Actual module loading happens on first use via _load_module().
-    This keeps server startup under 1 second regardless of module count.
     """
-    modules_dir = os.path.join(PROJECT_ROOT, "modules")
-    if not os.path.isdir(modules_dir):
-        logger.warning("modules/ directory not found")
+    from core.pack_module import article_entries
+
+    try:
+        entries = article_entries("eu-ai-act")
+    except Exception as e:
+        logger.warning("pack provisions not readable: %s", e)
         return
-
-    count = 0
-    for entry in sorted(os.listdir(modules_dir)):
-        module_path = os.path.join(modules_dir, entry, "module.py")
-        if not os.path.isfile(module_path):
-            continue
-        _module_paths[entry] = module_path
-        count += 1
-
-    logger.info("Server ready — %d modules registered (lazy load)", count)
+    for entry, path in entries.items():
+        _module_paths[entry] = str(path)
+    logger.info("Server ready — %d articles registered (lazy load)", len(entries))
 
 
 def _load_module(entry: str) -> None:
-    """Load a single module by directory name (lazy, called on first use)."""
+    """Load a single article by module directory name (lazy, called on first use): its pack data, run by
+    core/pack_module.PackModule."""
     if entry in _module_paths and entry not in _loaded_entries:
-        module_path = _module_paths[entry]
         try:
-            spec = importlib.util.spec_from_file_location(
-                f"cl_modules.{entry}", module_path,
-                submodule_search_locations=[os.path.join(PROJECT_ROOT, "modules", entry)],
-            )
-            mod = importlib.util.module_from_spec(spec)
-            mod_dir = os.path.join(PROJECT_ROOT, "modules", entry)
-            if mod_dir not in sys.path:
-                sys.path.insert(0, mod_dir)
-            spec.loader.exec_module(mod)
-
-            if hasattr(mod, "create_module"):
-                instance = mod.create_module()
-                _modules[instance.article_number] = instance
-                _loaded_entries.add(entry)
-                logger.info("Loaded Art. %d (%s)", instance.article_number, instance.article_title)
+            from core.pack_module import load_article_module
+            instance = load_article_module(entry)
+            _modules[instance.article_number] = instance
+            _loaded_entries.add(entry)
+            logger.info("Loaded Art. %d (%s)", instance.article_number, instance.article_title)
         except Exception as e:
             logger.warning("Failed to load module %s: %s", entry, e)
 
@@ -479,17 +464,65 @@ _DASHBOARD_SETTINGS_UNAVAILABLE = (
 )
 
 
-def _apply_saas_scan_settings(ctx, config, project_path: str, tool: str) -> str:
+def _pack_refusal(regulation: str) -> dict | None:
+    """None when the tools serve this regulation pack; otherwise the error to return. The pack must be installed
+    (core/packs.py); the tools scan, explain and plan only the default pack (the EU AI Act) so far."""
+    from core.packs import DEFAULT_PACK, installed_packs
+    installed = installed_packs()
+    if regulation not in installed:
+        return {
+            "error": f"Regulation '{regulation}' is not installed.",
+            "fix": f"Use one of the installed regulations: {', '.join(installed)}.",
+            "details": f"Installed regulation packs: {installed}.",
+        }
+    if regulation != DEFAULT_PACK:
+        return {
+            "error": f"Regulation '{regulation}' is installed, but the tools serve only '{DEFAULT_PACK}' so far.",
+            "fix": f"Use regulation='{DEFAULT_PACK}'.",
+            "details": f"Installed regulation packs: {installed}.",
+        }
+    return None
+
+
+def _not_entitled(regulation: str, entitled: list) -> dict:
+    """The answer for a regulation outside the account's plan (scan settings `entitled_packs`, engine D-033). The
+    dashboard enforces it too; this check only tells the user early."""
+    return {
+        "error": f"Regulation '{regulation}' is not in your plan.",
+        "fix": "Choose a plan that includes this regulation on the dashboard, or scan a regulation your plan covers.",
+        "details": f"Your plan covers: {sorted(entitled)}.",
+        "not_in_plan": regulation,
+    }
+
+
+def _entitled(saas_settings, regulation: str) -> bool:
+    """D-033: scan settings without `entitled_packs` cover the EU AI Act only; with it, the listed packs."""
+    from core.packs import DEFAULT_PACK
+    entitled = (saas_settings or {}).get("entitled_packs") if isinstance(saas_settings, dict) else None
+    if not isinstance(entitled, list):
+        return regulation == DEFAULT_PACK
+    return regulation in entitled
+
+
+def _apply_saas_scan_settings(ctx, config, project_path: str, tool: str, regulation: str = "eu-ai-act",
+                              entitled_out: list | None = None) -> str:
     """Dashboard settings (roles / risk / applicability / wizard answers) onto the scan context when connected —
     cl_scan_all and, since acceptance run E (2026-10-08), cl_scan, which ignored them.
 
-    Returns "applied", "unavailable" (connected, but the settings could not be fetched) or "not_connected"."""
+    Returns "applied", "unavailable" (connected, but the settings could not be fetched), "not_connected", or
+    "not_entitled" (the settings' `entitled_packs` do not include the regulation; nothing is applied; the listed
+    packs are added to `entitled_out`)."""
     if not config.saas_api_key:
         return "not_connected"
     saas_settings = _fetch_saas_scan_settings(config, project_path)
     if not saas_settings:
         logger.warning("%s — dashboard settings unavailable; scanning without them", tool)
         return "unavailable"
+    if not _entitled(saas_settings, regulation):
+        logger.warning("%s — %s is not in the plan (entitled_packs)", tool, regulation)
+        if entitled_out is not None:
+            entitled_out.extend(saas_settings.get("entitled_packs") or [])
+        return "not_entitled"
     scope = ctx.compliance_answers.get("_scope", {})
     _apply_saas_settings_to_scope(scope, saas_settings)
     ctx.compliance_answers["_scope"] = scope
@@ -807,11 +840,11 @@ def _one_finding_per_obligation(findings_by_article: dict) -> list:
     for article, findings in findings_by_article.items():
         for f in findings:
             oid = f.get("obligation_id") or ""
-            m = re.match(r"^ART(\d{1,3})[a-z]?-", oid)
-            if not m:
+            parsed = parse_finding_id(oid)
+            if not parsed:
                 others.append(f)
                 continue
-            own = int(m.group(1)) == int(article)
+            own = parsed["number"] == int(article)
             if oid not in chosen or (own and not chosen[oid][0]):
                 chosen[oid] = (own, f)
     return [f for _, f in chosen.values()] + others
@@ -1284,12 +1317,9 @@ def cl_scan(
             You MUST fill this with your exact model name and version — it is recorded in the
             compliance report for audit traceability. Do NOT abbreviate.
     """
-    if regulation != "eu-ai-act":
-        return json.dumps({
-            "error": f"Regulation '{regulation}' is not yet supported.",
-            "fix": "Use regulation='eu-ai-act'.",
-            "details": f"Supported: ['eu-ai-act']. Additional regulations are on the roadmap.",
-        })
+    refusal = _pack_refusal(regulation)
+    if refusal:
+        return json.dumps({"error": refusal.pop("error"), **refusal})
 
     # Parse project context
     ctx = None
@@ -1300,7 +1330,11 @@ def cl_scan(
             return dump_error(f"Invalid project_context JSON: {e}")
 
         # Dashboard settings, as cl_scan_all (acceptance run E, 2026-10-08: single-article scans ignored them).
-        _apply_saas_scan_settings(ctx, ProjectConfig.load(project_path), project_path, "cl_scan")
+        entitled: list = []
+        if _apply_saas_scan_settings(ctx, ProjectConfig.load(project_path), project_path, "cl_scan", regulation,
+                                     entitled) == "not_entitled":
+            refusal = _not_entitled(regulation, entitled)
+            return json.dumps({"error": refusal.pop("error"), **refusal})
 
         # ── Validation Gate for per-article scan ──
         from core.validation_gate import run_gate
@@ -1645,12 +1679,9 @@ def cl_explain(
         limit: Mode 2 only — atoms per response (default 10, max 20).
         offset: Mode 2 only — starting atom index (0-based).
     """
-    if regulation != "eu-ai-act":
-        return dump_error(
-            f"Regulation '{regulation}' is not yet supported.",
-            fix="Use regulation='eu-ai-act'.",
-            details="Supported: ['eu-ai-act']. Additional regulations are on the roadmap.",
-        )
+    refusal = _pack_refusal(regulation)
+    if refusal:
+        return dump_error(refusal.pop("error"), **refusal)
 
     # Mode 2 — per-obligation deep dive. Takes priority when both
     # obligation_id and article are provided (obligation_id is more
@@ -1900,14 +1931,9 @@ def cl_scan_all(project_path: str, project_context: str = "", ai_provider: str =
     import concurrent.futures
 
     _ARTICLE_TIMEOUT_SECS = 30   # max seconds per article before giving up
-    _SUPPORTED_REGULATIONS = {"eu-ai-act"}
-
-    if regulation not in _SUPPORTED_REGULATIONS:
-        return json.dumps({
-            "error": f"Regulation '{regulation}' is not yet supported.",
-            "fix": "Use regulation='eu-ai-act'.",
-            "details": f"Supported: {sorted(_SUPPORTED_REGULATIONS)}. Additional regulations are on the roadmap.",
-        })
+    refusal = _pack_refusal(regulation)
+    if refusal:
+        return json.dumps({"error": refusal.pop("error"), **refusal})
 
     if not os.path.isdir(project_path):
         return dump_error(f"Directory not found: {project_path}")
@@ -1941,7 +1967,11 @@ def cl_scan_all(project_path: str, project_context: str = "", ai_provider: str =
 
     # ── SaaS Source of Truth: fetch role/risk settings if connected ──
     config = ProjectConfig.load(project_path)
-    dashboard_settings = _apply_saas_scan_settings(ctx, config, project_path, "cl_scan_all")
+    entitled: list = []
+    dashboard_settings = _apply_saas_scan_settings(ctx, config, project_path, "cl_scan_all", regulation, entitled)
+    if dashboard_settings == "not_entitled":
+        refusal = _not_entitled(regulation, entitled)
+        return json.dumps({"error": refusal.pop("error"), **refusal})
 
     # ── Validation Gate: coerce + validate compliance_answers ──
     from core.validation_gate import run_gate
@@ -2483,7 +2513,6 @@ def cl_action_guide(obligation_id: str) -> str:
     Args:
         obligation_id: The obligation ID (e.g., "ART26-OBL-2").
     """
-    import re
 
     # Validate obligation ID format. Accept the full atom taxonomy currently
     # in the obligation JSONs: OBL, CLS (classification), EXC (exception),
@@ -2501,7 +2530,7 @@ def cl_action_guide(obligation_id: str) -> str:
     # [a-z]?, which rejected all 83 letter-suffixed IDs (e.g. every
     # ART05-PRO-1x) — tests/test_cl_action_guide_oid_format.py.
     # Lettered articles (ART04a-PERM-1, Art 4a inserted by Reg (EU) 2026/1744): [A-Z]? after the number.
-    if not re.match(r"^ART\d+[A-Z]?-[A-Z]{2,5}-\d+[A-Z]{0,2}$", obligation_id.upper()):
+    if not parse_obligation_id(obligation_id, ignore_case=True):
         return append_upgrade_hint(
             json.dumps({
                 "error": f"Invalid obligation ID format: {obligation_id}",
@@ -2524,8 +2553,9 @@ def cl_action_guide(obligation_id: str) -> str:
     # §AD.5b — derive article number from the OID for Recital lookup.
     # OID validation above already enforced ^ART\d+-<TAG>-\d+ so this match
     # cannot fail; we still guard defensively against future format drift.
-    _art_match = re.match(r"^ART(\d+)-", obl_id)
-    _article_num = int(_art_match.group(1)) if _art_match else 0
+    # A lettered article (Art. 4a) has no Recital index entry of its own: 0 as before.
+    _parsed = parse_obligation_id(obl_id, ignore_case=True)
+    _article_num = _parsed["number"] if _parsed and not _parsed["letter"] else 0
 
     # Known Human Gate obligations (curated list — these have
     # structured-form support on the SaaS dashboard)
@@ -2600,11 +2630,11 @@ def _obligation_index() -> tuple[dict[str, list[str]], dict[str, list[str]]]:
             with open(path, "r", encoding="utf-8") as f:
                 for obl in json.load(f).get("obligations", []):
                     oid = obl.get("id", "")
-                    m = _re.match(r"^ART0*(\d+)([a-z]?)-", oid)
-                    if not m:
+                    parsed = parse_obligation_id(oid)
+                    if not parsed:
                         continue
                     by_source.setdefault(obl.get("source", ""), []).append(oid)
-                    by_article.setdefault(f"{int(m.group(1))}{m.group(2)}", []).append(oid)
+                    by_article.setdefault(parsed["article"], []).append(oid)
         _OBLIGATION_INDEX = (by_source, by_article)
     return _OBLIGATION_INDEX
 
@@ -2964,12 +2994,9 @@ def cl_action_plan(project_path: str, regulation: str = "eu-ai-act", article: in
         regulation: Which regulation (default: "eu-ai-act").
         article: Specific article number (0 = all articles).
     """
-    if regulation != "eu-ai-act":
-        return json.dumps({
-            "error": f"Regulation '{regulation}' is not yet supported.",
-            "fix": "Use regulation='eu-ai-act'.",
-            "details": "Additional regulations are on the roadmap.",
-        })
+    refusal = _pack_refusal(regulation)
+    if refusal:
+        return json.dumps({"error": refusal.pop("error"), **refusal})
 
     if not os.path.isdir(project_path):
         return dump_error(f"Directory not found: {project_path}")
@@ -3014,6 +3041,9 @@ def cl_action_plan(project_path: str, regulation: str = "eu-ai-act", article: in
     # what applies to this repo. Series-2 recording, 2026-10-25 (QA #39): for a limited-risk chatbot the plan listed
     # 78 actions over all 45 article modules — GPAI systemic-risk duties as CRITICAL, high-risk duties as HIGH.
     plan_settings = _fetch_saas_scan_settings(ProjectConfig.load(project_path), project_path)
+    if isinstance(plan_settings, dict) and not _entitled(plan_settings, regulation):
+        refusal = _not_entitled(regulation, plan_settings.get("entitled_packs", []))
+        return json.dumps({"error": refusal.pop("error"), **refusal})
     applicable_obligations: set | None = None
     human_gate_obligations: set = set()
     applicable_article_numbers: set | None = None
@@ -3023,10 +3053,10 @@ def cl_action_plan(project_path: str, regulation: str = "eu-ai-act", article: in
         questionnaire = plan_settings.get("questionnaire")
         human_gate_obligations = set(questionnaire) if isinstance(questionnaire, dict) else set()
         if isinstance(plan_settings.get("applicable_articles"), list):
-            import re as _re_plan
+            # Article modules are keyed by number: a lettered article (art4a) has none.
             applicable_article_numbers = {
-                int(m.group(1)) for a in plan_settings["applicable_articles"]
-                if isinstance(a, str) and (m := _re_plan.match(r"^art(\d+)$", a))
+                k["number"] for a in plan_settings["applicable_articles"]
+                if (k := parse_provision_key(a)) and not k["letter"]
             }
 
     target_articles = [article] if article > 0 else sorted(_modules.keys())
@@ -3545,10 +3575,10 @@ def cl_update_finding(
             URL, or inline text per evidence_type).
         justification: Reason for rebuttal (for rebut action).
     """
-    import re as _re
 
-    # Validate obligation_id format: ART{N}-OBL-{N}, ART{N}-EXC-{N}, ART{N}-CLS-{N}, etc.
-    if not obligation_id or not _re.match(r"^ART\d+-[A-Z]+-\w+", obligation_id):
+    # Validate obligation_id format: ART{N}-OBL-{N}, ART{N}-EXC-{N}, ART{N}-CLS-{N}, ART04a-PERM-1, etc. (the pack's),
+    # or the whole-article marker ART{N}-NOT-APPLICABLE of a scan
+    if not obligation_id or not parse_finding_id(obligation_id):
         return json.dumps({
             "error": f"Invalid finding ID format: '{obligation_id}'.",
             "fix": "Check your findings on the ComplianceLint dashboard, or run cl_scan to see obligation IDs.",
@@ -3734,11 +3764,10 @@ def cl_get_ai_observation(
     "no prior to read back" and proceed to form a fresh judgment
     without prior context.
     """
-    import re as _re
     import urllib.request
     import urllib.error
 
-    if obligation_id and not _re.match(r"^ART\d+-[A-Z]+-\w+", obligation_id):
+    if obligation_id and not parse_finding_id(obligation_id):
         return json.dumps({
             "error": f"Invalid obligation_id format: '{obligation_id}'.",
             "details": "Expected format: ART{N}-OBL-{N} (e.g. ART12-OBL-1).",
@@ -3898,7 +3927,6 @@ def cl_update_finding_batch(
 
     Returns: JSON with updated count, errors, and per-item details.
     """
-    import re as _re
 
     # Parse updates JSON
     try:
@@ -3940,7 +3968,7 @@ def cl_update_finding_batch(
             continue
         obl_id = upd.get("obligation_id", "")
         action = upd.get("action", "")
-        if not obl_id or not _re.match(r"^ART\d+-[A-Z]+-\w+", obl_id):
+        if not obl_id or not parse_finding_id(obl_id):
             errors.append({"index": i, "obligation_id": obl_id, "error": "Invalid finding ID format"})
             continue
         if action not in _VALID_ACTIONS:
@@ -4124,7 +4152,6 @@ def cl_verify_evidence(project_path: str) -> str:
     # extract the article number and surface its Recitals so the AI
     # consumer can ground evidence-adequacy judgement in the official
     # text instead of guessing what the regulation actually requires.
-    import re as _re
     from core.obligation_lookup import recitals_for_article as _recitals_for_article
     related_recitals_by_article: dict[str, list[dict]] = {}
     items = summary.get("items") or []
@@ -4134,12 +4161,9 @@ def cl_verify_evidence(project_path: str) -> str:
             if not isinstance(item, dict):
                 continue
             oid = str(item.get("obligation_id") or item.get("id") or "")
-            m = _re.match(r"^ART(\d+)", oid, _re.IGNORECASE)
-            if m:
-                try:
-                    article_nums.add(int(m.group(1)))
-                except ValueError:
-                    pass
+            parsed = parse_finding_id(oid, ignore_case=True)
+            if parsed:
+                article_nums.add(parsed["number"])
         for art_num in sorted(article_nums):
             recs = _recitals_for_article(art_num)
             if recs:
@@ -4407,11 +4431,11 @@ def _load_obligation_criteria(obligation_id: str) -> list[str]:
     Returns [] if obligation not found (graceful degradation).
     """
     import re
-    match = re.match(r'ART(\d+)', obligation_id, re.IGNORECASE)
-    if not match:
+    parsed = parse_finding_id(obligation_id, ignore_case=True)
+    if not parsed:
         return []
 
-    art_num = int(match.group(1))
+    art_num = parsed["number"]
     obligations_dir = os.path.join(PROJECT_ROOT, "obligations")
     if not os.path.isdir(obligations_dir):
         return []

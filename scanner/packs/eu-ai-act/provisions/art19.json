@@ -1,0 +1,1472 @@
+{
+ "key": "art19",
+ "number": 19,
+ "title": "Automatically generated logs",
+ "slug": "art19-automatically-generated-logs",
+ "functions": {
+  "_make_retention_finding": {
+   "params": [
+    "has_retention_config",
+    "retention_days",
+    "retention_evidence"
+   ],
+   "method": true,
+   "steps": [
+    {
+     "choose": [
+      {
+       "when": {
+        "cmp": [
+         {
+          "var": "has_retention_config"
+         },
+         [
+          [
+           "is",
+           {
+            "c": null
+           }
+          ]
+         ]
+        ]
+       },
+       "steps": [
+        {
+         "return": {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART19-OBL-1b"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "bin": [
+              "+",
+              {
+               "f": [
+                "AI could not determine whether a log retention period is configured. ",
+                {
+                 "v": {
+                  "call": [
+                   "core.retention.six_months",
+                   [
+                    {
+                     "c": "Art. 19(1)"
+                    }
+                   ],
+                   {}
+                  ]
+                 },
+                 "conv": null,
+                 "spec": null
+                }
+               ]
+              },
+              {
+               "ifx": [
+                {
+                 "var": "retention_evidence"
+                },
+                {
+                 "f": [
+                  " Evidence: ",
+                  {
+                   "v": {
+                    "var": "retention_evidence"
+                   },
+                   "conv": null,
+                   "spec": null
+                  }
+                 ]
+                },
+                {
+                 "c": ""
+                }
+               ]
+              }
+             ]
+            },
+            "gap_type": {
+             "enum": "GapType.CODE"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choose": [
+      {
+       "when": {
+        "cmp": [
+         {
+          "var": "has_retention_config"
+         },
+         [
+          [
+           "is",
+           {
+            "c": false
+           }
+          ]
+         ]
+        ]
+       },
+       "steps": [
+        {
+         "return": {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART19-OBL-1b"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NON_COMPLIANT"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "f": [
+              "No retention period configured. ",
+              {
+               "v": {
+                "call": [
+                 "core.retention.six_months",
+                 [
+                  {
+                   "c": "Art. 19(1)"
+                  }
+                 ],
+                 {}
+                ]
+               },
+               "conv": null,
+               "spec": null
+              }
+             ]
+            },
+            "remediation": {
+             "f": [
+              "Configure log retention for ",
+              {
+               "v": {
+                "core": "core.retention.MINIMUM_IN_DAYS"
+               },
+               "conv": null,
+               "spec": null
+              },
+              ". Options: logrotate (daily, rotate 184), an AWS CloudWatch Logs retention of 365 days (it offers no value between 180 and 365 days), or an equivalent time-based retention."
+             ]
+            },
+            "gap_type": {
+             "enum": "GapType.CODE"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choose": [
+      {
+       "when": {
+        "cmp": [
+         {
+          "var": "retention_days"
+         },
+         [
+          [
+           "is",
+           {
+            "c": null
+           }
+          ]
+         ]
+        ]
+       },
+       "steps": [
+        {
+         "return": {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART19-OBL-1b"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.PARTIAL"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "bin": [
+              "+",
+              {
+               "f": [
+                "Retention configuration found but period could not be determined. ",
+                {
+                 "v": {
+                  "call": [
+                   "core.retention.six_months",
+                   [
+                    {
+                     "c": "Art. 19(1)"
+                    }
+                   ],
+                   {}
+                  ]
+                 },
+                 "conv": null,
+                 "spec": null
+                }
+               ]
+              },
+              {
+               "ifx": [
+                {
+                 "var": "retention_evidence"
+                },
+                {
+                 "f": [
+                  " Evidence: ",
+                  {
+                   "v": {
+                    "var": "retention_evidence"
+                   },
+                   "conv": null,
+                   "spec": null
+                  }
+                 ]
+                },
+                {
+                 "c": ""
+                }
+               ]
+              }
+             ]
+            },
+            "remediation": {
+             "f": [
+              "Verify that the configured period reaches ",
+              {
+               "v": {
+                "core": "core.retention.MINIMUM_IN_DAYS"
+               },
+               "conv": null,
+               "spec": null
+              },
+              "."
+             ]
+            },
+            "gap_type": {
+             "enum": "GapType.CODE"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choose": [
+      {
+       "when": {
+        "cmp": [
+         {
+          "var": "retention_days"
+         },
+         [
+          [
+           ">=",
+           {
+            "core": "core.retention.RETENTION_MINIMUM_DAYS"
+           }
+          ]
+         ]
+        ]
+       },
+       "steps": [
+        {
+         "return": {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART19-OBL-1b"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.PARTIAL"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "bin": [
+              "+",
+              {
+               "f": [
+                "Retention configured: ",
+                {
+                 "v": {
+                  "var": "retention_days"
+                 },
+                 "conv": null,
+                 "spec": null
+                },
+                " days (at least six months, as Art. 19(1) requires; a person still needs to confirm that the period is appropriate to the intended purpose of the high-risk AI system and that no applicable Union or national law, in particular on the protection of personal data, provides otherwise)."
+               ]
+              },
+              {
+               "ifx": [
+                {
+                 "var": "retention_evidence"
+                },
+                {
+                 "f": [
+                  " Evidence: ",
+                  {
+                   "v": {
+                    "var": "retention_evidence"
+                   },
+                   "conv": null,
+                   "spec": null
+                  }
+                 ]
+                },
+                {
+                 "c": ""
+                }
+               ]
+              }
+             ]
+            },
+            "gap_type": {
+             "enum": "GapType.CODE"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "else": [
+        {
+         "return": {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART19-OBL-1b"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NON_COMPLIANT"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "bin": [
+              "+",
+              {
+               "f": [
+                {
+                 "v": {
+                  "call": [
+                   "core.retention.short_of_six_months",
+                   [
+                    {
+                     "c": "Retention"
+                    },
+                    {
+                     "var": "retention_days"
+                    }
+                   ],
+                   {}
+                  ]
+                 },
+                 "conv": null,
+                 "spec": null
+                },
+                " ",
+                {
+                 "v": {
+                  "call": [
+                   "core.retention.six_months",
+                   [
+                    {
+                     "c": "Art. 19(1)"
+                    }
+                   ],
+                   {}
+                  ]
+                 },
+                 "conv": null,
+                 "spec": null
+                }
+               ]
+              },
+              {
+               "ifx": [
+                {
+                 "var": "retention_evidence"
+                },
+                {
+                 "f": [
+                  " Evidence: ",
+                  {
+                   "v": {
+                    "var": "retention_evidence"
+                   },
+                   "conv": null,
+                   "spec": null
+                  }
+                 ]
+                },
+                {
+                 "c": ""
+                }
+               ]
+              }
+             ]
+            },
+            "remediation": {
+             "f": [
+              "Increase log retention to ",
+              {
+               "v": {
+                "core": "core.retention.MINIMUM_IN_DAYS"
+               },
+               "conv": null,
+               "spec": null
+              },
+              "; currently ",
+              {
+               "v": {
+                "var": "retention_days"
+               },
+               "conv": null,
+               "spec": null
+              },
+              " days."
+             ]
+            },
+            "gap_type": {
+             "enum": "GapType.CODE"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "pre": [
+   {
+    "let": "risk",
+    "value": {
+     "method": [
+      {
+       "method": [
+        {
+         "or": [
+          {
+           "attr": [
+            {
+             "var": "ctx"
+            },
+            "risk_classification"
+           ]
+          },
+          {
+           "c": ""
+          }
+         ]
+        },
+        "lower",
+        []
+       ]
+      },
+      "strip",
+      []
+     ]
+    }
+   },
+   {
+    "let": "conf",
+    "value": {
+     "method": [
+      {
+       "method": [
+        {
+         "or": [
+          {
+           "attr": [
+            {
+             "var": "ctx"
+            },
+            "risk_classification_confidence"
+           ]
+          },
+          {
+           "c": ""
+          }
+         ]
+        },
+        "lower",
+        []
+       ]
+      },
+      "strip",
+      []
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "var": "risk"
+          },
+          [
+           [
+            "in",
+            {
+             "self_const": "_NOT_HIGH_RISK_VALUES"
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "var": "conf"
+          },
+          [
+           [
+            "in",
+            {
+             "tuple": [
+              {
+               "c": "high"
+              },
+              {
+               "c": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "return": {
+         "self": [
+          "_not_applicable_result",
+          [
+           {
+            "var": "project_path"
+           },
+           {
+            "or": [
+             {
+              "attr": [
+               {
+                "var": "ctx"
+               },
+               "primary_language"
+              ]
+             },
+             {
+              "c": "unknown"
+             }
+            ]
+           },
+           {
+            "c": "ART19"
+           }
+          ],
+          {
+           "legal_basis": {
+            "c": "Art. 6"
+           },
+           "reason": {
+            "f": [
+             "Art. 19 obligations apply only to providers of high-risk AI systems (as classified under Art. 6). This system has been classified as '",
+             {
+              "v": {
+               "attr": [
+                {
+                 "var": "ctx"
+                },
+                "risk_classification"
+               ]
+              },
+              "conv": null,
+              "spec": null
+             },
+             "' with ",
+             {
+              "v": {
+               "var": "conf"
+              },
+              "conv": null,
+              "spec": null
+             },
+             " confidence."
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "confidence": "MEDIUM",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art19"
+     }
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "not": {
+        "var": "answers"
+       }
+      },
+      "steps": [
+       {
+        "let": "art12",
+        "value": {
+         "answers": {
+          "c": "art12"
+         }
+        }
+       },
+       {
+        "let": "answers",
+        "value": {
+         "dict": [
+          [
+           {
+            "c": "has_log_retention"
+           },
+           {
+            "get": [
+             {
+              "var": "art12"
+             },
+             {
+              "c": "has_retention_config"
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "c": "has_retention_config"
+           },
+           {
+            "get": [
+             {
+              "var": "art12"
+             },
+             {
+              "c": "has_retention_config"
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "c": "retention_days"
+           },
+           {
+            "get": [
+             {
+              "var": "art12"
+             },
+             {
+              "c": "retention_days"
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "c": "retention_evidence"
+           },
+           {
+            "get": [
+             {
+              "var": "art12"
+             },
+             {
+              "c": "retention_evidence"
+             },
+             {
+              "c": ""
+             }
+            ]
+           }
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "has_log_retention",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_log_retention"
+      }
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "has_log_retention"
+        },
+        [
+         [
+          "is",
+          {
+           "c": null
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "let": "has_log_retention",
+        "value": {
+         "get": [
+          {
+           "var": "answers"
+          },
+          {
+           "c": "has_retention_config"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "has_retention_config",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_retention_config"
+      }
+     ]
+    }
+   },
+   {
+    "let": "retention_days",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "retention_days"
+      }
+     ]
+    }
+   },
+   {
+    "let": "retention_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "retention_evidence"
+      },
+      {
+       "c": ""
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART19-OBL-1"
+       },
+       "answer": {
+        "var": "has_log_retention"
+       },
+       "true_description": {
+        "bin": [
+         "+",
+         {
+          "c": "Log retention mechanism detected. Provider keeps automatically generated logs from Art. 12(1)."
+         },
+         {
+          "ifx": [
+           {
+            "var": "retention_evidence"
+           },
+           {
+            "f": [
+             " Evidence: ",
+             {
+              "v": {
+               "var": "retention_evidence"
+              },
+              "conv": null,
+              "spec": null
+             }
+            ]
+           },
+           {
+            "c": ""
+           }
+          ]
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No log retention mechanism detected. Art. 19(1) requires providers to keep logs referred to in Art. 12(1), automatically generated by their high-risk AI systems."
+       },
+       "none_description": {
+        "c": "AI could not determine whether the provider keeps Art. 12(1) logs. Manual review of log storage and retention infrastructure required."
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "fn": [
+       "_make_retention_finding",
+       [],
+       {
+        "has_retention_config": {
+         "var": "has_retention_config"
+        },
+        "retention_days": {
+         "var": "retention_days"
+        },
+        "retention_evidence": {
+         "var": "retention_evidence"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_log_retention"
+       },
+       {
+        "var": "has_log_retention"
+       }
+      ],
+      [
+       {
+        "c": "has_retention_config"
+       },
+       {
+        "var": "has_retention_config"
+       }
+      ],
+      [
+       {
+        "c": "retention_days"
+       },
+       {
+        "var": "retention_days"
+       }
+      ],
+      [
+       {
+        "c": "retention_minimum_days"
+       },
+       {
+        "core": "core.retention.RETENTION_MINIMUM_DAYS"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_log_retention"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 19(1)"
+            },
+            "action": {
+             "c": "Implement log retention for Art. 12(1) logs"
+            },
+            "details": {
+             "c": "Art. 19(1) requires providers to keep automatically generated logs from Art. 12(1). Implement persistent log storage that retains system event logs beyond the current session.\n\nOptions:\n  - File-based: logrotate with daily rotation\n  - Cloud: CloudWatch Logs, Stackdriver, Azure Monitor\n  - Self-hosted: ELK Stack, Loki + Grafana"
+            },
+            "effort": {
+             "c": "2-4 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_retention_config"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 19(1)"
+            },
+            "action": {
+             "f": [
+              "Configure log retention of ",
+              {
+               "v": {
+                "core": "core.retention.MINIMUM_IN_DAYS"
+               },
+               "conv": null,
+               "spec": null
+              }
+             ]
+            },
+            "details": {
+             "f": [
+              {
+               "v": {
+                "call": [
+                 "core.retention.six_months",
+                 [
+                  {
+                   "c": "Art. 19(1)"
+                  }
+                 ],
+                 {}
+                ]
+               },
+               "conv": null,
+               "spec": null
+              },
+              "\n\n  Option A: logrotate (Linux)\n    /var/log/ai-system/*.log {\n        daily\n        rotate ",
+              {
+               "v": {
+                "core": "core.retention.RETENTION_MINIMUM_DAYS"
+               },
+               "conv": null,
+               "spec": null
+              },
+              "\n        compress\n    }\n\n  Option B: Cloud (AWS CloudWatch)\n    aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 365\n    # CloudWatch Logs offers no retention value between 180 and 365 days\n\n  Docker's json-file driver rotates by size, not by date, so a number of files does not set a retention period: send container logs to a store with time-based retention."
+             ]
+            },
+            "effort": {
+             "c": "1 hour"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "has_retention_config"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": true
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "retention_days"
+            }
+           ]
+          },
+          [
+           [
+            "is not",
+            {
+             "c": null
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "sub": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "retention_days"
+            }
+           ]
+          },
+          [
+           [
+            "<",
+            {
+             "core": "core.retention.RETENTION_MINIMUM_DAYS"
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "let": "current_days",
+        "value": {
+         "sub": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "retention_days"
+          }
+         ]
+        }
+       },
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 19(1)"
+            },
+            "action": {
+             "f": [
+              "Increase log retention from ",
+              {
+               "v": {
+                "var": "current_days"
+               },
+               "conv": null,
+               "spec": null
+              },
+              " days to ",
+              {
+               "v": {
+                "core": "core.retention.MINIMUM_IN_DAYS"
+               },
+               "conv": null,
+               "spec": null
+              }
+             ]
+            },
+            "details": {
+             "f": [
+              {
+               "v": {
+                "call": [
+                 "core.retention.short_of_six_months",
+                 [
+                  {
+                   "c": "Current retention"
+                  },
+                  {
+                   "var": "current_days"
+                  }
+                 ],
+                 {}
+                ]
+               },
+               "conv": null,
+               "spec": null
+              },
+              " ",
+              {
+               "v": {
+                "call": [
+                 "core.retention.six_months",
+                 [
+                  {
+                   "c": "Art. 19(1)"
+                  }
+                 ],
+                 {}
+                ]
+               },
+               "conv": null,
+               "spec": null
+              }
+             ]
+            },
+            "effort": {
+             "c": "30 minutes"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "LOW"
+        },
+        "article": {
+         "c": "Art. 19(2)"
+        },
+        "action": {
+         "c": "Check if financial services log integration applies"
+        },
+        "details": {
+         "c": "If the provider is a financial institution subject to Union financial services law, Art. 19(2) requires maintaining AI system logs as part of the documentation kept under relevant financial services law."
+        },
+        "effort": {
+         "c": "1 hour"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 19
+       },
+       "article_title": {
+        "c": "Automatically generated logs"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 19
+       },
+       "article_title": {
+        "c": "Automatically generated logs"
+       },
+       "one_sentence": {
+        "c": "Providers of high-risk AI systems must keep automatically generated logs for at least six months."
+       },
+       "official_summary": {
+        "c": "Art. 19 requires providers to keep the automatically generated logs referred to in Art. 12(1), to the extent such logs are under their control. Logs must be kept for at least six months, unless otherwise provided by applicable Union or national law. Financial institutions must maintain these logs as part of their financial services law documentation."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 12(1)": "Defines the logging requirements that Art. 19 retention applies to",
+         "Art. 26(6)": "Deployer log retention obligations (parallel to provider)",
+         "Art. 72": "Post-market monitoring (logs support this)"
+        }
+       },
+       "recital": {
+        "c": "Recital 71: Logging is required to 'enable traceability, verify compliance, and facilitate post-market monitoring.' Art. 19 ensures these logs are retained."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [
+          "Log retention configuration detection",
+          "Retention period threshold verification: 184 days (at least six months)",
+          "Log storage mechanism detection"
+         ],
+         "partially_automatable": [
+          "Retention period appropriateness to intended purpose",
+          "Log coverage completeness (all Art. 12(1) logs retained)"
+         ],
+         "requires_human_judgment": [
+          "Financial institution log integration assessment",
+          "National law override of 6-month minimum"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) log storage mechanism for Art. 12(1) logs, (2) retention of 184 days (at least six months), (3) financial institutions must integrate into financial services documentation. Based on: ISO/IEC DIS 24970:2025, ISO/IEC 42001:2023."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 19
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 19
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

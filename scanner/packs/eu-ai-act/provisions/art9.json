@@ -1,0 +1,1267 @@
+{
+ "key": "art9",
+ "number": 9,
+ "title": "Risk Management System",
+ "slug": "art09-risk-management",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art9"
+     }
+    }
+   },
+   {
+    "let": "has_risk_docs",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_risk_docs"
+      }
+     ]
+    }
+   },
+   {
+    "let": "risk_doc_paths",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "risk_doc_paths"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_risk_code",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_risk_code_patterns"
+      }
+     ]
+    }
+   },
+   {
+    "let": "risk_code_evidence",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "risk_code_evidence"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_testing",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_testing_infrastructure"
+      }
+     ]
+    }
+   },
+   {
+    "let": "testing_evidence",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "testing_evidence"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_defined_metrics",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_defined_metrics"
+      }
+     ]
+    }
+   },
+   {
+    "let": "metrics_evidence",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "metrics_evidence"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "doc_evidence",
+    "value": {
+     "or": [
+      {
+       "var": "risk_doc_paths"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "let": "code_evidence",
+    "value": {
+     "or": [
+      {
+       "var": "risk_code_evidence"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "let": "test_evidence",
+    "value": {
+     "or": [
+      {
+       "var": "testing_evidence"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART09-OBL-1"
+       },
+       "answer": {
+        "var": "has_risk_docs"
+       },
+       "true_description": {
+        "ifx": [
+         {
+          "var": "risk_doc_paths"
+         },
+         {
+          "f": [
+           "Risk management documentation found: ",
+           {
+            "v": {
+             "join": [
+              {
+               "c": ", "
+              },
+              {
+               "var": "risk_doc_paths"
+              }
+             ]
+            },
+            "conv": null,
+            "spec": null
+           },
+           "."
+          ]
+         },
+         {
+          "c": "Risk management documentation found."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No risk management documentation found. Art. 9(1) requires a risk management system that is established, implemented, documented, and maintained."
+       },
+       "none_description": {
+        "c": "AI could not determine whether risk management documentation exists."
+       },
+       "evidence": {
+        "var": "doc_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART09-OBL-2"
+       },
+       "answer": {
+        "var": "has_risk_docs"
+       },
+       "true_description": {
+        "c": "Risk documentation found. Verify it represents a continuous iterative process with regular systematic review per Art. 9(2)."
+       },
+       "false_description": {
+        "c": "No risk documentation found. Art. 9(2) requires a continuous iterative risk management process throughout the entire lifecycle."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a continuous risk management process exists."
+       },
+       "evidence": {
+        "var": "doc_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART09-OBL-2a"
+       },
+       "answer": {
+        "var": "has_risk_docs"
+       },
+       "true_description": {
+        "c": "Risk documentation found. Verify it identifies and analyzes known and foreseeable risks to health, safety, and fundamental rights per Art. 9(2)(a)."
+       },
+       "false_description": {
+        "c": "No risk identification documentation found. Art. 9(2)(a) requires identification and analysis of known and foreseeable risks."
+       },
+       "none_description": {
+        "c": "AI could not determine whether risk identification has been performed."
+       },
+       "evidence": {
+        "var": "doc_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART09-OBL-2b"
+       },
+       "answer": {
+        "var": "has_risk_docs"
+       },
+       "true_description": {
+        "c": "Risk documentation found. Verify it evaluates risks from intended use AND reasonably foreseeable misuse per Art. 9(2)(b)."
+       },
+       "false_description": {
+        "c": "No risk evaluation documentation found. Art. 9(2)(b) requires risk evaluation for intended use and foreseeable misuse."
+       },
+       "none_description": {
+        "c": "AI could not determine whether misuse risk evaluation exists."
+       },
+       "evidence": {
+        "var": "doc_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART09-OBL-2c"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Post-market monitoring feedback into risk management requires human review. Art. 9(2)(c) requires evaluation of risks based on post-market monitoring data (Art. 72). Cannot be assessed from code alone."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART09-OBL-2d"
+       },
+       "answer": {
+        "var": "has_risk_code"
+       },
+       "true_description": {
+        "ifx": [
+         {
+          "var": "risk_code_evidence"
+         },
+         {
+          "f": [
+           "Risk management code patterns found: ",
+           {
+            "v": {
+             "join": [
+              {
+               "c": ", "
+              },
+              {
+               "var": "risk_code_evidence"
+              }
+             ]
+            },
+            "conv": null,
+            "spec": null
+           },
+           "."
+          ]
+         },
+         {
+          "c": "Risk management code patterns found."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No risk management code patterns detected (guardrails, safety checks, input validation). Art. 9(2)(d) requires adoption of appropriate risk management measures."
+       },
+       "none_description": {
+        "c": "AI could not determine whether risk management measures are implemented in code."
+       },
+       "evidence": {
+        "var": "code_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART09-OBL-4"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Combined effects analysis requires human review. Art. 9(4) requires due consideration of effects from combined application of all Section requirements. Cannot be assessed from code alone."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART09-OBL-5"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Residual risk acceptability requires human judgment. Art. 9(5) requires that residual risk per hazard and overall residual risk be judged acceptable."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART09-OBL-5a"
+       },
+       "answer": {
+        "var": "has_risk_code"
+       },
+       "true_description": {
+        "c": "Safety-by-design patterns found in code. Art. 9(5)(a) requires elimination or reduction of risks through adequate design."
+       },
+       "false_description": {
+        "c": "No safety-by-design patterns detected. Art. 9(5)(a) requires elimination or reduction of risks through adequate design and development."
+       },
+       "none_description": {
+        "c": "AI could not determine whether risks are addressed through design."
+       },
+       "evidence": {
+        "var": "code_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART09-OBL-5b"
+       },
+       "answer": {
+        "var": "has_risk_code"
+       },
+       "true_description": {
+        "c": "Risk mitigation code patterns found. Art. 9(5)(b) requires mitigation and control measures for non-eliminable risks."
+       },
+       "false_description": {
+        "c": "No mitigation code patterns detected. Art. 9(5)(b) requires implementation of adequate mitigation and control measures."
+       },
+       "none_description": {
+        "c": "AI could not determine whether mitigation measures are implemented."
+       },
+       "evidence": {
+        "var": "code_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART09-OBL-5c"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Deployer information and training requires human review. Art. 9(5)(c) requires provision of information per Art. 13 and training to deployers."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART09-OBL-5d"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Deployer context consideration requires human review. Art. 9(5) requires due consideration of deployer's technical knowledge, experience, education, and the presumable context of use."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART09-OBL-6"
+       },
+       "answer": {
+        "var": "has_testing"
+       },
+       "true_description": {
+        "ifx": [
+         {
+          "var": "testing_evidence"
+         },
+         {
+          "f": [
+           "Testing infrastructure found: ",
+           {
+            "v": {
+             "join": [
+              {
+               "c": ", "
+              },
+              {
+               "var": "testing_evidence"
+              }
+             ]
+            },
+            "conv": null,
+            "spec": null
+           },
+           "."
+          ]
+         },
+         {
+          "c": "Testing infrastructure found."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No testing infrastructure detected. Art. 9(6) requires testing to identify appropriate risk management measures and ensure consistent performance."
+       },
+       "none_description": {
+        "c": "AI could not determine whether testing infrastructure exists."
+       },
+       "evidence": {
+        "var": "test_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART09-OBL-8a"
+       },
+       "answer": {
+        "var": "has_testing"
+       },
+       "true_description": {
+        "c": "Testing infrastructure found. Art. 9(8) requires testing throughout development and prior to market placement."
+       },
+       "false_description": {
+        "c": "No testing infrastructure detected. Art. 9(8) requires testing throughout the development process and prior to market placement."
+       },
+       "none_description": {
+        "c": "AI could not determine whether testing is performed throughout development."
+       },
+       "evidence": {
+        "var": "test_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART09-OBL-8b"
+       },
+       "answer": {
+        "var": "has_defined_metrics"
+       },
+       "true_description": {
+        "ifx": [
+         {
+          "var": "metrics_evidence"
+         },
+         {
+          "f": [
+           "Defined metrics found: ",
+           {
+            "v": {
+             "join": [
+              {
+               "c": ", "
+              },
+              {
+               "var": "metrics_evidence"
+              }
+             ]
+            },
+            "conv": null,
+            "spec": null
+           },
+           "."
+          ]
+         },
+         {
+          "c": "Defined metrics and thresholds found."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No defined metrics or probabilistic thresholds detected. Art. 9(8) requires testing against prior defined metrics and probabilistic thresholds appropriate to the intended purpose."
+       },
+       "none_description": {
+        "c": "AI could not determine whether prior defined metrics and probabilistic thresholds are used."
+       },
+       "evidence": {
+        "or": [
+         {
+          "var": "metrics_evidence"
+         },
+         {
+          "c": null
+         }
+        ]
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_risk_docs"
+       },
+       {
+        "var": "has_risk_docs"
+       }
+      ],
+      [
+       {
+        "c": "risk_doc_paths"
+       },
+       {
+        "var": "risk_doc_paths"
+       }
+      ],
+      [
+       {
+        "c": "has_risk_code_patterns"
+       },
+       {
+        "var": "has_risk_code"
+       }
+      ],
+      [
+       {
+        "c": "risk_code_evidence"
+       },
+       {
+        "var": "risk_code_evidence"
+       }
+      ],
+      [
+       {
+        "c": "has_testing_infrastructure"
+       },
+       {
+        "var": "has_testing"
+       }
+      ],
+      [
+       {
+        "c": "testing_evidence"
+       },
+       {
+        "var": "testing_evidence"
+       }
+      ],
+      [
+       {
+        "c": "has_defined_metrics"
+       },
+       {
+        "var": "has_defined_metrics"
+       }
+      ],
+      [
+       {
+        "c": "metrics_evidence"
+       },
+       {
+        "var": "metrics_evidence"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_risk_docs"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 9(1)-(2)"
+            },
+            "action": {
+             "c": "Create risk management plan and risk register"
+            },
+            "details": {
+             "c": "Art. 9(1) requires an established, documented, and maintained risk management system. Create: (1) risk_assessment.md following ISO 14971 or NIST AI RMF, (2) risk_register.csv with risk ID, category, likelihood, severity, mitigation strategy."
+            },
+            "effort": {
+             "c": "8-16 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_risk_code_patterns"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 9(2)(d), 9(5)(a)(b)"
+            },
+            "action": {
+             "c": "Implement code-level risk mitigations"
+            },
+            "details": {
+             "c": "No risk mitigation patterns found. Art. 9(2)(d) requires adopting risk management measures. Implement input validation, output guardrails, safety checks, or content filters as appropriate."
+            },
+            "effort": {
+             "c": "4-16 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_testing_infrastructure"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 9(6), 9(8)"
+            },
+            "action": {
+             "c": "Create testing and evaluation infrastructure"
+            },
+            "details": {
+             "c": "Art. 9(6) requires testing for risk management. Art. 9(8) requires testing against defined metrics and probabilistic thresholds. Create test suites, evaluation scripts, and defined pass/fail thresholds."
+            },
+            "effort": {
+             "c": "8-16 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_defined_metrics"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 9(8)"
+            },
+            "action": {
+             "c": "Define quantitative metrics and probabilistic thresholds"
+            },
+            "details": {
+             "c": "Art. 9(8) explicitly requires 'prior defined metrics and probabilistic thresholds.' Define measurable metrics (accuracy, precision, recall, F1, AUC) with specific threshold values before testing."
+            },
+            "effort": {
+             "c": "4-8 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 9(9)"
+        },
+        "action": {
+         "c": "Assess whether child-specific risk evaluation is required"
+        },
+        "details": {
+         "c": "Art. 9(9) requires consideration of adverse impact on persons under 18 and other vulnerable groups. Determine if this applies to your system."
+        },
+        "effort": {
+         "c": "1-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 9(2)(c)"
+        },
+        "action": {
+         "c": "Establish post-market monitoring feedback into risk management"
+        },
+        "details": {
+         "c": "Art. 9(2)(c) requires evaluation of risks based on post-market monitoring data (Art. 72). Define how deployment data feeds back into the risk register."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 9
+       },
+       "article_title": {
+        "c": "Risk Management System"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 9 is primarily a documentation and process requirement. Automated scanning can detect presence of artifacts but cannot assess quality. Human expert review is essential."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 9
+       },
+       "article_title": {
+        "c": "Risk Management System"
+       },
+       "one_sentence": {
+        "c": "High-risk AI systems must have a continuous risk management system that identifies, analyzes, and mitigates risks throughout the entire lifecycle."
+       },
+       "official_summary": {
+        "c": "Art. 9 requires providers of high-risk AI systems to establish, implement, document, and maintain a risk management system as a continuous iterative process. It must identify known and foreseeable risks to health, safety, and fundamental rights; evaluate risks from intended use and foreseeable misuse; adopt measures that eliminate risks by design, implement mitigations, and communicate residual risks. Testing must use prior defined metrics and probabilistic thresholds. Systems affecting children require specific assessment."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 13": "Transparency and provision of information to deployers",
+         "Art. 15": "Accuracy, robustness, and cybersecurity (testing requirements)",
+         "Art. 60": "Testing in real-world conditions",
+         "Art. 72": "Post-market monitoring (feeds back into risk management)"
+        }
+       },
+       "recital": {
+        "c": "Recitals 65-67: Risk management is the foundation of the high-risk AI framework. Measures must follow the hierarchy: eliminate, then reduce, then mitigate, then communicate."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of risk management documentation",
+          "Detection of risk mitigation code patterns",
+          "Detection of testing infrastructure",
+          "Detection of defined metrics and thresholds"
+         ],
+         "requires_human_judgment": [
+          "Risk identification completeness",
+          "Misuse scenario adequacy",
+          "Post-market monitoring feedback",
+          "Combined effects analysis",
+          "Residual risk acceptability",
+          "Deployer information and training sufficiency"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) documented risk management system maintained throughout lifecycle, (2) risk register with identified risks, (3) documented intended use and foreseeable misuse, (4) risk mitigation measures in code, (5) testing with quantitative metrics and probabilistic thresholds, (6) child-specific risk assessment (if applicable). Based on: ISO 14971, ISO/IEC 23894:2023, NIST AI RMF."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 9
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 9
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

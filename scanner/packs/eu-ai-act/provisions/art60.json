@@ -1,0 +1,583 @@
+{
+ "key": "art60",
+ "number": 60,
+ "title": "Testing of high-risk AI systems in real world conditions",
+ "slug": "art60-real-world-testing",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art60"
+     }
+    }
+   },
+   {
+    "let": "has_testing_plan",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_testing_plan"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_incident_reporting_for_testing",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_incident_reporting_for_testing"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_authority_notification_procedure",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_authority_notification_procedure"
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART60-OBL-4"
+       },
+       "answer": {
+        "var": "has_testing_plan"
+       },
+       "true_description": {
+        "c": "Real-world testing plan detected. Verify it covers: (a) submission to market surveillance authority, (b) authority approval, (c) EU database registration with unique ID, (d) provider EU establishment or legal representative, (e) data transfer safeguards, (f) 6-month duration limit, (g) vulnerable group protections, (h) deployer instructions per Art. 13, (i) informed consent per Art. 61, (j) effective oversight by qualified persons, (k) reversibility of AI decisions."
+       },
+       "false_description": {
+        "c": "No real-world testing plan detected. Art. 60(4) requires providers to draw up a testing plan and submit it to the market surveillance authority before conducting testing in real world conditions. The plan must address all 12 conditions in Art. 60(4)(a)-(l)."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a real-world testing plan exists. Art. 60(4) requires a comprehensive testing plan submitted to the market surveillance authority."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART60-OBL-7"
+       },
+       "answer": {
+        "var": "has_incident_reporting_for_testing"
+       },
+       "true_description": {
+        "c": "Incident reporting procedure for real-world testing detected. Verify it covers: (a) serious incident reporting to market surveillance authority per Art. 73, (b) immediate mitigation measures or testing suspension, (c) prompt recall procedure upon testing termination."
+       },
+       "false_description": {
+        "c": "No incident reporting procedure for real-world testing detected. Art. 60(7) requires: reporting serious incidents to the national market surveillance authority per Art. 73, adopting immediate mitigation measures or suspending testing, and establishing a prompt recall procedure."
+       },
+       "none_description": {
+        "c": "AI could not determine whether an incident reporting procedure for real-world testing exists. Art. 60(7) requires incident reporting, mitigation, and recall procedures."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART60-OBL-8"
+       },
+       "answer": {
+        "var": "has_authority_notification_procedure"
+       },
+       "true_description": {
+        "c": "Authority notification procedure detected. Verify it covers notifying the market surveillance authority of: (a) testing suspension or termination, and (b) final outcomes of testing."
+       },
+       "false_description": {
+        "c": "No authority notification procedure detected. Art. 60(8) requires providers to notify the national market surveillance authority of the suspension or termination of testing and the final outcomes."
+       },
+       "none_description": {
+        "c": "AI could not determine whether an authority notification procedure exists. Art. 60(8) requires notification of testing suspension/termination and outcomes."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART60-OBL-9"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Liability for real-world testing damage requires human review. Art. 60(9) states the provider shall be liable under applicable Union and national liability law for any damage caused during real-world testing. Verify insurance policies, liability coverage, and indemnification agreements."
+        },
+        "remediation": {
+         "c": "Obtain appropriate liability insurance or indemnification coverage for real-world testing. Consult legal counsel to ensure compliance with applicable Union and national liability law."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_testing_plan"
+       },
+       {
+        "var": "has_testing_plan"
+       }
+      ],
+      [
+       {
+        "c": "has_incident_reporting_for_testing"
+       },
+       {
+        "var": "has_incident_reporting_for_testing"
+       }
+      ],
+      [
+       {
+        "c": "has_authority_notification_procedure"
+       },
+       {
+        "var": "has_authority_notification_procedure"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_testing_plan"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 60(4)"
+            },
+            "action": {
+             "c": "Create a real-world testing plan per Annex IX"
+            },
+            "details": {
+             "c": "Art. 60(4) requires a comprehensive testing plan before conducting real-world testing. The plan must cover all 12 conditions:\n  - Testing plan submission to market surveillance authority\n  - Authority approval obtained before testing begins\n  - EU database registration with unique identification number\n  - Provider established in the Union or legal representative appointed\n  - Data transfer safeguards for third countries\n  - Testing duration limited to 6 months (extendable by 6 months)\n  - Vulnerable group protections (age, disability)\n  - Deployer instructions per Art. 13\n  - Informed consent procedures per Art. 61\n  - Effective oversight by qualified persons\n  - Reversibility of AI system decisions\n\nUse Annex IX as the template for the testing plan content."
+            },
+            "effort": {
+             "c": "16-40 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_incident_reporting_for_testing"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 60(7)"
+            },
+            "action": {
+             "c": "Create incident reporting and mitigation procedure for real-world testing"
+            },
+            "details": {
+             "c": "Art. 60(7) requires:\n  - Serious incident reporting to national market surveillance authority per Art. 73\n  - Immediate mitigation measures or testing suspension upon serious incident\n  - Prompt recall procedure for the AI system upon testing termination\n\nCreate a dedicated testing incident response plan that covers detection, assessment, mitigation, authority notification, and recall procedures."
+            },
+            "effort": {
+             "c": "8-16 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_authority_notification_procedure"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 60(8)"
+            },
+            "action": {
+             "c": "Create authority notification procedure for testing outcomes"
+            },
+            "details": {
+             "c": "Art. 60(8) requires notifying the market surveillance authority of:\n  - Testing suspension or termination\n  - Final outcomes of real-world testing\n\nEstablish a procedure for formal notification including contact details, templates, and timeline for communication."
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "HIGH"
+        },
+        "article": {
+         "c": "Art. 60(9)"
+        },
+        "action": {
+         "c": "Verify liability coverage for real-world testing damage"
+        },
+        "details": {
+         "c": "Art. 60(9) states providers shall be liable for any damage caused during real-world testing. Verify:\n  - Adequate insurance policies or indemnification agreements\n  - Coverage aligned with Union and national liability law\n  - Coverage scope includes all test subjects and affected persons"
+        },
+        "effort": {
+         "c": "4-8 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 60(4)"
+        },
+        "action": {
+         "c": "Verify real-world testing plan meets all 12 conditions"
+        },
+        "details": {
+         "c": "Even if a testing plan exists, verify it addresses all conditions in Art. 60(4)(a)-(l) including informed consent per Art. 61, vulnerable group protections, and effective oversight provisions."
+        },
+        "effort": {
+         "c": "4-8 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 60
+       },
+       "article_title": {
+        "c": "Testing of high-risk AI systems in real world conditions"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 60 applies to providers or prospective providers testing high-risk AI systems listed in Annex III or covered by the Union harmonisation legislation listed in Section A of Annex I in real world conditions outside AI regulatory sandboxes. Testing is subject to the approval procedure in Art. 60(4)(b); if the market surveillance authority does not answer within 30 days, approval is deemed granted where national law permits tacit approval. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 60
+       },
+       "article_title": {
+        "c": "Testing of high-risk AI systems in real world conditions"
+       },
+       "one_sentence": {
+        "c": "Providers or prospective providers testing high-risk AI systems listed in Annex III or covered by the Union harmonisation legislation listed in Section A of Annex I in real world conditions must follow the testing-plan, incident-reporting and authority-notification rules in Art. 60."
+       },
+       "official_summary": {
+        "c": "Art. 60 governs testing of high-risk AI systems listed in Annex III or covered by the Union harmonisation legislation listed in Section A of Annex I in real world conditions outside AI regulatory sandboxes. Providers or prospective providers must: (1) draw up a real-world testing plan and submit it to the market surveillance authority (Art. 60(4)(a)); (2) meet all conditions in Art. 60(4), points (a) to (k), including the approval procedure, registration as specified in point (c) (with a Union-wide unique single identification number where that point requires one), informed consent or the law-enforcement alternative in point (i), effective oversight, and effectively reversible and disregardable predictions, recommendations or decisions; (3) report serious incidents and adopt immediate mitigation measures or suspend/terminate testing as required by Art. 60(7); (4) notify the authority of suspension or termination and final outcomes (Art. 60(8)); and (5) bear liability under applicable Union and national liability law for damage caused in the course of testing (Art. 60(9))."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 6": "High-risk classification (prerequisite for Art. 60)",
+         "Art. 13": "Transparency — deployer instructions referenced in Art. 60(4)(j)",
+         "Art. 57": "AI regulatory sandboxes (Art. 60 is for testing OUTSIDE sandboxes)",
+         "Art. 61": "Informed consent of test subjects referenced in Art. 60(4)(k)",
+         "Art. 73": "Serious incident reporting referenced in Art. 60(7)",
+         "Annex III": "High-risk AI system categories (Art. 60 applies to Annex III systems and to systems covered by the Union harmonisation legislation listed in Section A of Annex I)",
+         "Annex IX": "Information to be submitted upon the registration of high-risk AI systems listed in Annex III in relation to testing in real world conditions in accordance with Article 60"
+        }
+       },
+       "recital": {
+        "c": "Recital 140: Testing in real world conditions outside regulatory sandboxes should be subject to specific conditions and safeguards to protect the rights and safety of test subjects."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Testing plan documentation detection",
+          "Incident reporting procedure detection",
+          "Authority notification procedure detection"
+         ],
+         "requires_human_judgment": [
+          "Whether testing plan meets all 12 conditions of Art. 60(4)",
+          "Whether authority approval has been obtained",
+          "Whether informed consent procedures are adequate per Art. 61",
+          "Whether oversight persons are suitably qualified",
+          "Whether liability coverage is adequate",
+          "Whether data transfer safeguards are appropriate"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) documented real-world testing plan per Annex IX, (2) authority submission and approval records, (3) EU database registration with unique ID, (4) incident reporting procedure per Art. 73, (5) testing suspension/mitigation protocol, (6) recall procedure, (7) authority notification procedure for outcomes, (8) liability insurance or indemnification. Based on: EU AI Act Art. 60, Annex IX."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 60
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 60
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

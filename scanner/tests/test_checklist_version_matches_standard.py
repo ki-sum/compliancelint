@@ -9,6 +9,7 @@ import os
 import re
 
 import pytest
+from conftest import provision_text  # noqa: E402
 
 MODULES = os.path.join(os.path.dirname(__file__), "..", "modules")
 WITH_STANDARD = sorted(os.path.basename(os.path.dirname(p))
@@ -24,6 +25,5 @@ def test_checklist_version_in_module_text_matches_standard(module):
     with open(os.path.join(MODULES, module, "interim-standard.json"), encoding="utf-8") as f:
         standard_id = json.load(f)["_metadata"]["standard_id"]
     version = re.search(r"-v(\d+\.\d+)$", standard_id).group(1)
-    with open(os.path.join(MODULES, module, "module.py"), encoding="utf-8") as f:
-        named = set(re.findall(r"Compliance Checklist v(\d+\.\d+)", f.read()))
+    named = set(re.findall(r"Compliance Checklist v(\d+\.\d+)", provision_text(module)))
     assert named <= {version}, f"{module}: module text names v{sorted(named)}, standard is {standard_id}"

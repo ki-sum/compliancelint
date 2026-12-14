@@ -17,7 +17,7 @@ import os
 import re
 import tempfile
 
-from conftest import _load_module
+from conftest import _load_module, provision_of, provision_reads
 from core.answers import SHARED_ANSWER_FIELDS, resolve_answers
 from core.context import ProjectContext, _build_answers_template
 from core.protocol import BaseArticleModule
@@ -85,15 +85,14 @@ def test_every_duplicated_field_read_across_sections_is_a_shared_field():
                 for obl in json.load(f).get("obligations", []):
                     if obl.get("context_skip_field"):
                         read_flat.add(obl["context_skip_field"])
-    sources = [os.path.join(scanner, "core", "protocol.py")] + [
-        os.path.join(scanner, "modules", d, "module.py") for d in os.listdir(os.path.join(scanner, "modules"))
-        if os.path.isfile(os.path.join(scanner, "modules", d, "module.py"))
-    ]
-    for path in sources:
-        with open(path, encoding="utf-8") as f:
-            src = f.read()
-        read_flat |= set(re.findall(r'(?:flat|_answers_flat\(ctx\))\.get\("([a-z0-9_]+)"\)', src))
-        read_flat |= set(re.findall(r'_shared_answer\(ctx, "([a-z0-9_]+)"\)', src))
+    with open(os.path.join(scanner, "core", "protocol.py"), encoding="utf-8") as f:
+        src = f.read()
+    read_flat |= set(re.findall(r'(?:flat|_answers_flat\(ctx\))\.get\("([a-z0-9_]+)"\)', src))
+    read_flat |= set(re.findall(r'_shared_answer\(ctx, "([a-z0-9_]+)"\)', src))
+    from core.pack_module import article_entries
+    for entry in article_entries():
+        reads = provision_reads(provision_of(entry))
+        read_flat |= reads["flat"] | reads["shared"]
     assert duplicated & read_flat == set(SHARED_ANSWER_FIELDS)
 
 

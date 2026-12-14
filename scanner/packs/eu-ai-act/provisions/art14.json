@@ -1,0 +1,603 @@
+{
+ "key": "art14",
+ "number": 14,
+ "title": "Human Oversight",
+ "slug": "art14-human-oversight",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art14"
+     }
+    }
+   },
+   {
+    "let": "has_oversight",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_human_oversight"
+      }
+     ]
+    }
+   },
+   {
+    "let": "oversight_evidence",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "oversight_evidence"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_override",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_override_mechanism"
+      }
+     ]
+    }
+   },
+   {
+    "let": "override_evidence",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "override_evidence"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "ov_evidence",
+    "value": {
+     "or": [
+      {
+       "var": "oversight_evidence"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "let": "or_evidence",
+    "value": {
+     "or": [
+      {
+       "var": "override_evidence"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART14-OBL-1"
+       },
+       "answer": {
+        "var": "has_oversight"
+       },
+       "true_description": {
+        "ifx": [
+         {
+          "var": "oversight_evidence"
+         },
+         {
+          "f": [
+           "Human oversight mechanisms found: ",
+           {
+            "v": {
+             "join": [
+              {
+               "c": ", "
+              },
+              {
+               "var": "oversight_evidence"
+              }
+             ]
+            },
+            "conv": null,
+            "spec": null
+           },
+           "."
+          ]
+         },
+         {
+          "c": "Human oversight mechanisms found."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No human oversight mechanisms detected. Art. 14(1) requires systems to be designed for effective oversight by natural persons."
+       },
+       "none_description": {
+        "c": "AI could not determine whether human oversight mechanisms exist."
+       },
+       "evidence": {
+        "var": "ov_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART14-OBL-2"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Risk prevention effectiveness of human oversight requires human review. Art. 14(2) requires oversight to prevent or minimise risks to health, safety, or fundamental rights from intended use and foreseeable misuse."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART14-OBL-3"
+       },
+       "answer": {
+        "var": "has_override"
+       },
+       "true_description": {
+        "ifx": [
+         {
+          "var": "override_evidence"
+         },
+         {
+          "f": [
+           "Override/control mechanisms found: ",
+           {
+            "v": {
+             "join": [
+              {
+               "c": ", "
+              },
+              {
+               "var": "override_evidence"
+              }
+             ]
+            },
+            "conv": null,
+            "spec": null
+           },
+           "."
+          ]
+         },
+         {
+          "c": "Override/control mechanisms found."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No override or control mechanisms detected. Art. 14(3) requires oversight measures commensurate with risks, built into the system or provided for deployer implementation."
+       },
+       "none_description": {
+        "c": "AI could not determine whether override mechanisms exist."
+       },
+       "evidence": {
+        "var": "or_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART14-OBL-4"
+       },
+       "answer": {
+        "var": "has_oversight"
+       },
+       "true_description": {
+        "c": "Human oversight infrastructure found. Verify deployers are enabled to: (a) understand capabilities/limitations, (b) be aware of automation bias, (c) interpret output, (d) override/reverse output, (e) interrupt system."
+       },
+       "false_description": {
+        "c": "No human oversight infrastructure detected. Art. 14(4) requires deployers to be enabled to understand, monitor, interpret, override, and interrupt the system."
+       },
+       "none_description": {
+        "c": "AI could not determine whether deployer oversight enablement exists."
+       },
+       "evidence": {
+        "var": "ov_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_human_oversight"
+       },
+       {
+        "var": "has_oversight"
+       }
+      ],
+      [
+       {
+        "c": "oversight_evidence"
+       },
+       {
+        "var": "oversight_evidence"
+       }
+      ],
+      [
+       {
+        "c": "has_override_mechanism"
+       },
+       {
+        "var": "has_override"
+       }
+      ],
+      [
+       {
+        "c": "override_evidence"
+       },
+       {
+        "var": "override_evidence"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_human_oversight"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 14(1), 14(4)"
+            },
+            "action": {
+             "c": "Implement human oversight mechanisms"
+            },
+            "details": {
+             "c": "Art. 14(1) requires systems designed for effective human oversight. Art. 14(4) requires deployers to be enabled to: understand the system, be aware of automation bias, interpret output, override decisions, and interrupt the system. Implement approval flows, review queues, or manual review gates."
+            },
+            "effort": {
+             "c": "8-24 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_override_mechanism"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 14(3), 14(4)(d)(e)"
+            },
+            "action": {
+             "c": "Add override and stop mechanisms"
+            },
+            "details": {
+             "c": "Art. 14(4)(d) requires ability to override/reverse output. Art. 14(4)(e) requires a stop button or similar. Implement: kill switch, manual override, emergency stop."
+            },
+            "effort": {
+             "c": "4-8 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 14(4)(b)"
+        },
+        "action": {
+         "c": "Add automation bias awareness mechanisms"
+        },
+        "details": {
+         "c": "Art. 14(4)(b) requires awareness of automation bias tendency. Present outputs as suggestions, show confidence scores, add deliberate friction for high-stakes decisions."
+        },
+        "effort": {
+         "c": "4-8 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 14
+       },
+       "article_title": {
+        "c": "Human Oversight"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 14 requires both technical mechanisms and organizational measures. Automated scanning detects technical patterns but cannot assess organizational oversight effectiveness."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 14
+       },
+       "article_title": {
+        "c": "Human Oversight"
+       },
+       "one_sentence": {
+        "c": "High-risk AI systems must be designed for effective human oversight, with measures proportionate to risks and deployer capabilities."
+       },
+       "official_summary": {
+        "c": "Art. 14 requires systems to be designed for effective human oversight during use. Oversight must prevent risks to health, safety, and fundamental rights. Deployers must be enabled to understand, monitor, interpret, override, and interrupt the system. Biometric identification systems require dual-person verification of results."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 9": "Risk management (oversight linked to risk mitigation)",
+         "Art. 13": "Transparency (deployer information enables oversight)",
+         "Art. 26": "Deployer obligations (oversight implementation)",
+         "Annex III(1)(a)": "Biometric identification (dual verification requirement)"
+        }
+       },
+       "recital": {
+        "c": "Recital 73: Human oversight is crucial to minimise risks. Natural persons must be able to understand and override AI decisions."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of human-in-the-loop patterns",
+          "Detection of override/stop mechanisms",
+          "Detection of monitoring dashboards",
+          "Detection of automation bias warnings"
+         ],
+         "requires_human_judgment": [
+          "Whether oversight is truly 'effective'",
+          "Whether measures are commensurate with risks",
+          "Whether deployers can genuinely understand and override"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) human-in-the-loop mechanism, (2) override/stop capability, (3) deployer documentation for oversight, (4) dual-person verification for biometric systems. Based on: ISO/IEC 42001:2023."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 14
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 14
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,514 @@
+{
+ "key": "art72",
+ "number": 72,
+ "title": "Post-Market Monitoring by Providers",
+ "slug": "art72-post-market-monitoring",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art72"
+     }
+    }
+   },
+   {
+    "let": "has_pmm_system",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_pmm_system"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_active_data_collection",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_active_data_collection"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_pmm_plan",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_pmm_plan"
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART72-OBL-1"
+       },
+       "answer": {
+        "var": "has_pmm_system"
+       },
+       "true_description": {
+        "c": "Post-market monitoring system detected. Verify it is documented and proportionate to the nature and risks of the AI system per Art. 72(1)."
+       },
+       "false_description": {
+        "c": "No post-market monitoring system detected. Art. 72(1) requires providers to establish and document a post-market monitoring system proportionate to the nature of the AI technology and the risks of the high-risk AI system."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a post-market monitoring system is in place. Art. 72(1) requires providers to establish and document such a system."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART72-OBL-2"
+       },
+       "answer": {
+        "var": "has_active_data_collection"
+       },
+       "true_description": {
+        "c": "Active data collection and compliance evaluation mechanisms detected. Verify they systematically collect, document, and analyse relevant data throughout the system's lifetime per Art. 72(2)."
+       },
+       "false_description": {
+        "c": "No active data collection or compliance evaluation detected. Art. 72(2) requires the post-market monitoring system to actively and systematically collect, document, and analyse relevant data to evaluate continuous compliance throughout the AI system's lifetime."
+       },
+       "none_description": {
+        "c": "AI could not determine whether active data collection and compliance evaluation mechanisms exist. Art. 72(2) requires systematic data collection and analysis throughout the system's lifetime."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART72-OBL-3"
+       },
+       "answer": {
+        "var": "has_pmm_plan"
+       },
+       "true_description": {
+        "c": "Post-market monitoring plan detected. Verify it is included as part of the technical documentation referred to in Annex IV per Art. 72(3)."
+       },
+       "false_description": {
+        "c": "No post-market monitoring plan detected. Art. 72(3) requires the monitoring system to be based on a post-market monitoring plan that is part of the Annex IV technical documentation."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a post-market monitoring plan exists. Art. 72(3) requires a plan as part of Annex IV technical documentation."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_pmm_system"
+       },
+       {
+        "var": "has_pmm_system"
+       }
+      ],
+      [
+       {
+        "c": "has_active_data_collection"
+       },
+       {
+        "var": "has_active_data_collection"
+       }
+      ],
+      [
+       {
+        "c": "has_pmm_plan"
+       },
+       {
+        "var": "has_pmm_plan"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_pmm_system"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 72(1)"
+            },
+            "action": {
+             "c": "Establish and document a post-market monitoring system"
+            },
+            "details": {
+             "c": "Art. 72(1) requires a post-market monitoring system proportionate to the nature and risks of your AI system. Create documentation covering:\n  - Monitoring objectives and scope\n  - Data sources and collection methods\n  - Analysis procedures and frequency\n  - Escalation and corrective action procedures\n  - Roles and responsibilities\n\nConsider using docs/post-market-monitoring.md as the primary document."
+            },
+            "effort": {
+             "c": "8-16 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_active_data_collection"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 72(2)"
+            },
+            "action": {
+             "c": "Implement active data collection and compliance evaluation"
+            },
+            "details": {
+             "c": "Art. 72(2) requires actively collecting, documenting, and analysing relevant data throughout the system's lifetime. Implement:\n  - Performance metrics collection (accuracy, drift, latency)\n  - User feedback collection mechanisms\n  - Automated compliance evaluation checks\n  - Regular analysis and reporting cadence"
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_pmm_plan"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 72(3)"
+            },
+            "action": {
+             "c": "Create a post-market monitoring plan for Annex IV documentation"
+            },
+            "details": {
+             "c": "Art. 72(3) requires a post-market monitoring plan as part of the Annex IV technical documentation. The plan should specify:\n  - What data will be collected and how\n  - Monitoring frequency and review cadence\n  - Thresholds for corrective actions\n  - Integration with incident reporting (Art. 73)"
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 72(1)"
+        },
+        "action": {
+         "c": "Verify monitoring system proportionality to AI system risks"
+        },
+        "details": {
+         "c": "Art. 72(1) requires the monitoring system to be proportionate to the nature and risks of your specific AI system. Review whether monitoring depth and frequency match your system's risk profile."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 72
+       },
+       "article_title": {
+        "c": "Post-Market Monitoring by Providers"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 72 is a provider obligation for high-risk AI systems. Post-market monitoring requires ongoing operational commitment beyond initial documentation. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 72
+       },
+       "article_title": {
+        "c": "Post-Market Monitoring by Providers"
+       },
+       "one_sentence": {
+        "c": "Providers of high-risk AI systems must establish a post-market monitoring system proportionate to the nature and risks of the AI system."
+       },
+       "official_summary": {
+        "c": "Art. 72 requires providers of high-risk AI systems to establish and document a post-market monitoring system that is proportionate to the nature of the AI technology and the risks of the system. The system must actively and systematically collect, document, and analyse relevant data throughout the AI system's lifetime to evaluate continuous compliance (Art. 72(2)). It must be based on a post-market monitoring plan that is part of the Annex IV technical documentation (Art. 72(3)). For products covered by Annex I Union harmonisation legislation, the AI monitoring may be integrated into existing post-market monitoring systems (Art. 72(4))."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 6": "High-risk classification (prerequisite for Art. 72)",
+         "Art. 9": "Risk management system (complementary risk processes)",
+         "Art. 11": "Technical documentation including Annex IV",
+         "Art. 12(2)(b)": "Record-keeping must support post-market monitoring",
+         "Art. 73": "Serious incident reporting (triggered by monitoring findings)",
+         "Annex IV": "Technical documentation requirements including PMM plan"
+        }
+       },
+       "recital": {
+        "c": "Recital 93: Post-market monitoring is essential for providers to ensure that AI systems continue to comply with requirements throughout their lifecycle and to identify potential risks after deployment."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Post-market monitoring system documentation detection",
+          "Active data collection mechanism detection",
+          "Post-market monitoring plan existence detection"
+         ],
+         "requires_human_judgment": [
+          "Whether the monitoring system is proportionate to specific risks",
+          "Whether data collection is sufficiently comprehensive",
+          "Whether the PMM plan adequately covers Annex IV requirements",
+          "Whether integration with existing monitoring is appropriate (Annex I products)"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) documented post-market monitoring system proportionate to AI system risks, (2) active data collection and compliance evaluation throughout system lifetime, (3) post-market monitoring plan included in Annex IV technical documentation. Based on: ISO/IEC 42001:2023, ISO 9001:2015 (post-delivery activities)."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 72
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 72
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

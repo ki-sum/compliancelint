@@ -1,0 +1,1010 @@
+{
+ "key": "art51",
+ "number": 51,
+ "title": "Classification of General-Purpose AI Models with Systemic Risk",
+ "slug": "art51-gpai-classification",
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art51"
+     }
+    }
+   },
+   {
+    "let": "is_gpai_model",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "is_gpai_model"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_high_impact_capabilities",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_high_impact_capabilities"
+      }
+     ]
+    }
+   },
+   {
+    "let": "training_compute_exceeds_threshold",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "training_compute_exceeds_threshold"
+      }
+     ]
+    }
+   },
+   {
+    "let": "training_compute_flops",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "training_compute_flops"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_commission_designation",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_commission_designation"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_systemic_risk_assessment",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_systemic_risk_assessment"
+      }
+     ]
+    }
+   },
+   {
+    "let": "reasoning",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "reasoning"
+      },
+      {
+       "c": ""
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART51-CLS-1"
+       },
+       "answer": {
+        "var": "has_systemic_risk_assessment"
+       },
+       "true_description": {
+        "c": "Systemic risk classification assessment found. Verify the assessment covers all Art. 51(1) criteria: (a) high impact capabilities evaluated via appropriate technical tools, methodologies, indicators and benchmarks; and (b) any Commission designation per Annex XIII criteria."
+       },
+       "false_description": {
+        "c": "No systemic risk classification assessment found. Art. 51(1) requires GPAI model providers to classify their models for systemic risk based on high impact capabilities or Commission decision."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a systemic risk classification assessment exists. Art. 51(1) requires assessment of whether the GPAI model has high impact capabilities or has been designated by the Commission."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "training_compute_exceeds_threshold"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART51-CLS-2"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NON_COMPLIANT"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "f": [
+              "Training compute exceeds 10^25 FLOPs threshold",
+              {
+               "v": {
+                "ifx": [
+                 {
+                  "var": "training_compute_flops"
+                 },
+                 {
+                  "bin": [
+                   "+",
+                   {
+                    "bin": [
+                     "+",
+                     {
+                      "c": " ("
+                     },
+                     {
+                      "call": [
+                       "str",
+                       [
+                        {
+                         "var": "training_compute_flops"
+                        }
+                       ]
+                      ]
+                     }
+                    ]
+                   },
+                   {
+                    "c": ")"
+                   }
+                  ]
+                 },
+                 {
+                  "c": ""
+                 }
+                ]
+               },
+               "conv": null,
+               "spec": null
+              },
+              ". Per Art. 51(2), this model is PRESUMED to have high impact capabilities and is classified as a GPAI model with systemic risk. ",
+              {
+               "v": {
+                "var": "reasoning"
+               },
+               "conv": null,
+               "spec": null
+              },
+              " This classification triggers additional obligations under Art. 55."
+             ]
+            },
+            "remediation": {
+             "c": "If the model's training compute exceeds 10^25 FLOPs, it is presumed systemic risk. Comply with Art. 55 obligations (model evaluation, adversarial testing, incident reporting, cybersecurity). Contact the AI Office to notify of the classification."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "training_compute_exceeds_threshold"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART51-CLS-2"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "f": [
+              "Training compute reported below 10^25 FLOPs threshold",
+              {
+               "v": {
+                "ifx": [
+                 {
+                  "var": "training_compute_flops"
+                 },
+                 {
+                  "bin": [
+                   "+",
+                   {
+                    "bin": [
+                     "+",
+                     {
+                      "c": " ("
+                     },
+                     {
+                      "call": [
+                       "str",
+                       [
+                        {
+                         "var": "training_compute_flops"
+                        }
+                       ]
+                      ]
+                     }
+                    ]
+                   },
+                   {
+                    "c": ")"
+                   }
+                  ]
+                 },
+                 {
+                  "c": ""
+                 }
+                ]
+               },
+               "conv": null,
+               "spec": null
+              },
+              ". The Art. 51(2) presumption does not apply, but the model may still be classified as systemic risk under Art. 51(1)(a) based on high impact capabilities, or Art. 51(1)(b) via Commission decision."
+             ]
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART51-CLS-2"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "c": "Training compute could not be determined. Art. 51(2) presumes high impact capabilities when cumulative training compute exceeds 10^25 FLOPs. Review model documentation for training compute figures."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART51-EMP-3"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Commission empowerment to update the 10^25 FLOPs threshold via delegated acts (Art. 97). Not a provider obligation. Monitor for Commission delegated acts that may amend the thresholds in Art. 51(1) and (2) as technology evolves."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "training_compute_exceeds_threshold"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "let": "classification_result",
+        "value": {
+         "c": "PRESUMED_SYSTEMIC_RISK (training compute exceeds 10^25 FLOPs threshold)"
+        }
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "has_high_impact_capabilities"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "let": "classification_result",
+        "value": {
+         "c": "POTENTIALLY_SYSTEMIC_RISK (high impact capabilities reported)"
+        }
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "has_commission_designation"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "let": "classification_result",
+        "value": {
+         "c": "COMMISSION_DESIGNATED (designated via Art. 51(1)(b))"
+        }
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_gpai_model"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "let": "classification_result",
+        "value": {
+         "c": "NOT_GPAI_MODEL (Art. 51 does not apply)"
+        }
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "let": "classification_result",
+        "value": {
+         "c": "UNDETERMINED (insufficient information for classification)"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "is_gpai_model"
+       },
+       {
+        "var": "is_gpai_model"
+       }
+      ],
+      [
+       {
+        "c": "has_high_impact_capabilities"
+       },
+       {
+        "var": "has_high_impact_capabilities"
+       }
+      ],
+      [
+       {
+        "c": "training_compute_exceeds_threshold"
+       },
+       {
+        "var": "training_compute_exceeds_threshold"
+       }
+      ],
+      [
+       {
+        "c": "training_compute_flops"
+       },
+       {
+        "var": "training_compute_flops"
+       }
+      ],
+      [
+       {
+        "c": "has_commission_designation"
+       },
+       {
+        "var": "has_commission_designation"
+       }
+      ],
+      [
+       {
+        "c": "has_systemic_risk_assessment"
+       },
+       {
+        "var": "has_systemic_risk_assessment"
+       }
+      ],
+      [
+       {
+        "c": "reasoning"
+       },
+       {
+        "var": "reasoning"
+       }
+      ],
+      [
+       {
+        "c": "classification_result"
+       },
+       {
+        "var": "classification_result"
+       }
+      ],
+      [
+       {
+        "c": "note"
+       },
+       {
+        "c": "Art. 51 classification determines whether a GPAI model has systemic risk. The 10^25 FLOPs threshold creates a presumption but is not the only path — models with high impact capabilities or Commission designation also qualify. Final classification always requires expert review."
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "let": "classification",
+    "value": {
+     "get": [
+      {
+       "var": "details"
+      },
+      {
+       "c": "classification_result"
+      },
+      {
+       "c": ""
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "CRITICAL"
+        },
+        "article": {
+         "c": "Art. 51(1)"
+        },
+        "action": {
+         "c": "Complete GPAI model systemic risk classification assessment"
+        },
+        "details": {
+         "c": "Evaluate whether your GPAI model has systemic risk under Art. 51(1): (1) Does it have high impact capabilities (evaluated via appropriate technical tools, methodologies, indicators, and benchmarks)? (2) Has the Commission designated it based on Annex XIII criteria? Document the assessment reasoning and conclusion."
+        },
+        "effort": {
+         "c": "4-8 hours (may require technical evaluation and legal counsel)"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "training_compute_exceeds_threshold"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 51(2)"
+            },
+            "action": {
+             "c": "Address 10^25 FLOPs presumption of systemic risk"
+            },
+            "details": {
+             "c": "Training compute exceeds the 10^25 FLOPs threshold. Per Art. 51(2), the model is PRESUMED to have high impact capabilities. This triggers Art. 55 obligations: model evaluation, adversarial testing, serious incident tracking and reporting, and adequate cybersecurity protection. Notify the AI Office of the classification."
+            },
+            "effort": {
+             "c": "Significant — plan for comprehensive Art. 55 compliance work"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "or": [
+        {
+         "cmp": [
+          {
+           "c": "SYSTEMIC_RISK"
+          },
+          [
+           [
+            "in",
+            {
+             "var": "classification"
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "c": "DESIGNATED"
+          },
+          [
+           [
+            "in",
+            {
+             "var": "classification"
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 55"
+            },
+            "action": {
+             "c": "Plan Art. 55 compliance for systemic risk GPAI model"
+            },
+            "details": {
+             "c": "If classified as systemic risk, the model must comply with Art. 55 additional obligations: (a) perform model evaluation including adversarial testing, (b) assess and mitigate systemic risks, (c) track and report serious incidents, (d) ensure adequate cybersecurity protection. Start with model evaluation and adversarial testing."
+            },
+            "effort": {
+             "c": "Significant — ongoing compliance requirement"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_gpai_model"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "LOW"
+            },
+            "article": {
+             "c": "Art. 51"
+            },
+            "action": {
+             "c": "Confirm non-GPAI classification"
+            },
+            "details": {
+             "c": "The system does not appear to be a general-purpose AI model. Art. 51 classification requirements do not apply. Document this determination for compliance records."
+            },
+            "effort": {
+             "c": "30 minutes"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 51(3)"
+        },
+        "action": {
+         "c": "Monitor Commission delegated acts for threshold updates"
+        },
+        "details": {
+         "c": "The Commission may adopt delegated acts to amend the 10^25 FLOPs threshold and update benchmarks/indicators. Monitor for changes that may affect your model's classification status."
+        },
+        "effort": {
+         "c": "Ongoing — periodic review"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 51
+       },
+       "article_title": {
+        "c": "Classification of General-Purpose AI Models with Systemic Risk"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "GPAI systemic risk classification is primarily a human judgment based on model capabilities, training compute, and Commission designation. Automated scanning can only flag potential indicators. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 51
+       },
+       "article_title": {
+        "c": "Classification of General-Purpose AI Models with Systemic Risk"
+       },
+       "one_sentence": {
+        "c": "Article 51 defines when a general-purpose AI model is classified as having systemic risk — based on high impact capabilities or training compute exceeding 10^25 FLOPs."
+       },
+       "official_summary": {
+        "c": "Art. 51 establishes classification rules for GPAI models with systemic risk. A GPAI model is classified as systemic risk if: (a) it has high impact capabilities evaluated via appropriate technical tools, methodologies, indicators and benchmarks; or (b) the Commission designates it based on Annex XIII criteria. Art. 51(2) creates a presumption: models trained with compute exceeding 10^25 FLOPs are presumed to have high impact capabilities. Art. 51(3) empowers the Commission to update the threshold via delegated acts as technology evolves."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 3(63)": "Definition of general-purpose AI model",
+         "Art. 3(65)": "Definition of systemic risk",
+         "Art. 52": "Obligations for providers of GPAI models",
+         "Art. 55": "Additional obligations for systemic risk GPAI models",
+         "Art. 89": "Scientific panel for qualified alerts",
+         "Art. 97": "Delegated acts procedure for threshold amendments",
+         "Annex XIII": "Criteria for designation of systemic risk GPAI models"
+        }
+       },
+       "recital": {
+        "c": "Recital 110: General-purpose AI models could pose systemic risks which include actual or reasonably foreseeable negative effects in relation to major accidents, disruptions of critical sectors, serious consequences to public health and safety, or actual or reasonably foreseeable negative effects on democratic processes, public and economic security."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of training compute documentation (FLOPs figures)",
+          "Detection of model capability benchmarks and evaluations"
+         ],
+         "requires_human_judgment": [
+          "Whether the model truly has 'high impact capabilities'",
+          "Evaluation of benchmarks against systemic risk criteria",
+          "Verification of training compute figures",
+          "Assessment of Commission designation applicability",
+          "Monitoring for Commission delegated acts updating thresholds"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 provides: (1) a systemic risk classification decision tree (compute threshold check -> capability assessment -> Commission designation check), (2) training compute documentation detection, (3) capability benchmark evaluation guidance. Note: automated scanning can only flag potential indicators — the final classification always requires expert evaluation of model capabilities against Annex XIII criteria."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 51
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 51
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,2257 @@
+{
+ "key": "art50",
+ "number": 50,
+ "title": "Transparency Obligations for Certain AI Systems",
+ "slug": "art50-transparency-obligations",
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "confidence": "MEDIUM",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art50"
+     }
+    }
+   },
+   {
+    "let": "is_chatbot",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "is_chatbot_or_interactive_ai"
+      }
+     ]
+    }
+   },
+   {
+    "let": "is_generating_synthetic",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "is_generating_synthetic_content"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_ai_disclosure",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_ai_disclosure_to_users"
+      }
+     ]
+    }
+   },
+   {
+    "let": "disclosure_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "disclosure_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_content_watermarking",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_content_watermarking"
+      }
+     ]
+    }
+   },
+   {
+    "let": "is_emotion_system",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "is_emotion_recognition_system"
+      }
+     ]
+    }
+   },
+   {
+    "let": "is_biometric_system",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "is_biometric_categorization_system"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_emotion_biometric_disclosure",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_emotion_biometric_disclosure"
+      }
+     ]
+    }
+   },
+   {
+    "let": "emotion_biometric_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "emotion_biometric_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "is_deep_fake_system",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "is_deep_fake_system"
+      }
+     ]
+    }
+   },
+   {
+    "let": "publishes_public_interest_text",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "publishes_public_interest_text"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_deep_fake_disclosure",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_deep_fake_disclosure"
+      }
+     ]
+    }
+   },
+   {
+    "let": "deep_fake_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "deep_fake_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "marking_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "marking_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "public_interest_text_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "public_interest_text_evidence"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_chatbot"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "var": "has_ai_disclosure"
+            },
+            [
+             [
+              "is",
+              {
+               "c": null
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "findings",
+             {
+              "new": [
+               "Finding",
+               {
+                "obligation_id": {
+                 "c": "ART50-OBL-1"
+                },
+                "file_path": {
+                 "c": "project-wide"
+                },
+                "line_number": {
+                 "c": null
+                },
+                "level": {
+                 "enum": "ComplianceLevel.NON_COMPLIANT"
+                },
+                "confidence": {
+                 "enum": "Confidence.LOW"
+                },
+                "description": {
+                 "c": "System is confirmed as a chatbot/interactive AI, but AI could not determine whether disclosure is shown to users. Art. 50(1) requires informing users they are interacting with an AI system. The obligation clearly applies — if disclosure exists (e.g., in the UI but not in source code), provide evidence to override this finding."
+                },
+                "gap_type": {
+                 "enum": "GapType.CODE"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "else": [
+           {
+            "append": [
+             "findings",
+             {
+              "from_answer": {
+               "obligation_id": {
+                "c": "ART50-OBL-1"
+               },
+               "answer": {
+                "var": "has_ai_disclosure"
+               },
+               "true_description": {
+                "c": "AI disclosure to users found."
+               },
+               "false_description": {
+                "c": "System is a chatbot/interactive AI but no AI disclosure to users was found. Art. 50(1) requires informing users they are interacting with an AI system, at the latest at the time of the first interaction or exposure (Art. 50(5))."
+               },
+               "evidence": {
+                "var": "disclosure_evidence"
+               },
+               "gap_type": {
+                "enum": "GapType.CODE"
+               }
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_chatbot"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART50-OBL-1"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Not applicable: system does not appear to be a chatbot or interactive AI. Art. 50(1) applies only to systems designed to interact with natural persons. Re-scan if you add conversational AI features."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART50-OBL-1"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "c": "AI could not determine whether this system is a chatbot or interactive AI. Art. 50(1) requires disclosure to users when interacting with AI. If this system has conversational or interactive AI features, verify that disclosure is implemented."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_generating_synthetic"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART50-OBL-2"
+           },
+           "answer": {
+            "var": "has_content_watermarking"
+           },
+           "true_description": {
+            "c": "A marking mechanism was identified for at least one synthetic output type. This is evidence for review, not proof of Article 50(2) compliance. Human review must confirm machine-readable marking and a usable detection method for each in-scope output type, and assess any outputs listed as unmarked in marking_evidence."
+           },
+           "false_description": {
+            "c": "System generates synthetic content, but no machine-readable marking mechanism enabling detection as artificially generated or manipulated was identified for its synthetic outputs. Article 50(2) requires such marking, subject to its applicable exceptions and technical-feasibility qualifications. Review the evidence and confirm whether marking is implemented elsewhere."
+           },
+           "evidence": {
+            "var": "marking_evidence"
+           },
+           "gap_type": {
+            "enum": "GapType.CODE"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_generating_synthetic"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART50-OBL-2"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Not applicable: system does not appear to generate synthetic content. Art. 50(2) applies only to systems generating AI images, audio, video, or text. Re-scan if you add generative AI features."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART50-OBL-2"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "c": "AI could not determine whether this system generates synthetic content. Art. 50(2) requires machine-readable marking of AI-generated content. If this system generates images, audio, video, or text using AI, verify content marking is implemented."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "has_emotion_or_biometric",
+    "value": {
+     "or": [
+      {
+       "cmp": [
+        {
+         "var": "is_emotion_system"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      {
+       "cmp": [
+        {
+         "var": "is_biometric_system"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "var": "has_emotion_or_biometric"
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART50-OBL-3"
+           },
+           "answer": {
+            "var": "has_emotion_biometric_disclosure"
+           },
+           "true_description": {
+            "c": "Emotion/biometric recognition disclosure found. Art. 50(3) requires informing exposed persons — verify disclosure reaches ALL affected persons."
+           },
+           "false_description": {
+            "c": "System performs emotion recognition and/or biometric categorization but no disclosure to exposed persons was found. Art. 50(3) requires deployers to inform all natural persons exposed to the system, and to process personal data in accordance with GDPR."
+           },
+           "evidence": {
+            "var": "emotion_biometric_evidence"
+           },
+           "gap_type": {
+            "enum": "GapType.CODE"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "var": "is_emotion_system"
+          },
+          [
+           [
+            "is",
+            {
+             "c": false
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "var": "is_biometric_system"
+          },
+          [
+           [
+            "is",
+            {
+             "c": false
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART50-OBL-3"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Not applicable: system does not perform emotion recognition or biometric categorization. Art. 50(3) does not apply."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART50-OBL-3"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "c": "AI could not determine whether this system performs emotion recognition or biometric categorization. Art. 50(3) requires informing exposed persons if such processing occurs. Verify whether the system analyzes emotions, age, gender, or other biometric categories."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_deep_fake_system"
+        },
+        [
+         [
+          "is",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART50-OBL-4"
+           },
+           "answer": {
+            "var": "has_deep_fake_disclosure"
+           },
+           "true_description": {
+            "c": "Deep fake disclosure mechanism found. Art. 50(4) requires disclosing that content has been artificially generated or manipulated."
+           },
+           "false_description": {
+            "c": "System generates or manipulates deep fake content but no disclosure mechanism was found. Art. 50(4) requires deployers to disclose that content has been artificially generated or manipulated."
+           },
+           "evidence": {
+            "var": "deep_fake_evidence"
+           },
+           "gap_type": {
+            "enum": "GapType.CODE"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_deep_fake_system"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART50-OBL-4"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "c": "Not applicable: system does not generate or manipulate deep fake content. The first subparagraph of Art. 50(4) (deep fakes) does not apply."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART50-OBL-4"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "c": "AI could not determine whether this system generates or manipulates deep fake content. Art. 50(4) requires disclosure of AI-generated or manipulated content resembling real persons."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "is_chatbot_or_interactive_ai"
+       },
+       {
+        "var": "is_chatbot"
+       }
+      ],
+      [
+       {
+        "c": "is_generating_synthetic_content"
+       },
+       {
+        "var": "is_generating_synthetic"
+       }
+      ],
+      [
+       {
+        "c": "has_ai_disclosure_to_users"
+       },
+       {
+        "var": "has_ai_disclosure"
+       }
+      ],
+      [
+       {
+        "c": "disclosure_evidence"
+       },
+       {
+        "var": "disclosure_evidence"
+       }
+      ],
+      [
+       {
+        "c": "marking_evidence"
+       },
+       {
+        "var": "marking_evidence"
+       }
+      ],
+      [
+       {
+        "c": "public_interest_text_evidence"
+       },
+       {
+        "var": "public_interest_text_evidence"
+       }
+      ],
+      [
+       {
+        "c": "has_content_watermarking"
+       },
+       {
+        "var": "has_content_watermarking"
+       }
+      ],
+      [
+       {
+        "c": "is_emotion_recognition_system"
+       },
+       {
+        "var": "is_emotion_system"
+       }
+      ],
+      [
+       {
+        "c": "is_biometric_categorization_system"
+       },
+       {
+        "var": "is_biometric_system"
+       }
+      ],
+      [
+       {
+        "c": "has_emotion_biometric_disclosure"
+       },
+       {
+        "var": "has_emotion_biometric_disclosure"
+       }
+      ],
+      [
+       {
+        "c": "is_deep_fake_system"
+       },
+       {
+        "var": "is_deep_fake_system"
+       }
+      ],
+      [
+       {
+        "c": "has_deep_fake_disclosure"
+       },
+       {
+        "var": "has_deep_fake_disclosure"
+       }
+      ],
+      [
+       {
+        "c": "publishes_public_interest_text"
+       },
+       {
+        "var": "publishes_public_interest_text"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "publishes_public_interest_text"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "let": "findings",
+        "value": {
+         "self": [
+          "_set_not_applicable",
+          [
+           {
+            "var": "findings"
+           },
+           {
+            "tuple": [
+             {
+              "c": "ART50-OBL-4b"
+             }
+            ]
+           },
+           {
+            "c": "Not applicable: the answers state that the system does not generate or manipulate text published with the purpose of informing the public on matters of public interest (Art. 50(4), second subparagraph)."
+           }
+          ],
+          {}
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "obligations",
+    "value": {
+     "self": [
+      "_load_obligations",
+      [],
+      {}
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "var": "obligations"
+      },
+      "steps": [
+       {
+        "let": "engine",
+        "value": {
+         "call": [
+          "ObligationEngine",
+          [
+           {
+            "var": "obligations"
+           }
+          ]
+         ]
+        }
+       },
+       {
+        "let": "findings",
+        "value": {
+         "comp": {
+          "kind": "list",
+          "elt": {
+           "method": [
+            {
+             "var": "engine"
+            },
+            "enrich_finding",
+            [
+             {
+              "var": "f"
+             }
+            ]
+           ]
+          },
+          "gens": [
+           {
+            "target": "f",
+            "iter": {
+             "var": "findings"
+            },
+            "ifs": []
+           }
+          ]
+         }
+        }
+       },
+       {
+        "let": "gap_findings",
+        "value": {
+         "method": [
+          {
+           "var": "engine"
+          },
+          "gap_findings",
+          [
+           {
+            "var": "findings"
+           },
+           {
+            "ifx": [
+             {
+              "var": "ctx"
+             },
+             {
+              "attr": [
+               {
+                "var": "ctx"
+               },
+               "compliance_answers"
+              ]
+             },
+             {
+              "c": null
+             }
+            ]
+           }
+          ]
+         ]
+        }
+       },
+       {
+        "do": {
+         "method": [
+          {
+           "var": "findings"
+          },
+          "extend",
+          [
+           {
+            "var": "gap_findings"
+           }
+          ]
+         ]
+        }
+       },
+       {
+        "let": "paras",
+        "value": {
+         "tuple": [
+          {
+           "c": "ART50-OBL-1"
+          },
+          {
+           "c": "ART50-OBL-2"
+          },
+          {
+           "c": "ART50-OBL-3"
+          },
+          {
+           "c": "ART50-OBL-4"
+          },
+          {
+           "c": "ART50-OBL-4b"
+          }
+         ]
+        }
+       },
+       {
+        "let": "levels",
+        "value": {
+         "comp": {
+          "kind": "dict",
+          "key": {
+           "attr": [
+            {
+             "var": "f"
+            },
+            "obligation_id"
+           ]
+          },
+          "value": {
+           "attr": [
+            {
+             "var": "f"
+            },
+            "level"
+           ]
+          },
+          "gens": [
+           {
+            "target": "f",
+            "iter": {
+             "var": "findings"
+            },
+            "ifs": [
+             {
+              "cmp": [
+               {
+                "call": [
+                 "getattr",
+                 [
+                  {
+                   "var": "f"
+                  },
+                  {
+                   "c": "obligation_id"
+                  },
+                  {
+                   "c": null
+                  }
+                 ]
+                ]
+               },
+               [
+                [
+                 "in",
+                 {
+                  "var": "paras"
+                 }
+                ]
+               ]
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "choose": [
+         {
+          "when": {
+           "and": [
+            {
+             "cmp": [
+              {
+               "call": [
+                "len",
+                [
+                 {
+                  "var": "levels"
+                 }
+                ]
+               ]
+              },
+              [
+               [
+                "==",
+                {
+                 "call": [
+                  "len",
+                  [
+                   {
+                    "var": "paras"
+                   }
+                  ]
+                 ]
+                }
+               ]
+              ]
+             ]
+            },
+            {
+             "call": [
+              "all",
+              [
+               {
+                "comp": {
+                 "kind": "gen",
+                 "elt": {
+                  "cmp": [
+                   {
+                    "var": "lv"
+                   },
+                   [
+                    [
+                     "==",
+                     {
+                      "enum": "ComplianceLevel.NOT_APPLICABLE"
+                     }
+                    ]
+                   ]
+                  ]
+                 },
+                 "gens": [
+                  {
+                   "target": "lv",
+                   "iter": {
+                    "method": [
+                     {
+                      "var": "levels"
+                     },
+                     "values",
+                     []
+                    ]
+                   },
+                   "ifs": []
+                  }
+                 ]
+                }
+               }
+              ]
+             ]
+            }
+           ]
+          },
+          "steps": [
+           {
+            "let": "findings",
+            "value": {
+             "self": [
+              "_set_not_applicable",
+              [
+               {
+                "var": "findings"
+               },
+               {
+                "tuple": [
+                 {
+                  "c": "ART50-OBL-5"
+                 }
+                ]
+               },
+               {
+                "c": "Not applicable: Article 50(5) governs how the information referred to in paragraphs 1 to 4 is provided; none of paragraphs 1 to 4 applies to this system."
+               }
+              ],
+              {}
+             ]
+            }
+           },
+           {
+            "let": "findings",
+            "value": {
+             "self": [
+              "_set_not_applicable",
+              [
+               {
+                "var": "findings"
+               },
+               {
+                "tuple": [
+                 {
+                  "c": "ART50-OBL-6"
+                 }
+                ]
+               },
+               {
+                "c": "Not applicable: Article 50(6) imposes no duty of its own; it states that paragraphs 1 to 4 do not affect the requirements and obligations set out in Chapter III and are without prejudice to other transparency obligations laid down in Union or national law for deployers of AI systems. None of paragraphs 1 to 4 applies to this system; those other requirements continue to apply under their own terms."
+               }
+              ],
+              {}
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "setitem": [
+         {
+          "var": "details"
+         },
+         {
+          "c": "obligation_coverage"
+         }
+        ],
+        "value": {
+         "dict": [
+          [
+           {
+            "c": "total_obligations"
+           },
+           {
+            "call": [
+             "len",
+             [
+              {
+               "attr": [
+                {
+                 "var": "engine"
+                },
+                "obligations"
+               ]
+              }
+             ]
+            ]
+           }
+          ],
+          [
+           {
+            "c": "covered_by_scan"
+           },
+           {
+            "bin": [
+             "-",
+             {
+              "call": [
+               "len",
+               [
+                {
+                 "attr": [
+                  {
+                   "var": "engine"
+                  },
+                  "obligations"
+                 ]
+                }
+               ]
+              ]
+             },
+             {
+              "call": [
+               "len",
+               [
+                {
+                 "var": "gap_findings"
+                }
+               ]
+              ]
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "c": "coverage_gaps"
+           },
+           {
+            "call": [
+             "len",
+             [
+              {
+               "comp": {
+                "kind": "list",
+                "elt": {
+                 "var": "g"
+                },
+                "gens": [
+                 {
+                  "target": "g",
+                  "iter": {
+                   "var": "gap_findings"
+                  },
+                  "ifs": [
+                   {
+                    "cmp": [
+                     {
+                      "attr": [
+                       {
+                        "var": "g"
+                       },
+                       "level"
+                      ]
+                     },
+                     [
+                      [
+                       "!=",
+                       {
+                        "enum": "ComplianceLevel.NOT_APPLICABLE"
+                       }
+                      ]
+                     ]
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             ]
+            ]
+           }
+          ],
+          [
+           {
+            "c": "gap_obligation_ids"
+           },
+           {
+            "comp": {
+             "kind": "list",
+             "elt": {
+              "attr": [
+               {
+                "var": "f"
+               },
+               "obligation_id"
+              ]
+             },
+             "gens": [
+              {
+               "target": "f",
+               "iter": {
+                "var": "gap_findings"
+               },
+               "ifs": []
+              }
+             ]
+            }
+           }
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_chatbot_or_interactive_ai"
+          }
+         ]
+        },
+        {
+         "not": {
+          "get": [
+           {
+            "var": "details"
+           },
+           {
+            "c": "has_ai_disclosure_to_users"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 50(1)"
+            },
+            "action": {
+             "c": "Inform users that they are interacting with an AI system"
+            },
+            "details": {
+             "c": "For AI systems intended to interact directly with natural persons, Art. 50(1) requires providers to ensure people are informed that they are interacting with AI, unless this is obvious in context or a statutory exception applies. Give a clear, distinguishable and accessible notice at the start of the first interaction (Art. 50(5)), for example when the chat opens: “You are chatting with an AI assistant.” Do not rely solely on terms of service. Record any exception relied on."
+            },
+            "effort": {
+             "c": "1-2 hours"
+            },
+            "obligation_id": {
+             "c": "ART50-OBL-1"
+            },
+            "where": {
+             "c": "project"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "and": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_chatbot_or_interactive_ai"
+          }
+         ]
+        },
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_ai_disclosure_to_users"
+          }
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "MEDIUM"
+            },
+            "article": {
+             "c": "Art. 50(1)"
+            },
+            "action": {
+             "c": "Verify that the AI disclosure is shown at the first interaction"
+            },
+            "details": {
+             "c": "An AI-interaction notice was identified, but its presentation has not been verified. Check each relevant user journey to confirm that people receive a clear, distinguishable and accessible notice at the start of their first direct interaction (Art. 50(5)). A notice found only in terms of service is insufficient. Document any applicable exception."
+            },
+            "effort": {
+             "c": "30 minutes"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            },
+            "obligation_id": {
+             "c": "ART50-OBL-1"
+            },
+            "where": {
+             "c": "human_gates"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_generating_synthetic_content"
+          }
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "has_content_watermarking"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": true
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "MEDIUM"
+            },
+            "article": {
+             "c": "Art. 50(2)"
+            },
+            "action": {
+             "c": "Confirm that marking covers every in-scope synthetic output type"
+            },
+            "details": {
+             "c": "A marking mechanism was identified for at least one output type; this does not establish compliance. Check each in-scope synthetic audio, image, video and text output and delivery path for machine-readable marking and a usable detection method. Test whether marks survive the project's normal processing, where technically feasible. Record unmarked output types, valid exceptions and technical limits in marking_evidence. A person confirms the assessment in Human Gates."
+            },
+            "effort": {
+             "c": "2-4 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            },
+            "obligation_id": {
+             "c": "ART50-OBL-2"
+            },
+            "where": {
+             "c": "project"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "get": [
+        {
+         "var": "details"
+        },
+        {
+         "c": "is_generating_synthetic_content"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 50(2)"
+            },
+            "action": {
+             "c": "Mark in-scope AI-generated outputs in a machine-readable format"
+            },
+            "details": {
+             "c": "No marking mechanism was identified for the system's potentially in-scope synthetic outputs. Determine which output types Article 50(2) covers; for each covered audio, image, video or text output, implement machine-readable marking and a corresponding means of detecting AI generation or manipulation. Possible techniques include verifiable provenance metadata (such as C2PA Content Credentials), watermarks, or suitable combinations with detection-supporting fingerprinting or logging. Preserve existing marks where practicable. Record unmarked output types, applicable exceptions and technical limitations; no technique alone guarantees compliance."
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "obligation_id": {
+             "c": "ART50-OBL-2"
+            },
+            "where": {
+             "c": "project"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "art50_3_tail",
+    "value": {
+     "c": " of its operation, unless the statutory law-enforcement exception applies. Provide clear, distinguishable and accessible information by first exposure (Art. 50(5)). Separately check applicable data-protection law (GDPR, Regulation (EU) 2018/1725 or Directive (EU) 2016/680), including any GDPR Arts. 13–14 notices or Art. 35 impact assessment. Assess any Article 5 prohibition independently."
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_emotion_recognition_system"
+          }
+         ]
+        },
+        {
+         "not": {
+          "get": [
+           {
+            "var": "details"
+           },
+           {
+            "c": "has_emotion_biometric_disclosure"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 50(3)"
+            },
+            "action": {
+             "c": "Inform exposed persons of the emotion recognition system"
+            },
+            "details": {
+             "bin": [
+              "+",
+              {
+               "c": "Art. 50(3) requires deployers to inform natural persons exposed to an emotion recognition system"
+              },
+              {
+               "var": "art50_3_tail"
+              }
+             ]
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "obligation_id": {
+             "c": "ART50-OBL-3"
+            },
+            "where": {
+             "c": "project"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_biometric_categorization_system"
+          }
+         ]
+        },
+        {
+         "not": {
+          "get": [
+           {
+            "var": "details"
+           },
+           {
+            "c": "has_emotion_biometric_disclosure"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 50(3)"
+            },
+            "action": {
+             "c": "Inform exposed persons of the biometric categorisation system"
+            },
+            "details": {
+             "bin": [
+              "+",
+              {
+               "c": "Art. 50(3) requires deployers to inform natural persons exposed to a biometric categorisation system"
+              },
+              {
+               "var": "art50_3_tail"
+              }
+             ]
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "obligation_id": {
+             "c": "ART50-OBL-3"
+            },
+            "where": {
+             "c": "project"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_deep_fake_system"
+          }
+         ]
+        },
+        {
+         "not": {
+          "get": [
+           {
+            "var": "details"
+           },
+           {
+            "c": "has_deep_fake_disclosure"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 50(4)"
+            },
+            "action": {
+             "c": "Disclose that deep fake image, audio or video content is AI-generated or manipulated"
+            },
+            "details": {
+             "c": "Where AI-generated or manipulated image, audio or video meets the Art. 3(60) definition of a deep fake, Art. 50(4) requires deployers to disclose its AI origin clearly, distinguishably and accessibly by first exposure (Art. 50(5)), for example with a visible or audible label. For an evidently artistic, creative, satirical, fictional or analogous work, disclosure may be appropriately non-disruptive but is still required. This is separate from Art. 50(2) machine-readable marking. In Human Gates, confirm deep-fake status and any exception, and verify or arrange the actual disclosure."
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            },
+            "obligation_id": {
+             "c": "ART50-OBL-4"
+            },
+            "where": {
+             "c": "human_gates"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_generating_synthetic_content"
+          }
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "publishes_public_interest_text"
+            }
+           ]
+          },
+          [
+           [
+            "is not",
+            {
+             "c": false
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 50(4)"
+            },
+            "action": {
+             "c": "Decide how AI-generated text published on matters of public interest is disclosed"
+            },
+            "details": {
+             "c": "Check whether AI-generated or manipulated text is published to inform the public on matters of public interest. If so, Art. 50(4) requires deployers to disclose its AI origin clearly, distinguishably and accessibly by first exposure, unless the text received substantive human review or editorial control and a natural or legal person holds editorial responsibility, or a statutory law-enforcement exception applies. Mere proofreading is insufficient. Record evidence of the exception or the actual disclosure in Human Gates."
+            },
+            "effort": {
+             "c": "1-2 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            },
+            "obligation_id": {
+             "c": "ART50-OBL-4b"
+            },
+            "where": {
+             "c": "human_gates"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 50 (general)"
+        },
+        "action": {
+         "c": "Document Art. 50 applicability assessment"
+        },
+        "details": {
+         "c": "Maintain an internal transparency register recording applicable Art. 50 paragraphs, provider/deployer roles, implemented measures, supporting evidence, reasons for exceptions or non-applicability, and review dates. Check other applicable transparency duties separately (Art. 50(6)). This register is recommended compliance evidence, not a separately prescribed Art. 50 document."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        },
+        "where": {
+         "c": "human_gates"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 50
+       },
+       "article_title": {
+        "c": "Transparency Obligations for Certain AI Systems"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 50
+       },
+       "article_title": {
+        "c": "Transparency Obligations for Certain AI Systems"
+       },
+       "one_sentence": {
+        "c": "AI systems interacting with people must disclose they are AI; AI-generated content must be machine-readably marked; emotion recognition and deep fakes require specific disclosure."
+       },
+       "official_summary": {
+        "c": "Art. 50 imposes transparency obligations on a BROAD range of AI systems (not just high-risk). Four main requirements: (1) AI systems interacting with persons must disclose that fact; (2) AI-generated synthetic content (images, audio, video, text) must be marked as artificially generated in machine-readable format; (3) Emotion recognition and biometric categorization systems must inform exposed persons; (4) Deep fakes must be disclosed as AI-generated/manipulated. Exceptions exist for artistic/satirical/fictional content and cases where AI interaction is obvious from context."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 4(60)": "Definition of 'deep fake'",
+         "Art. 6": "Classification of high-risk AI systems (Art. 50 applies beyond high-risk)",
+         "Art. 52": "Previous numbering (pre-final text) of transparency obligations",
+         "Art. 86": "Right to explanation of individual decision-making",
+         "Annex III, 1(a)": "Biometric identification systems (intersection with Art. 50(3))",
+         "GDPR Art. 13-14": "Data subject information rights (required by Art. 50(3))"
+        }
+       },
+       "recital": {
+        "c": "Recitals 132-134: Transparency obligations are designed to ensure natural persons can make informed decisions when interacting with AI. For synthetic content, machine-readable marking is essential to enable detection and verification of AI-generated material. C2PA and similar standards are referenced as suitable technical solutions."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [
+          "Chatbot / conversational AI pattern detection",
+          "AI disclosure text detection in code and templates",
+          "Content generation library/API detection",
+          "C2PA / IPTC / watermarking metadata detection",
+          "Emotion recognition library import detection",
+          "Biometric categorization pattern detection",
+          "Deep fake code pattern detection"
+         ],
+         "partially_automatable": [
+          "Verifying disclosure is shown at point of interaction (not just in docs)",
+          "Verifying content marking covers ALL generated output",
+          "Assessing whether AI interaction is 'obvious from context' (Art. 50(1) exception)",
+          "Verifying emotion/biometric notification reaches all exposed persons"
+         ],
+         "requires_human_judgment": [
+          "Determining if context makes AI nature 'obvious' (Art. 50(1) exception)",
+          "Assessing if content qualifies for artistic/satirical/fictional exception (Art. 50(4))",
+          "Evaluating adequacy of disclosure language",
+          "GDPR compliance assessment for biometric/emotion data processing"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.2 requires: (1) Clear AI interaction disclosure for chatbots/assistants, shown at point of contact; (2) C2PA content credentials for AI-generated media (images, audio, video); (3) Machine-readable AI-generation markers for text content; (4) GDPR-compliant notification for emotion recognition/biometric categorization; (5) Mandatory deep fake disclosure with C2PA manifest. Based on: C2PA v2.1, IPTC Photo Metadata Standard 2024.1, ISO/IEC 12792:2024, NIST AI 100-4."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 50
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 50
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

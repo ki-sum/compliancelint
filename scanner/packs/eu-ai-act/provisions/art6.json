@@ -1,0 +1,1324 @@
+{
+ "key": "art6",
+ "number": 6,
+ "title": "Classification Rules for High-Risk AI Systems",
+ "slug": "art06-risk-classification",
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art6"
+     }
+    }
+   },
+   {
+    "let": "annex_i_product_type",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "annex_i_product_type"
+        }
+       ]
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "let": "annex_iii_categories",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "annex_iii_categories"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "is_high_risk",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "is_high_risk"
+      }
+     ]
+    }
+   },
+   {
+    "let": "reasoning",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "reasoning"
+      },
+      {
+       "c": ""
+      }
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "annex_i_product_type"
+        },
+        [
+         [
+          "is not",
+          {
+           "c": null
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART06-CLS-1"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NON_COMPLIANT"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "f": [
+              "Potential Annex I product detected: ",
+              {
+               "v": {
+                "var": "annex_i_product_type"
+               },
+               "conv": null,
+               "spec": null
+              },
+              ". Manual classification required. Under Art. 6(1) this AI system is HIGH-RISK only where both conditions are met: (a) it is intended to be used as a safety component of a product, or is itself a product, covered by the Union harmonisation legislation listed in Annex I, and (b) that product is required to undergo a third-party conformity assessment under that legislation."
+             ]
+            },
+            "remediation": {
+             "c": "Determine whether both Art. 6(1) conditions are met, taking the definition of safety component in Art. 3(14) and Art. 6(1a)-(1c) into account. An AI system solely used for the non-safety related aspects listed in Art. 6(1a) is not a safety component, subject to Art. 6(1b), and a third-party conformity assessment required solely because of risks other than risks to health and safety does not meet point (b) (Art. 6(1c)). If the system is high-risk and is related to a product covered by Section A of Annex I, the requirements of Chapter III, Section 2 apply, subject to Art. 2(13). If it is related to a product covered by Section B of Annex I, apply the limitation in Art. 2(2); Arts. 8-15 do not apply by virtue of this Regulation."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART06-CLS-1"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "c": "AI found no Annex I product indicators, but manual review recommended. Confirm the system is not a safety component of any product listed in Annex I."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "var": "annex_iii_categories"
+      },
+      "steps": [
+       {
+        "let": "categories_str",
+        "value": {
+         "join": [
+          {
+           "c": ", "
+          },
+          {
+           "var": "annex_iii_categories"
+          }
+         ]
+        }
+       },
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART06-CLS-2"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NON_COMPLIANT"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "f": [
+              "Annex III categories detected: ",
+              {
+               "v": {
+                "var": "categories_str"
+               },
+               "conv": null,
+               "spec": null
+              },
+              ". ",
+              {
+               "v": {
+                "var": "reasoning"
+               },
+               "conv": null,
+               "spec": null
+              },
+              " This may classify the system as HIGH-RISK under Art. 6(2). Manual classification required."
+             ]
+            },
+            "remediation": {
+             "f": [
+              "Review whether this system actually falls under Annex III (",
+              {
+               "v": {
+                "var": "categories_str"
+               },
+               "conv": null,
+               "spec": null
+              },
+              "). Check whether the Art. 6(3) exception applies (an Annex III system that performs profiling of natural persons is always high-risk). If no exception applies, the system is HIGH-RISK and must comply with the requirements of Chapter III, Section 2 (Arts. 8-15)."
+             ]
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART06-CLS-2"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "c": "No Annex III patterns detected. Manual classification required. AI scanning may miss high-risk use cases not evident in code structure."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "not": {
+          "var": "annex_iii_categories"
+         }
+        },
+        {
+         "cmp": [
+          {
+           "var": "annex_i_product_type"
+          },
+          [
+           [
+            "is",
+            {
+             "c": null
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART06-SCAN"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "c": "No high-risk indicators detected by AI analysis. Manual classification still required — AI scanning cannot detect all high-risk use cases. Review intended purpose against all Annex III categories."
+            },
+            "remediation": {
+             "c": "Complete a manual Art. 6 classification using the decision tree in the compliance checklist. Document the classification reasoning regardless of outcome."
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "has_risk_classification_doc",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_risk_classification_doc"
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART06-OBL-4"
+       },
+       "answer": {
+        "var": "has_risk_classification_doc"
+       },
+       "true_description": {
+        "c": "Risk classification assessment documentation found."
+       },
+       "false_description": {
+        "c": "No risk classification assessment documentation found. Art. 6(4) requires providers to document their assessment before placing the system on the market."
+       }
+      }
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "var": "annex_i_product_type"
+        },
+        {
+         "var": "annex_iii_categories"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "let": "classification_result",
+        "value": {
+         "c": "LIKELY_HIGH_RISK (AI detected both Annex I and Annex III indicators)"
+        }
+       }
+      ]
+     },
+     {
+      "when": {
+       "var": "annex_i_product_type"
+      },
+      "steps": [
+       {
+        "let": "classification_result",
+        "value": {
+         "f": [
+          "POTENTIALLY_HIGH_RISK (Annex I product indicator: ",
+          {
+           "v": {
+            "var": "annex_i_product_type"
+           },
+           "conv": null,
+           "spec": null
+          },
+          ")"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "when": {
+       "var": "annex_iii_categories"
+      },
+      "steps": [
+       {
+        "let": "classification_result",
+        "value": {
+         "f": [
+          "POTENTIALLY_HIGH_RISK (Annex III categories: ",
+          {
+           "v": {
+            "join": [
+             {
+              "c": ", "
+             },
+             {
+              "var": "annex_iii_categories"
+             }
+            ]
+           },
+           "conv": null,
+           "spec": null
+          },
+          ")"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "let": "classification_result",
+        "value": {
+         "c": "NO_INDICATORS_FOUND (likely not high-risk, but manual review recommended)"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "scope",
+    "value": {
+     "ifx": [
+      {
+       "attr": [
+        {
+         "var": "ctx"
+        },
+        "compliance_answers"
+       ]
+      },
+      {
+       "answers": {
+        "c": "_scope"
+       }
+      },
+      {
+       "c": {}
+      }
+     ]
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "is_provider"
+       },
+       {
+        "ifx": [
+         {
+          "call": [
+           "isinstance",
+           [
+            {
+             "var": "scope"
+            },
+            {
+             "var": "dict"
+            }
+           ]
+          ]
+         },
+         {
+          "get": [
+           {
+            "var": "scope"
+           },
+           {
+            "c": "is_provider"
+           }
+          ]
+         },
+         {
+          "c": null
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "c": "is_product_manufacturer"
+       },
+       {
+        "ifx": [
+         {
+          "call": [
+           "isinstance",
+           [
+            {
+             "var": "scope"
+            },
+            {
+             "var": "dict"
+            }
+           ]
+          ]
+         },
+         {
+          "get": [
+           {
+            "var": "scope"
+           },
+           {
+            "c": "is_product_manufacturer"
+           }
+          ]
+         },
+         {
+          "c": null
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "c": "annex_iii_categories"
+       },
+       {
+        "var": "annex_iii_categories"
+       }
+      ],
+      [
+       {
+        "c": "annex_i_product_type"
+       },
+       {
+        "var": "annex_i_product_type"
+       }
+      ],
+      [
+       {
+        "c": "is_high_risk"
+       },
+       {
+        "var": "is_high_risk"
+       }
+      ],
+      [
+       {
+        "c": "reasoning"
+       },
+       {
+        "var": "reasoning"
+       }
+      ],
+      [
+       {
+        "c": "classification_result"
+       },
+       {
+        "var": "classification_result"
+       }
+      ],
+      [
+       {
+        "c": "note"
+       },
+       {
+        "c": "Art. 6 classification is heuristic — AI detected these signals from project structure and dependencies. The final classification is always a human judgment based on the system's intended purpose, not its technical implementation."
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "let": "flat",
+    "value": {
+     "self": [
+      "_answers_flat",
+      [
+       {
+        "var": "ctx"
+       }
+      ],
+      {}
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "flat"
+          },
+          {
+           "c": "claims_art6_3_exception"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "let": "findings",
+        "value": {
+         "self": [
+          "_set_not_applicable",
+          [
+           {
+            "var": "findings"
+           },
+           {
+            "tuple": [
+             {
+              "c": "ART06-OBL-4"
+             }
+            ]
+           },
+           {
+            "c": "Not applicable: Article 6(4) applies to a provider who considers that an AI system referred to in Annex III is not high-risk; the answers state that the Article 6(3) derogation is not relied on."
+           }
+          ],
+          {}
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "let": "classification",
+    "value": {
+     "get": [
+      {
+       "var": "details"
+      },
+      {
+       "c": "classification_result"
+      },
+      {
+       "c": ""
+      }
+     ]
+    }
+   },
+   {
+    "let": "annex_iii_categories",
+    "value": {
+     "get": [
+      {
+       "var": "details"
+      },
+      {
+       "c": "annex_iii_categories"
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "no_indicator",
+    "value": {
+     "and": [
+      {
+       "not": {
+        "var": "annex_iii_categories"
+       }
+      },
+      {
+       "not": {
+        "get": [
+         {
+          "var": "details"
+         },
+         {
+          "c": "annex_i_product_type"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "let": "not_provider",
+    "value": {
+     "and": [
+      {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_provider"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_product_manufacturer"
+          }
+         ]
+        },
+        [
+         [
+          "is not",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "CRITICAL"
+        },
+        "article": {
+         "c": "Art. 6"
+        },
+        "action": {
+         "c": "Complete formal Art. 6 risk classification"
+        },
+        "details": {
+         "bin": [
+          "+",
+          {
+           "bin": [
+            "+",
+            {
+             "bin": [
+              "+",
+              {
+               "c": "Walk through the Art. 6 classification decision tree: (1) Is this a safety component of a product, or itself a product, covered by Annex I legislation, AND is that product required to undergo a third-party conformity assessment (taking Art. 6(1a)-(1c) into account)? (2) Does it fall under an Annex III category? (3) Does the Art. 6(3) exception apply? "
+              },
+              {
+               "ifx": [
+                {
+                 "var": "no_indicator"
+                },
+                {
+                 "c": "No high-risk indicators were detected by AI analysis; this does not establish that the system is not high-risk. Check the system's intended purpose against each area and use case listed in Annex III. "
+                },
+                {
+                 "c": ""
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "c": "Record the reasoning and conclusion."
+            }
+           ]
+          },
+          {
+           "ifx": [
+            {
+             "var": "not_provider"
+            },
+            {
+             "c": ""
+            },
+            {
+             "c": " If the system is referred to in Annex III and you consider it not high-risk under Art. 6(3), Art. 6(4) requires you to document that assessment before the system is placed on the market or put into service, to register under Art. 49(2), and to provide the documentation on request of national competent authorities."
+            }
+           ]
+          }
+         ]
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "get": [
+        {
+         "var": "details"
+        },
+        {
+         "c": "annex_i_product_type"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "let": "product_type",
+        "value": {
+         "sub": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "annex_i_product_type"
+          }
+         ]
+        }
+       },
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 6(1)"
+            },
+            "action": {
+             "c": "Verify Annex I product classification"
+            },
+            "details": {
+             "f": [
+              "Potential Annex I product indicator detected: ",
+              {
+               "v": {
+                "var": "product_type"
+               },
+               "conv": null,
+               "spec": null
+              },
+              ". Determine whether this AI system is a safety component of (or is itself) a product covered by this legislation AND whether that product is required to undergo a third-party conformity assessment under it; Art. 6(1) requires both. Apply Art. 6(1a)-(1c): systems solely used for non-safety related aspects are not safety components unless their failure or malfunctioning would endanger health and safety, and an assessment required solely for risks other than health and safety does not count."
+             ]
+            },
+            "effort": {
+             "c": "4-8 hours (may require legal counsel)"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "var": "annex_iii_categories"
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 6(2)"
+            },
+            "action": {
+             "f": [
+              "Evaluate Annex III classification for: ",
+              {
+               "v": {
+                "join": [
+                 {
+                  "c": ", "
+                 },
+                 {
+                  "var": "annex_iii_categories"
+                 }
+                ]
+               },
+               "conv": null,
+               "spec": null
+              }
+             ]
+            },
+            "details": {
+             "f": [
+              "The AI detected patterns matching these Annex III categories: ",
+              {
+               "v": {
+                "join": [
+                 {
+                  "c": ", "
+                 },
+                 {
+                  "var": "annex_iii_categories"
+                 }
+                ]
+               },
+               "conv": null,
+               "spec": null
+              },
+              ". Verify whether the system's intended purpose actually falls under these categories. If the signals were false positives, document why."
+             ]
+            },
+            "effort": {
+             "c": "2-4 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "var": "annex_iii_categories"
+        },
+        {
+         "not": {
+          "var": "not_provider"
+         }
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 6(3)-(4)"
+            },
+            "action": {
+             "c": "Evaluate Art. 6(3) exception applicability"
+            },
+            "details": {
+             "c": "If the system is referred to in Annex III, check whether the Art. 6(3) derogation applies. It applies only where the system does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making, and at least one of the conditions in Art. 6(3), second subparagraph, is fulfilled: the system is intended to (a) perform a narrow procedural task; (b) improve the result of a previously completed human activity; (c) detect decision-making patterns or deviations from prior decision-making patterns, and is not meant to replace or influence the previously completed human assessment without proper human review; or (d) perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III. A system referred to in Annex III that performs profiling of natural persons is always high-risk, even if one of these conditions is fulfilled (Art. 6(3), third subparagraph). A provider who considers that a system referred to in Annex III is not high-risk must document its assessment before the system is placed on the market or put into service, must register itself and the system in the EU database before placing it on the market or putting it into service (Art. 49(2); where applicable, the authorised representative registers), and must provide the documentation of the assessment on request of national competent authorities (Art. 6(4))."
+            },
+            "effort": {
+             "c": "2-4 hours (may require legal counsel)"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "c": "HIGH_RISK"
+          },
+          [
+           [
+            "in",
+            {
+             "var": "classification"
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "not": {
+          "var": "not_provider"
+         }
+        }
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Arts. 8-15"
+            },
+            "action": {
+             "c": "Plan Chapter III, Section 2 compliance if confirmed high-risk"
+            },
+            "details": {
+             "c": "For a high-risk AI system to which the Section B rule in Art. 2(2) does not apply, the requirements of Chapter III, Section 2 are Arts. 8 (compliance), 9 (risk management), 10 (data governance), 11 (technical documentation), 12 (record-keeping), 13 (transparency), 14 (human oversight) and 15 (accuracy, robustness and cybersecurity). For a high-risk AI system under Art. 6(1) related to a product covered by Section A of Annex I, specific requirements in Arts. 9-15 may be limited only where and to the extent permitted by Art. 2(13). For an AI system classified as high-risk under Art. 6(1) and related to a product covered by Section B of Annex I, Art. 2(2) provides that only Art. 6(1), Art. 60a and Arts. 102-112 apply directly; Arts. 57-59 apply only insofar as the AI Act high-risk requirements have been integrated into the relevant Union harmonisation legislation. For systems to which Chapter III, Section 2 applies, start with risk management (Art. 9) and record-keeping (Art. 12)."
+            },
+            "effort": {
+             "c": "Significant — plan for 3-6 months of compliance work"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "MEDIUM"
+            },
+            "article": {
+             "c": "Art. 43"
+            },
+            "action": {
+             "c": "Identify applicable conformity assessment procedure"
+            },
+            "details": {
+             "c": "High-risk systems require conformity assessment before market placement. Art. 6(1) systems follow the assessment procedure of the relevant Annex I legislation. Art. 6(2) systems follow Art. 43 procedures (self-assessment or third-party, depending on the category)."
+            },
+            "effort": {
+             "c": "2-4 hours research + legal counsel recommended"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 6
+       },
+       "article_title": {
+        "c": "Classification Rules for High-Risk AI Systems"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Automated scanning can only detect potential indicators — it cannot make the final classification decision. The intended purpose of the AI system, not its technical implementation, determines the classification. Legal counsel familiar with the EU AI Act is recommended for final classification. Based on ComplianceLint compliance checklist; the Commission guidelines under Art. 6(5) specify the practical implementation of these criteria."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 6
+       },
+       "article_title": {
+        "c": "Classification Rules for High-Risk AI Systems"
+       },
+       "one_sentence": {
+        "c": "Article 6 defines when an AI system is classified as 'high-risk' — either as a safety component of regulated products (Annex I) or by falling under specific use-case categories (Annex III)."
+       },
+       "official_summary": {
+        "c": "Art. 6 establishes the rules for classifying AI systems as high-risk. There are two paths: (1) Art. 6(1) — the system is itself or is a safety component of a product covered by Union harmonisation legislation listed in Annex I and that product is required to undergo a third-party conformity assessment; the meaning of safety component is set by Art. 3(14), as qualified by Art. 6(1a)-(1b), and Art. 6(1c) excludes third-party assessment required solely because of risks other than health and safety; (2) Art. 6(2) — the system falls under a use case listed in Annex III. Under Art. 6(3), an Annex III system is not high-risk where it does not pose a significant risk of harm to health, safety or fundamental rights and one of points (a)-(d) applies; notwithstanding that exception, an Annex III system that performs profiling of natural persons is always high-risk."
+       },
+       "related_articles": {
+        "c": {
+         "Annex I": "List of EU harmonisation legislation (product safety)",
+         "Annex III": "List of high-risk AI use-case categories",
+         "Art. 7": "Amendments to Annex III (Commission can update the list)",
+         "Art. 8-15": "Requirements for high-risk AI systems (Chapter III, Section 2)",
+         "Art. 43": "Conformity assessment procedures",
+         "Art. 52": "Transparency obligations for certain AI systems"
+        }
+       },
+       "recital": {
+        "c": "Recitals 46-56: The classification as high-risk should be based on the intended purpose of the AI system and the severity of potential harm. The list in Annex III should be limited to AI systems that pose significant risk. The exception in Art. 6(3) prevents over-regulation of systems that perform only supportive or preparatory roles."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [
+          "Detection of known high-risk libraries (face_recognition, deepface, etc.)",
+          "Detection of domain keywords in source code",
+          "Detection of Annex I product references in documentation"
+         ],
+         "partially_automatable": [
+          "Annex III category matching (keywords may have multiple meanings)",
+          "Art. 6(3) exception assessment (some criteria can be inferred)"
+         ],
+         "requires_human_judgment": [
+          "Final high-risk classification decision",
+          "Art. 6(3) exception determination and documentation",
+          "Annex I safety component assessment",
+          "Intended purpose analysis (same code can serve regulated or unregulated purposes)"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.2 provides: (1) a three-step classification decision tree (Annex I check -> Annex III check -> Art. 6(3) exception), (2) keyword and library detection patterns for all 8 Annex III categories, (3) Annex I product category indicators, (4) Art. 6(3) exception criteria checklist. Note: automated scanning can only flag potential matches — the final classification always requires human judgment on intended purpose."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 6
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 6
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,1804 @@
+{
+ "key": "art5",
+ "number": 5,
+ "title": "Prohibited AI Practices",
+ "slug": "art05-prohibited-practices",
+ "consts": [
+  {
+   "let": "_PROHIBITION_FIELDS",
+   "value": {
+    "list": [
+     {
+      "tuple": [
+       {
+        "c": "has_subliminal_manipulation"
+       },
+       {
+        "c": "ART05-PRO-1a"
+       },
+       {
+        "c": "subliminal / manipulative techniques (Art. 5(1)(a))"
+       }
+      ]
+     },
+     {
+      "tuple": [
+       {
+        "c": "has_exploitation_of_vulnerabilities"
+       },
+       {
+        "c": "ART05-PRO-1b"
+       },
+       {
+        "c": "exploitation of age, disability, or socioeconomic vulnerability (Art. 5(1)(b))"
+       }
+      ]
+     },
+     {
+      "tuple": [
+       {
+        "c": "has_social_scoring"
+       },
+       {
+        "c": "ART05-PRO-1c"
+       },
+       {
+        "c": "social scoring (Art. 5(1)(c))"
+       }
+      ]
+     },
+     {
+      "tuple": [
+       {
+        "c": "has_predictive_policing"
+       },
+       {
+        "c": "ART05-PRO-1d"
+       },
+       {
+        "c": "criminal risk assessment from profiling (Art. 5(1)(d))"
+       }
+      ]
+     },
+     {
+      "tuple": [
+       {
+        "c": "has_facial_recognition_scraping"
+       },
+       {
+        "c": "ART05-PRO-1e"
+       },
+       {
+        "c": "untargeted facial image scraping (Art. 5(1)(e))"
+       }
+      ]
+     },
+     {
+      "tuple": [
+       {
+        "c": "has_emotion_recognition_workplace"
+       },
+       {
+        "c": "ART05-PRO-1f"
+       },
+       {
+        "c": "emotion recognition in workplace/education (Art. 5(1)(f))"
+       }
+      ]
+     },
+     {
+      "tuple": [
+       {
+        "c": "has_biometric_categorization"
+       },
+       {
+        "c": "ART05-PRO-1g"
+       },
+       {
+        "c": "biometric categorization for sensitive attributes (Art. 5(1)(g))"
+       }
+      ]
+     },
+     {
+      "tuple": [
+       {
+        "c": "has_real_time_biometric_id"
+       },
+       {
+        "c": "ART05-PRO-1h"
+       },
+       {
+        "c": "real-time remote biometric identification (Art. 5(1)(h))"
+       }
+      ]
+     },
+     {
+      "tuple": [
+       {
+        "c": "has_ncii_generation"
+       },
+       {
+        "c": "ART05-PRO-1ba"
+       },
+       {
+        "c": "non-consensual intimate material of identifiable persons (Art. 5(1)(ba))"
+       }
+      ]
+     },
+     {
+      "tuple": [
+       {
+        "c": "has_csam_generation"
+       },
+       {
+        "c": "ART05-PRO-1bb"
+       },
+       {
+        "c": "child sexual abuse material within Directive 2011/93/EU Art. 2(c)/(e) (Art. 5(1)(bb))"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "let": "ART5_BA_BB_FROM",
+   "value": {
+    "call": [
+     "next",
+     [
+      {
+       "comp": {
+        "kind": "gen",
+        "elt": {
+         "sub": [
+          {
+           "var": "e"
+          },
+          {
+           "c": "applicable_from"
+          }
+         ]
+        },
+        "gens": [
+         {
+          "target": "e",
+          "iter": {
+           "sub": [
+            {
+             "call": [
+              "core.application_dates.article",
+              [
+               {
+                "c": 5
+               }
+              ],
+              {}
+             ]
+            },
+            {
+             "c": "exceptions"
+            }
+           ]
+          },
+          "ifs": []
+         }
+        ]
+       }
+      }
+     ]
+    ]
+   }
+  }
+ ],
+ "functions": {
+  "_not_yet_applicable": {
+   "params": [
+    "finding",
+    "applicable_from"
+   ],
+   "method": false,
+   "steps": [
+    {
+     "return": {
+      "call": [
+       "dataclasses.replace",
+       [
+        {
+         "var": "finding"
+        }
+       ],
+       {
+        "level": {
+         "enum": "ComplianceLevel.NOT_APPLICABLE"
+        },
+        "is_informational": {
+         "c": true
+        },
+        "description": {
+         "f": [
+          "[NOT YET APPLICABLE — applies from ",
+          {
+           "v": {
+            "var": "applicable_from"
+           },
+           "conv": null,
+           "spec": null
+          },
+          "] On the current answers this would be ",
+          {
+           "v": {
+            "method": [
+             {
+              "attr": [
+               {
+                "attr": [
+                 {
+                  "var": "finding"
+                 },
+                 "level"
+                ]
+               },
+               "value"
+              ]
+             },
+             "upper",
+             []
+            ]
+           },
+           "conv": null,
+           "spec": null
+          },
+          " once applicable: ",
+          {
+           "v": {
+            "attr": [
+             {
+              "var": "finding"
+             },
+             "description"
+            ]
+           },
+           "conv": null,
+           "spec": null
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "confidence": "MEDIUM",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art5"
+     }
+    }
+   },
+   {
+    "let": "practices",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "for": {
+     "target": [
+      "field_name",
+      "obl_id",
+      "label"
+     ],
+     "iter": {
+      "var": "_PROHIBITION_FIELDS"
+     },
+     "steps": [
+      {
+       "let": "detected",
+       "value": {
+        "get": [
+         {
+          "var": "answers"
+         },
+         {
+          "var": "field_name"
+         }
+        ]
+       }
+      },
+      {
+       "let": "evidence_field",
+       "value": {
+        "get": [
+         {
+          "var": "answers"
+         },
+         {
+          "bin": [
+           "+",
+           {
+            "method": [
+             {
+              "var": "field_name"
+             },
+             "replace",
+             [
+              {
+               "c": "has_"
+              },
+              {
+               "c": ""
+              }
+             ]
+            ]
+           },
+           {
+            "c": "_evidence"
+           }
+          ]
+         },
+         {
+          "c": ""
+         }
+        ]
+       }
+      },
+      {
+       "let": "evidence_list",
+       "value": {
+        "ifx": [
+         {
+          "var": "evidence_field"
+         },
+         {
+          "list": [
+           {
+            "var": "evidence_field"
+           }
+          ]
+         },
+         {
+          "c": []
+         }
+        ]
+       }
+      },
+      {
+       "append": [
+        "practices",
+        {
+         "dict": [
+          [
+           {
+            "c": "obligation_id"
+           },
+           {
+            "var": "obl_id"
+           }
+          ],
+          [
+           {
+            "c": "label"
+           },
+           {
+            "var": "label"
+           }
+          ],
+          [
+           {
+            "c": "detected"
+           },
+           {
+            "var": "detected"
+           }
+          ],
+          [
+           {
+            "c": "evidence"
+           },
+           {
+            "ifx": [
+             {
+              "call": [
+               "isinstance",
+               [
+                {
+                 "var": "evidence_field"
+                },
+                {
+                 "var": "str"
+                }
+               ]
+              ]
+             },
+             {
+              "var": "evidence_field"
+             },
+             {
+              "c": ""
+             }
+            ]
+           }
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "let": "inverted",
+       "value": {
+        "ifx": [
+         {
+          "cmp": [
+           {
+            "var": "detected"
+           },
+           [
+            [
+             "is",
+             {
+              "c": null
+             }
+            ]
+           ]
+          ]
+         },
+         {
+          "c": null
+         },
+         {
+          "not": {
+           "var": "detected"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "append": [
+        "findings",
+        {
+         "from_answer": {
+          "obligation_id": {
+           "var": "obl_id"
+          },
+          "answer": {
+           "var": "inverted"
+          },
+          "true_description": {
+           "f": [
+            "No ",
+            {
+             "v": {
+              "var": "label"
+             },
+             "conv": null,
+             "spec": null
+            },
+            " detected."
+           ]
+          },
+          "false_description": {
+           "f": [
+            "[REQUIRES LEGAL REVIEW] AI detected patterns consistent with ",
+            {
+             "v": {
+              "var": "label"
+             },
+             "conv": null,
+             "spec": null
+            },
+            ". Verify with legal counsel — code presence alone does not constitute a violation."
+           ]
+          },
+          "none_description": {
+           "f": [
+            "AI could not determine whether ",
+            {
+             "v": {
+              "var": "label"
+             },
+             "conv": null,
+             "spec": null
+            },
+            " is present. Manual legal review required."
+           ]
+          },
+          "true_level": {
+           "enum": "ComplianceLevel.COMPLIANT"
+          },
+          "evidence": {
+           "or": [
+            {
+             "var": "evidence_list"
+            },
+            {
+             "c": null
+            }
+           ]
+          },
+          "gap_type": {
+           "enum": "GapType.CODE"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "scan_type"
+       },
+       {
+        "c": "ai_compliance_answers"
+       }
+      ],
+      [
+       {
+        "c": "note"
+       },
+       {
+        "c": "Art. 5 defines ABSOLUTE PROHIBITIONS. detected=false means no prohibited practice found (COMPLIANT). detected=true means a signal was found (NON_COMPLIANT — requires legal review). A clean scan does NOT guarantee compliance."
+       }
+      ],
+      [
+       {
+        "c": "practices"
+       },
+       {
+        "var": "practices"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "let": "obligations",
+    "value": {
+     "self": [
+      "_load_obligations",
+      [],
+      {}
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "var": "obligations"
+      },
+      "steps": [
+       {
+        "let": "engine",
+        "value": {
+         "call": [
+          "ObligationEngine",
+          [
+           {
+            "var": "obligations"
+           }
+          ]
+         ]
+        }
+       },
+       {
+        "let": "findings",
+        "value": {
+         "comp": {
+          "kind": "list",
+          "elt": {
+           "method": [
+            {
+             "var": "engine"
+            },
+            "enrich_finding",
+            [
+             {
+              "var": "f"
+             }
+            ]
+           ]
+          },
+          "gens": [
+           {
+            "target": "f",
+            "iter": {
+             "var": "findings"
+            },
+            "ifs": []
+           }
+          ]
+         }
+        }
+       },
+       {
+        "let": "today",
+        "value": {
+         "call": [
+          "today",
+          []
+         ]
+        }
+       },
+       {
+        "let": "starts_on",
+        "value": {
+         "comp": {
+          "kind": "dict",
+          "key": {
+           "sub": [
+            {
+             "var": "o"
+            },
+            {
+             "c": "id"
+            }
+           ]
+          },
+          "value": {
+           "sub": [
+            {
+             "var": "o"
+            },
+            {
+             "c": "applicable_from"
+            }
+           ]
+          },
+          "gens": [
+           {
+            "target": "o",
+            "iter": {
+             "get": [
+              {
+               "var": "obligations"
+              },
+              {
+               "c": "obligations"
+              },
+              {
+               "c": []
+              }
+             ]
+            },
+            "ifs": [
+             {
+              "get": [
+               {
+                "var": "o"
+               },
+               {
+                "c": "applicable_from"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "let": "pending",
+        "value": {
+         "comp": {
+          "kind": "dict",
+          "key": {
+           "var": "oid"
+          },
+          "value": {
+           "var": "starts"
+          },
+          "gens": [
+           {
+            "target": [
+             "oid",
+             "starts"
+            ],
+            "iter": {
+             "method": [
+              {
+               "var": "starts_on"
+              },
+              "items",
+              []
+             ]
+            },
+            "ifs": [
+             {
+              "cmp": [
+               {
+                "var": "today"
+               },
+               [
+                [
+                 "<",
+                 {
+                  "call": [
+                   "date.fromisoformat",
+                   [
+                    {
+                     "var": "starts"
+                    }
+                   ],
+                   {}
+                  ]
+                 }
+                ]
+               ]
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "let": "findings",
+        "value": {
+         "comp": {
+          "kind": "list",
+          "elt": {
+           "ifx": [
+            {
+             "cmp": [
+              {
+               "attr": [
+                {
+                 "var": "f"
+                },
+                "obligation_id"
+               ]
+              },
+              [
+               [
+                "in",
+                {
+                 "var": "pending"
+                }
+               ]
+              ]
+             ]
+            },
+            {
+             "fn": [
+              "_not_yet_applicable",
+              [
+               {
+                "var": "f"
+               },
+               {
+                "sub": [
+                 {
+                  "var": "pending"
+                 },
+                 {
+                  "attr": [
+                   {
+                    "var": "f"
+                   },
+                   "obligation_id"
+                  ]
+                 }
+                ]
+               }
+              ],
+              {}
+             ]
+            },
+            {
+             "var": "f"
+            }
+           ]
+          },
+          "gens": [
+           {
+            "target": "f",
+            "iter": {
+             "var": "findings"
+            },
+            "ifs": []
+           }
+          ]
+         }
+        }
+       },
+       {
+        "setitem": [
+         {
+          "var": "details"
+         },
+         {
+          "c": "not_yet_applicable"
+         }
+        ],
+        "value": {
+         "var": "pending"
+        }
+       },
+       {
+        "let": "gap_findings",
+        "value": {
+         "method": [
+          {
+           "var": "engine"
+          },
+          "gap_findings",
+          [
+           {
+            "var": "findings"
+           },
+           {
+            "ifx": [
+             {
+              "var": "ctx"
+             },
+             {
+              "attr": [
+               {
+                "var": "ctx"
+               },
+               "compliance_answers"
+              ]
+             },
+             {
+              "c": null
+             }
+            ]
+           }
+          ]
+         ]
+        }
+       },
+       {
+        "do": {
+         "method": [
+          {
+           "var": "findings"
+          },
+          "extend",
+          [
+           {
+            "var": "gap_findings"
+           }
+          ]
+         ]
+        }
+       },
+       {
+        "setitem": [
+         {
+          "var": "details"
+         },
+         {
+          "c": "obligation_coverage"
+         }
+        ],
+        "value": {
+         "dict": [
+          [
+           {
+            "c": "total_obligations"
+           },
+           {
+            "call": [
+             "len",
+             [
+              {
+               "attr": [
+                {
+                 "var": "engine"
+                },
+                "obligations"
+               ]
+              }
+             ]
+            ]
+           }
+          ],
+          [
+           {
+            "c": "covered_by_scan"
+           },
+           {
+            "bin": [
+             "-",
+             {
+              "call": [
+               "len",
+               [
+                {
+                 "attr": [
+                  {
+                   "var": "engine"
+                  },
+                  "obligations"
+                 ]
+                }
+               ]
+              ]
+             },
+             {
+              "call": [
+               "len",
+               [
+                {
+                 "var": "gap_findings"
+                }
+               ]
+              ]
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "c": "coverage_gaps"
+           },
+           {
+            "call": [
+             "len",
+             [
+              {
+               "comp": {
+                "kind": "list",
+                "elt": {
+                 "var": "g"
+                },
+                "gens": [
+                 {
+                  "target": "g",
+                  "iter": {
+                   "var": "gap_findings"
+                  },
+                  "ifs": [
+                   {
+                    "cmp": [
+                     {
+                      "attr": [
+                       {
+                        "var": "g"
+                       },
+                       "level"
+                      ]
+                     },
+                     [
+                      [
+                       "!=",
+                       {
+                        "enum": "ComplianceLevel.NOT_APPLICABLE"
+                       }
+                      ]
+                     ]
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             ]
+            ]
+           }
+          ],
+          [
+           {
+            "c": "gap_obligation_ids"
+           },
+           {
+            "comp": {
+             "kind": "list",
+             "elt": {
+              "attr": [
+               {
+                "var": "f"
+               },
+               "obligation_id"
+              ]
+             },
+             "gens": [
+              {
+               "target": "f",
+               "iter": {
+                "var": "gap_findings"
+               },
+               "ifs": []
+              }
+             ]
+            }
+           }
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "or": [
+      {
+       "attr": [
+        {
+         "var": "scan_result"
+        },
+        "details"
+       ]
+      },
+      {
+       "c": {}
+      }
+     ]
+    }
+   },
+   {
+    "let": "levels",
+    "value": {
+     "comp": {
+      "kind": "dict",
+      "key": {
+       "attr": [
+        {
+         "var": "f"
+        },
+        "obligation_id"
+       ]
+      },
+      "value": {
+       "attr": [
+        {
+         "var": "f"
+        },
+        "level"
+       ]
+      },
+      "gens": [
+       {
+        "target": "f",
+        "iter": {
+         "attr": [
+          {
+           "var": "scan_result"
+          },
+          "findings"
+         ]
+        },
+        "ifs": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "let": "pending",
+    "value": {
+     "get": [
+      {
+       "var": "details"
+      },
+      {
+       "c": "not_yet_applicable"
+      },
+      {
+       "c": {}
+      }
+     ]
+    }
+   },
+   {
+    "let": "penalty",
+    "value": {
+     "c": "For infringements subject to Art. 99, non-compliance with Art. 5 is subject to an administrative fine of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher (Art. 99(3)); for SMEs, including start-ups, Art. 99(6) applies the lower cap."
+    }
+   },
+   {
+    "for": {
+     "target": "p",
+     "iter": {
+      "get": [
+       {
+        "var": "details"
+       },
+       {
+        "c": "practices"
+       },
+       {
+        "c": []
+       }
+      ]
+     },
+     "steps": [
+      {
+       "let": [
+        "oid",
+        "label",
+        "detected"
+       ],
+       "value": {
+        "tuple": [
+         {
+          "sub": [
+           {
+            "var": "p"
+           },
+           {
+            "c": "obligation_id"
+           }
+          ]
+         },
+         {
+          "sub": [
+           {
+            "var": "p"
+           },
+           {
+            "c": "label"
+           }
+          ]
+         },
+         {
+          "sub": [
+           {
+            "var": "p"
+           },
+           {
+            "c": "detected"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "let": "evidence",
+       "value": {
+        "ifx": [
+         {
+          "get": [
+           {
+            "var": "p"
+           },
+           {
+            "c": "evidence"
+           }
+          ]
+         },
+         {
+          "f": [
+           "AI evidence: ",
+           {
+            "v": {
+             "sub": [
+              {
+               "var": "p"
+              },
+              {
+               "c": "evidence"
+              }
+             ]
+            },
+            "conv": null,
+            "spec": null
+           },
+           ". "
+          ]
+         },
+         {
+          "c": ""
+         }
+        ]
+       }
+      },
+      {
+       "choose": [
+        {
+         "when": {
+          "cmp": [
+           {
+            "var": "oid"
+           },
+           [
+            [
+             "in",
+             {
+              "var": "pending"
+             }
+            ]
+           ]
+          ]
+         },
+         "steps": [
+          {
+           "choose": [
+            {
+             "when": {
+              "cmp": [
+               {
+                "var": "detected"
+               },
+               [
+                [
+                 "is not",
+                 {
+                  "c": false
+                 }
+                ]
+               ]
+              ]
+             },
+             "steps": [
+              {
+               "append": [
+                "actions",
+                {
+                 "new": [
+                  "ActionItem",
+                  {
+                   "priority": {
+                    "c": "HIGH"
+                   },
+                   "article": {
+                    "f": [
+                     "Art. 5 (",
+                     {
+                      "v": {
+                       "var": "oid"
+                      },
+                      "conv": null,
+                      "spec": null
+                     },
+                     ")"
+                    ]
+                   },
+                   "action": {
+                    "bin": [
+                     "+",
+                     {
+                      "bin": [
+                       "+",
+                       {
+                        "f": [
+                         "Prepare before ",
+                         {
+                          "v": {
+                           "sub": [
+                            {
+                             "var": "pending"
+                            },
+                            {
+                             "var": "oid"
+                            }
+                           ]
+                          },
+                          "conv": null,
+                          "spec": null
+                         },
+                         ": "
+                        ]
+                       },
+                       {
+                        "ifx": [
+                         {
+                          "var": "detected"
+                         },
+                         {
+                          "c": "AI detected patterns consistent with "
+                         },
+                         {
+                          "c": "AI could not determine whether the system involves "
+                         }
+                        ]
+                       }
+                      ]
+                     },
+                     {
+                      "var": "label"
+                     }
+                    ]
+                   },
+                   "details": {
+                    "bin": [
+                     "+",
+                     {
+                      "f": [
+                       {
+                        "v": {
+                         "var": "evidence"
+                        },
+                        "conv": null,
+                        "spec": null
+                       },
+                       "This prohibition applies from ",
+                       {
+                        "v": {
+                         "sub": [
+                          {
+                           "var": "pending"
+                          },
+                          {
+                           "var": "oid"
+                          }
+                         ]
+                        },
+                        "conv": null,
+                        "spec": null
+                       },
+                       ". Review the system against it before that date. "
+                      ]
+                     },
+                     {
+                      "var": "penalty"
+                     }
+                    ]
+                   },
+                   "effort": {
+                    "c": "2-4 hours legal review"
+                   },
+                   "action_type": {
+                    "c": "human_judgment_required"
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "continue": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "choose": [
+        {
+         "when": {
+          "cmp": [
+           {
+            "get": [
+             {
+              "var": "levels"
+             },
+             {
+              "var": "oid"
+             }
+            ]
+           },
+           [
+            [
+             "==",
+             {
+              "enum": "ComplianceLevel.NON_COMPLIANT"
+             }
+            ]
+           ]
+          ]
+         },
+         "steps": [
+          {
+           "append": [
+            "actions",
+            {
+             "new": [
+              "ActionItem",
+              {
+               "priority": {
+                "c": "CRITICAL"
+               },
+               "article": {
+                "f": [
+                 "Art. 5 (",
+                 {
+                  "v": {
+                   "var": "oid"
+                  },
+                  "conv": null,
+                  "spec": null
+                 },
+                 ")"
+                ]
+               },
+               "action": {
+                "f": [
+                 "LEGAL REVIEW REQUIRED: AI detected patterns consistent with ",
+                 {
+                  "v": {
+                   "var": "label"
+                  },
+                  "conv": null,
+                  "spec": null
+                 }
+                ]
+               },
+               "details": {
+                "bin": [
+                 "+",
+                 {
+                  "f": [
+                   {
+                    "v": {
+                     "var": "evidence"
+                    },
+                    "conv": null,
+                    "spec": null
+                   },
+                   "Code presence alone does not establish a violation; the statutory conditions must be assessed. "
+                  ]
+                 },
+                 {
+                  "var": "penalty"
+                 }
+                ]
+               },
+               "effort": {
+                "c": "Depends on scope — minimum 2-4 hours legal review per flagged practice"
+               },
+               "action_type": {
+                "c": "human_judgment_required"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "when": {
+          "cmp": [
+           {
+            "get": [
+             {
+              "var": "levels"
+             },
+             {
+              "var": "oid"
+             }
+            ]
+           },
+           [
+            [
+             "==",
+             {
+              "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+             }
+            ]
+           ]
+          ]
+         },
+         "steps": [
+          {
+           "append": [
+            "actions",
+            {
+             "new": [
+              "ActionItem",
+              {
+               "priority": {
+                "c": "HIGH"
+               },
+               "article": {
+                "f": [
+                 "Art. 5 (",
+                 {
+                  "v": {
+                   "var": "oid"
+                  },
+                  "conv": null,
+                  "spec": null
+                 },
+                 ")"
+                ]
+               },
+               "action": {
+                "f": [
+                 "Determine whether the system involves ",
+                 {
+                  "v": {
+                   "var": "label"
+                  },
+                  "conv": null,
+                  "spec": null
+                 }
+                ]
+               },
+               "details": {
+                "f": [
+                 {
+                  "v": {
+                   "var": "evidence"
+                  },
+                  "conv": null,
+                  "spec": null
+                 },
+                 "The AI could not determine this from the code. Review the system's purpose and deployment context with legal counsel."
+                ]
+               },
+               "effort": {
+                "c": "1-2 hours"
+               },
+               "action_type": {
+                "c": "human_judgment_required"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "let": "record",
+    "value": {
+     "c": "(1) whether the system could fall under it; (2) for points (bb), (d), (f), (g) and (h), which contain an exception or limitation, whether it applies and why (for point (h), also the conditions in Art. 5(2) to (7)); (3) who conducted the review and when. Art. 5 does not require this record; it can show how the assessment was made, for example if a market surveillance authority asks."
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "not": {
+        "var": "actions"
+       }
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 5 (all)"
+            },
+            "action": {
+             "c": "Review the system against each Art. 5 prohibition and record the assessment"
+            },
+            "details": {
+             "bin": [
+              "+",
+              {
+               "c": "No prohibited practice was detected based on the answers given. AI scanning cannot detect every prohibited practice, because some depend on the deployment context, the objective or the effect on persons. Review the system's purpose and deployment context against each prohibition in Art. 5(1), points (a) to (h), and record for each one: "
+              },
+              {
+               "var": "record"
+              }
+             ]
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 5 (all)"
+            },
+            "action": {
+             "c": "Record the Art. 5 assessment"
+            },
+            "details": {
+             "bin": [
+              "+",
+              {
+               "c": "For each prohibition in Art. 5(1), points (a) to (h), record: "
+              },
+              {
+               "var": "record"
+              }
+             ]
+            },
+            "effort": {
+             "c": "2-4 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 5
+       },
+       "article_title": {
+        "c": "Prohibited AI Practices"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "f": [
+         "Art. 5 applies from ",
+         {
+          "v": {
+           "call": [
+            "applicable_from",
+            [
+             {
+              "c": 5
+             }
+            ]
+           ]
+          },
+          "conv": null,
+          "spec": null
+         },
+         "; points (ba) and (bb) apply from ",
+         {
+          "v": {
+           "var": "ART5_BA_BB_FROM"
+          },
+          "conv": null,
+          "spec": null
+         },
+         ". Violations carry the highest fines under the EU AI Act (Art. 99(3); for SMEs, including start-ups, Art. 99(6) applies the lower cap). This action plan is based on AI-detected signals and CANNOT replace legal counsel. All flagged items require review by a qualified legal professional."
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 5
+       },
+       "article_title": {
+        "c": "Prohibited AI Practices"
+       },
+       "one_sentence": {
+        "c": "Article 5 defines AI practices that are completely BANNED in the EU, including social scoring, real-time biometric surveillance (with narrow law enforcement exceptions), workplace emotion recognition, and AI that manipulates or exploits vulnerable groups."
+       },
+       "official_summary": {
+        "c": "Art. 5 establishes a list of AI practices that are prohibited outright. These include: (a) AI using subliminal or manipulative techniques causing significant harm; (b) AI exploiting vulnerabilities of specific groups; (c) social scoring systems leading to detrimental treatment; (d) individual criminal risk assessment based solely on profiling; (e) untargeted scraping of facial images to build recognition databases; (f) emotion recognition in workplaces and educational institutions (except for medical/safety); (g) biometric categorization to infer sensitive attributes (race, political opinions, etc.); (h) real-time remote biometric identification in public spaces for law enforcement (except in three narrowly defined situations with prior authorisation by a judicial or binding independent administrative authority). Regulation (EU) 2026/1744 adds, from 2026-12-02: (ba) AI systems generating or manipulating realistic intimate or sexually explicit material of identifiable persons without their freely-given, specific, informed, unambiguous and explicit consent, subject to the provider/deployer conditions in Art. 5(1a) and the manipulation rule in Art. 5(1b); (bb) AI systems generating or manipulating material or performance within Article 2, points (c) and (e), of Directive 2011/93/EU, subject to Art. 5(1a), unless a 'without right' defence applies under national law."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 6": "Classification of high-risk AI systems (systems not banned by Art. 5 may still be high-risk)",
+         "Art. 99(3)": "Penalties for non-compliance with Art. 5: up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher; for SMEs, including start-ups, Art. 99(6) applies the lower cap",
+         "Annex II": "List of criminal offences for which Art. 5(1)(h) exception may apply",
+         "Art. 5(2)-(7)": "Detailed conditions for the law enforcement biometric ID exception",
+         "Recital 29": "Legislative intent: manipulation through subliminal techniques",
+         "Recital 31": "Legislative intent: social scoring prohibition scope",
+         "Recital 33": "Legislative intent: emotion recognition restrictions",
+         "Recital 44": "Legislative intent: biometric categorization restrictions",
+         "Reg (EU) 2026/1744 Recitals 10-16": "Legislative intent for points (ba) and (bb): scope, safeguards, consent, excluded cases (Recital 12) and the 'without right' defence (Recital 13)"
+        }
+       },
+       "recital": {
+        "c": "Recitals 29-44 provide the legislative intent behind Art. 5 prohibitions. Key themes: (1) protecting human autonomy and dignity against manipulation; (2) preventing discriminatory profiling; (3) safeguarding fundamental rights in public spaces; (4) ensuring that AI does not exploit power asymmetries between deployers and affected persons."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [
+          "Detection of facial recognition library imports",
+          "Detection of emotion recognition library imports",
+          "Detection of web scraping + face detection library combinations",
+          "Detection of social scoring code patterns"
+         ],
+         "partially_automatable": [
+          "Detection of biometric categorization for sensitive attributes",
+          "Detection of criminal risk profiling patterns",
+          "Detection of subliminal/manipulative technique indicators",
+          "Detection of vulnerable group targeting patterns"
+         ],
+         "requires_human_judgment": [
+          "Determining if a flagged library is used for a prohibited purpose vs. a legitimate one",
+          "Evaluating if emotion recognition falls under medical/safety exception",
+          "Assessing whether biometric processing infers prohibited sensitive attributes",
+          "Determining if behaviour nudging crosses into prohibited manipulation",
+          "Evaluating whether a scoring system constitutes prohibited social scoring",
+          "Legal assessment of law enforcement biometric ID exception applicability"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.2 for Art. 5 restates the prohibitions as checkable requirements. Since Art. 5 prohibitions are clear and absolute (unlike Art. 12's 'appropriate measures'), the standard primarily: (1) enumerates each prohibited practice with its exact legal scope; (2) defines narrow exceptions with required documentation; (3) provides heuristic code patterns for automated detection; (4) mandates human legal review for all flagged items. A clean automated scan is NECESSARY but NOT SUFFICIENT for compliance."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 5
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "c": "Art. 5 prohibitions took effect 2025-02-02 (6 months after entry into force); points (ba) and (bb), added by Regulation (EU) 2026/1744, apply from 2026-12-02. No harmonized standard needed — the prohibitions are directly applicable. AI Office guidelines on Art. 5 interpretation may provide additional clarity."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

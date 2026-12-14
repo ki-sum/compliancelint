@@ -1,0 +1,885 @@
+{
+ "key": "art24",
+ "number": 24,
+ "title": "Obligations of distributors",
+ "slug": "art24-obligations-of-distributors",
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "pre": [
+   {
+    "let": "risk",
+    "value": {
+     "method": [
+      {
+       "method": [
+        {
+         "or": [
+          {
+           "attr": [
+            {
+             "var": "ctx"
+            },
+            "risk_classification"
+           ]
+          },
+          {
+           "c": ""
+          }
+         ]
+        },
+        "lower",
+        []
+       ]
+      },
+      "strip",
+      []
+     ]
+    }
+   },
+   {
+    "let": "conf",
+    "value": {
+     "method": [
+      {
+       "method": [
+        {
+         "or": [
+          {
+           "attr": [
+            {
+             "var": "ctx"
+            },
+            "risk_classification_confidence"
+           ]
+          },
+          {
+           "c": ""
+          }
+         ]
+        },
+        "lower",
+        []
+       ]
+      },
+      "strip",
+      []
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "var": "risk"
+          },
+          [
+           [
+            "in",
+            {
+             "self_const": "_NOT_HIGH_RISK_VALUES"
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "var": "conf"
+          },
+          [
+           [
+            "in",
+            {
+             "tuple": [
+              {
+               "c": "high"
+              },
+              {
+               "c": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "return": {
+         "self": [
+          "_not_applicable_result",
+          [
+           {
+            "var": "project_path"
+           },
+           {
+            "or": [
+             {
+              "attr": [
+               {
+                "var": "ctx"
+               },
+               "primary_language"
+              ]
+             },
+             {
+              "c": "unknown"
+             }
+            ]
+           },
+           {
+            "c": "ART24"
+           }
+          ],
+          {
+           "legal_basis": {
+            "c": "Art. 6"
+           },
+           "reason": {
+            "f": [
+             "Art. 24 obligations apply only to distributors of high-risk AI systems (as classified under Art. 6). This system has been classified as '",
+             {
+              "v": {
+               "attr": [
+                {
+                 "var": "ctx"
+                },
+                "risk_classification"
+               ]
+              },
+              "conv": null,
+              "spec": null
+             },
+             "' with ",
+             {
+              "v": {
+               "var": "conf"
+              },
+              "conv": null,
+              "spec": null
+             },
+             " confidence."
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art24"
+     }
+    }
+   },
+   {
+    "let": "is_distributor",
+    "value": {
+     "self": [
+      "_shared_answer",
+      [
+       {
+        "var": "ctx"
+       },
+       {
+        "c": "is_distributor"
+       }
+      ],
+      {}
+     ]
+    }
+   },
+   {
+    "let": "has_pre_market_verification",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_pre_market_verification"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_conformity_review",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_conformity_review"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_authority_documentation",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_authority_documentation"
+      }
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "var": "is_distributor"
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "for": {
+         "target": "obl_id",
+         "iter": {
+          "c": [
+           "ART24-OBL-1",
+           "ART24-OBL-2",
+           "ART24-OBL-3",
+           "ART24-OBL-2b",
+           "ART24-OBL-4",
+           "ART24-OBL-4b",
+           "ART24-OBL-5",
+           "ART24-OBL-6"
+          ]
+         },
+         "steps": [
+          {
+           "append": [
+            "findings",
+            {
+             "new": [
+              "Finding",
+              {
+               "obligation_id": {
+                "var": "obl_id"
+               },
+               "file_path": {
+                "c": "project-wide"
+               },
+               "line_number": {
+                "c": null
+               },
+               "level": {
+                "enum": "ComplianceLevel.NOT_APPLICABLE"
+               },
+               "confidence": {
+                "enum": "Confidence.HIGH"
+               },
+               "description": {
+                "c": "Organisation is not a distributor. Art. 24 obligations apply only to distributors of high-risk AI systems."
+               },
+               "gap_type": {
+                "enum": "GapType.PROCESS"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART24-OBL-1"
+           },
+           "answer": {
+            "var": "has_pre_market_verification"
+           },
+           "true_description": {
+            "c": "Pre-market verification documentation detected. Verify the distributor checks CE marking, EU declaration of conformity (Art. 47), instructions for use, and provider/importer compliance (Art. 16(b)(c), Art. 23(3)) before making the system available on the market per Art. 24(1)."
+           },
+           "false_description": {
+            "c": "No pre-market verification documentation detected. Art. 24(1) requires distributors to verify CE marking, EU declaration of conformity, instructions for use, and provider/importer compliance before making high-risk AI systems available on the market."
+           },
+           "none_description": {
+            "c": "AI could not determine whether pre-market verification procedures exist. Art. 24(1) requires distributors to verify CE marking, EU declaration, and instructions for use before market placement."
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART24-OBL-2"
+           },
+           "answer": {
+            "var": "has_conformity_review"
+           },
+           "true_description": {
+            "c": "Conformity review procedures detected. Verify that the distributor does not make high-risk AI systems available on the market when there is reason to consider them non-conforming with Section 2 requirements, per Art. 24(2)."
+           },
+           "false_description": {
+            "c": "No conformity review procedures detected. Art. 24(2) prohibits distributors from making high-risk AI systems available on the market when they have reason to consider the system non-conforming with Section 2 requirements."
+           },
+           "none_description": {
+            "c": "AI could not determine whether conformity review procedures exist. Art. 24(2) prohibits distribution of non-conforming high-risk AI systems."
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "append": [
+         "findings",
+         {
+          "from_answer": {
+           "obligation_id": {
+            "c": "ART24-OBL-5"
+           },
+           "answer": {
+            "var": "has_authority_documentation"
+           },
+           "true_description": {
+            "c": "Authority documentation capability detected. Verify the distributor can provide all information and documentation regarding actions under Art. 24(1)-(4) to demonstrate conformity upon reasoned request from competent authorities, per Art. 24(5)."
+           },
+           "false_description": {
+            "c": "No authority documentation capability detected. Art. 24(5) requires distributors to provide all information and documentation regarding their actions under paragraphs 1-4 to competent authorities upon reasoned request."
+           },
+           "none_description": {
+            "c": "AI could not determine whether authority documentation capability exists. Art. 24(5) requires distributors to provide information and documentation to competent authorities upon reasoned request."
+           },
+           "gap_type": {
+            "enum": "GapType.PROCESS"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "is_distributor"
+       },
+       {
+        "var": "is_distributor"
+       }
+      ],
+      [
+       {
+        "c": "has_pre_market_verification"
+       },
+       {
+        "var": "has_pre_market_verification"
+       }
+      ],
+      [
+       {
+        "c": "has_conformity_review"
+       },
+       {
+        "var": "has_conformity_review"
+       }
+      ],
+      [
+       {
+        "c": "has_authority_documentation"
+       },
+       {
+        "var": "has_authority_documentation"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "is_distributor"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "LOW"
+            },
+            "article": {
+             "c": "Art. 24"
+            },
+            "action": {
+             "c": "Confirm non-distributor status"
+            },
+            "details": {
+             "c": "Your system indicates the organisation is not a distributor. Art. 24 obligations apply only to distributors of high-risk AI systems. Verify this classification is correct — a distributor is any natural or legal person in the supply chain that makes an AI system available on the market without affecting its properties."
+            },
+            "effort": {
+             "c": "30 minutes"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "else": [
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "get": [
+              {
+               "var": "details"
+              },
+              {
+               "c": "has_pre_market_verification"
+              }
+             ]
+            },
+            [
+             [
+              "is",
+              {
+               "c": false
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "actions",
+             {
+              "new": [
+               "ActionItem",
+               {
+                "priority": {
+                 "c": "CRITICAL"
+                },
+                "article": {
+                 "c": "Art. 24(1)"
+                },
+                "action": {
+                 "c": "Establish pre-market verification checklist"
+                },
+                "details": {
+                 "c": "Art. 24(1) requires distributors to verify before market placement:\n  - CE marking is present on the system\n  - EU declaration of conformity (Art. 47) accompanies the system\n  - Instructions for use accompany the system\n  - Provider has complied with Art. 16(b) and (c)\n  - Importer has complied with Art. 23(3)\nCreate a documented verification checklist for each system before distribution."
+                },
+                "effort": {
+                 "c": "4-8 hours"
+                },
+                "action_type": {
+                 "c": "human_judgment_required"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "get": [
+              {
+               "var": "details"
+              },
+              {
+               "c": "has_conformity_review"
+              }
+             ]
+            },
+            [
+             [
+              "is",
+              {
+               "c": false
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "actions",
+             {
+              "new": [
+               "ActionItem",
+               {
+                "priority": {
+                 "c": "CRITICAL"
+                },
+                "article": {
+                 "c": "Art. 24(2)"
+                },
+                "action": {
+                 "c": "Establish conformity review procedures"
+                },
+                "details": {
+                 "c": "Art. 24(2) prohibits making non-conforming systems available. Establish procedures to:\n  - Review conformity information before distribution\n  - Flag systems that may not conform to Section 2 requirements\n  - Hold distribution until conformity is established\n  - Inform provider/importer of risk per Art. 79(1)"
+                },
+                "effort": {
+                 "c": "4-8 hours"
+                },
+                "action_type": {
+                 "c": "human_judgment_required"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "choose": [
+         {
+          "when": {
+           "cmp": [
+            {
+             "get": [
+              {
+               "var": "details"
+              },
+              {
+               "c": "has_authority_documentation"
+              }
+             ]
+            },
+            [
+             [
+              "is",
+              {
+               "c": false
+              }
+             ]
+            ]
+           ]
+          },
+          "steps": [
+           {
+            "append": [
+             "actions",
+             {
+              "new": [
+               "ActionItem",
+               {
+                "priority": {
+                 "c": "HIGH"
+                },
+                "article": {
+                 "c": "Art. 24(5)"
+                },
+                "action": {
+                 "c": "Establish authority documentation capability"
+                },
+                "details": {
+                 "c": "Art. 24(5) requires distributors to provide all information and documentation regarding their actions under Art. 24(1)-(4) to competent authorities upon reasoned request. Ensure:\n  - All verification records are retained\n  - Conformity review records are accessible\n  - Corrective action documentation is maintained\n  - A designated contact person can respond to authority requests"
+                },
+                "effort": {
+                 "c": "4-8 hours"
+                },
+                "action_type": {
+                 "c": "human_judgment_required"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 24(3)"
+        },
+        "action": {
+         "c": "Review storage and transport conditions"
+        },
+        "details": {
+         "c": "Art. 24(3) requires distributors to ensure storage or transport conditions do not jeopardise compliance with Section 2 requirements. Review and document storage/transport procedures for AI system components."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 24(4)"
+        },
+        "action": {
+         "c": "Establish corrective action procedures"
+        },
+        "details": {
+         "c": "Art. 24(4) requires distributors to take corrective actions for non-conforming systems already on the market, or ensure the provider/importer does so. Document: corrective action procedures, withdrawal/recall processes, and authority notification protocols."
+        },
+        "effort": {
+         "c": "4-8 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 24
+       },
+       "article_title": {
+        "c": "Obligations of distributors"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 24 is a distributor obligation for high-risk AI systems. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 24
+       },
+       "article_title": {
+        "c": "Obligations of distributors"
+       },
+       "one_sentence": {
+        "c": "Distributors of high-risk AI systems must verify compliance before market placement and take corrective actions when non-conformity is identified."
+       },
+       "official_summary": {
+        "c": "Art. 24 requires distributors of high-risk AI systems to: (1) verify CE marking, EU declaration of conformity, instructions for use, and provider/importer compliance before market placement (Art. 24(1)); (2) not make non-conforming systems available on the market (Art. 24(2)); (3) ensure storage/transport conditions don't jeopardise compliance (Art. 24(3)); (4) take corrective actions or ensure others do for non-conforming systems already on the market (Art. 24(4)); (5) provide information and documentation to authorities upon request (Art. 24(5)); (6) cooperate with authorities to reduce or mitigate risks (Art. 24(6))."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 6": "High-risk classification (prerequisite for Art. 24)",
+         "Art. 16(b)(c)": "Provider identification obligations (distributor must verify)",
+         "Art. 23(3)": "Importer obligations (distributor must verify compliance)",
+         "Art. 47": "EU declaration of conformity (must accompany the system)",
+         "Art. 79(1)": "Definition of when a system 'presents a risk'",
+         "Art. 20": "Corrective actions and duty of information"
+        }
+       },
+       "recital": {
+        "c": "Recital 92: Distributors play a role in the supply chain of AI systems and should be subject to proportionate obligations to ensure that high-risk AI systems placed on the market comply with the requirements of this Regulation."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Pre-market verification documentation detection",
+          "Conformity review procedure detection",
+          "Authority documentation capability detection"
+         ],
+         "requires_human_judgment": [
+          "Whether CE marking is valid and properly applied",
+          "Whether EU declaration of conformity is complete",
+          "Whether provider/importer have met their obligations",
+          "Whether storage/transport conditions are adequate",
+          "Whether corrective actions are sufficient",
+          "Whether authority cooperation is adequate"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) documented pre-market verification checklist covering CE marking, EU declaration, and instructions; (2) conformity review procedures to prevent distribution of non-conforming systems; (3) documented authority response procedures. Based on: ISO/IEC 42001:2023 (supply chain governance controls)."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 24
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 24
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

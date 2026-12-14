@@ -1,0 +1,575 @@
+{
+ "key": "art13",
+ "number": 13,
+ "title": "Transparency and Provision of Information to Deployers",
+ "slug": "art13-transparency",
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art13"
+     }
+    }
+   },
+   {
+    "let": "has_explainability",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_explainability"
+      }
+     ]
+    }
+   },
+   {
+    "let": "explainability_evidence",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "explainability_evidence"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_transparency_info",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_transparency_info"
+      }
+     ]
+    }
+   },
+   {
+    "let": "transparency_paths",
+    "value": {
+     "or": [
+      {
+       "get": [
+        {
+         "var": "answers"
+        },
+        {
+         "c": "transparency_paths"
+        }
+       ]
+      },
+      {
+       "c": []
+      }
+     ]
+    }
+   },
+   {
+    "let": "expl_evidence",
+    "value": {
+     "or": [
+      {
+       "var": "explainability_evidence"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "let": "trans_evidence",
+    "value": {
+     "or": [
+      {
+       "var": "transparency_paths"
+      },
+      {
+       "c": null
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART13-OBL-1"
+       },
+       "answer": {
+        "var": "has_explainability"
+       },
+       "true_description": {
+        "ifx": [
+         {
+          "var": "explainability_evidence"
+         },
+         {
+          "f": [
+           "Explainability/transparency evidence found: ",
+           {
+            "v": {
+             "join": [
+              {
+               "c": ", "
+              },
+              {
+               "var": "explainability_evidence"
+              }
+             ]
+            },
+            "conv": null,
+            "spec": null
+           },
+           "."
+          ]
+         },
+         {
+          "c": "Explainability/transparency evidence found."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No explainability or transparency mechanisms detected. Art. 13(1) requires systems to be designed for sufficient transparency to enable deployers to interpret outputs and use them appropriately."
+       },
+       "none_description": {
+        "c": "AI could not determine whether explainability mechanisms exist."
+       },
+       "evidence": {
+        "var": "expl_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART13-OBL-2"
+       },
+       "answer": {
+        "var": "has_transparency_info"
+       },
+       "true_description": {
+        "ifx": [
+         {
+          "var": "transparency_paths"
+         },
+         {
+          "f": [
+           "Deployer-facing documentation found: ",
+           {
+            "v": {
+             "join": [
+              {
+               "c": ", "
+              },
+              {
+               "var": "transparency_paths"
+              }
+             ]
+            },
+            "conv": null,
+            "spec": null
+           },
+           "."
+          ]
+         },
+         {
+          "c": "Deployer-facing documentation found."
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No instructions for use or deployer documentation detected. Art. 13(2) requires instructions that include concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers."
+       },
+       "none_description": {
+        "c": "AI could not determine whether instructions for use exist."
+       },
+       "evidence": {
+        "var": "trans_evidence"
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "new": [
+       "Finding",
+       {
+        "obligation_id": {
+         "c": "ART13-OBL-3"
+        },
+        "file_path": {
+         "c": "project-wide"
+        },
+        "line_number": {
+         "c": null
+        },
+        "level": {
+         "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+        },
+        "confidence": {
+         "enum": "Confidence.LOW"
+        },
+        "description": {
+         "c": "Art. 13(3) content checklist requires human review. Instructions for use must contain at least: (a) provider identity/contact, (b) capabilities/limitations (intended purpose, accuracy, risks, explainability, group performance, input specs, output interpretation), (c) pre-determined changes, (d) human oversight measures, (e) resources/lifetime/maintenance, (f) log collection mechanisms."
+        },
+        "gap_type": {
+         "enum": "GapType.PROCESS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_explainability"
+       },
+       {
+        "var": "has_explainability"
+       }
+      ],
+      [
+       {
+        "c": "explainability_evidence"
+       },
+       {
+        "var": "explainability_evidence"
+       }
+      ],
+      [
+       {
+        "c": "has_transparency_info"
+       },
+       {
+        "var": "has_transparency_info"
+       }
+      ],
+      [
+       {
+        "c": "transparency_paths"
+       },
+       {
+        "var": "transparency_paths"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_explainability"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 13(1)"
+            },
+            "action": {
+             "c": "Add explainability/transparency mechanisms"
+            },
+            "details": {
+             "c": "Art. 13(1) requires systems to be transparent enough for deployers to interpret outputs. Consider: SHAP, LIME, feature importance, attention visualization, or confidence scores."
+            },
+            "effort": {
+             "c": "4-16 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_transparency_info"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 13(2)-(3)"
+            },
+            "action": {
+             "c": "Create instructions for use (deployer documentation)"
+            },
+            "details": {
+             "c": "Art. 13(2) requires instructions with concise, complete, correct and clear information. Art. 13(3) specifies at least: (a) provider identity, (b) capabilities/limitations, (c) changes, (d) oversight measures, (e) resources/maintenance, (f) log mechanisms."
+            },
+            "effort": {
+             "c": "8-24 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "HIGH"
+        },
+        "article": {
+         "c": "Art. 13(3)"
+        },
+        "action": {
+         "c": "Verify Art. 13(3)(a)-(f) content coverage"
+        },
+        "details": {
+         "c": "Check instructions contain ALL required elements: provider identity, intended purpose, accuracy metrics, known risks, explainability info, group performance, input specs, output interpretation guidance, pre-determined changes, oversight measures, resources, log mechanisms."
+        },
+        "effort": {
+         "c": "4-8 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 13
+       },
+       "article_title": {
+        "c": "Transparency and Provision of Information to Deployers"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 13 combines technical transparency with documentation requirements. Automated scanning detects tooling and documentation presence but cannot assess comprehensiveness. Human expert review is essential."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 13
+       },
+       "article_title": {
+        "c": "Transparency and Provision of Information to Deployers"
+       },
+       "one_sentence": {
+        "c": "High-risk AI systems must be transparent and accompanied by instructions for use containing specific information for deployers."
+       },
+       "official_summary": {
+        "c": "Art. 13 requires systems to be designed for sufficient transparency to enable deployers to interpret outputs. Instructions for use must contain provider identity, intended purpose, accuracy metrics, known risks, explainability capabilities, human oversight measures, and log mechanisms."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 9(2)": "Risk identification (referenced in Art. 13(3)(b)(iii))",
+         "Art. 12": "Log mechanisms (referenced in Art. 13(3)(f))",
+         "Art. 14": "Human oversight measures (referenced in Art. 13(3)(d))",
+         "Art. 15": "Accuracy and robustness metrics (referenced in Art. 13(3)(b)(ii))"
+        }
+       },
+       "recital": {
+        "c": "Recital 72: Transparency is necessary for deployers to fulfil their obligations and for users to understand the system's functioning."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of explainability tooling (SHAP, LIME, etc.)",
+          "Detection of deployer-facing documentation",
+          "Detection of provider identity in documentation"
+         ],
+         "requires_human_judgment": [
+          "Whether transparency is 'sufficient' for the use case",
+          "Art. 13(3) content completeness (12 required elements)",
+          "Information quality (concise, complete, correct, clear)"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) explainability mechanism, (2) deployer-facing documentation, (3) Art. 13(3)(a)-(f) content coverage. Based on: ISO/IEC 42001:2023."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 13
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 13
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

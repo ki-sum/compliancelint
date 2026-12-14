@@ -120,7 +120,7 @@ def test_explain_unsupported_regulation_returns_error():
     parsed = json.loads(raw)
 
     assert "error" in parsed
-    assert "not yet supported" in parsed["error"].lower()
+    assert "is not installed" in parsed["error"].lower()
     assert "fix" in parsed
     assert "eu-ai-act" in parsed["fix"]
 

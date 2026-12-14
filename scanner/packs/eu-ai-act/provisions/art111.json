@@ -1,0 +1,913 @@
+{
+ "key": "art111",
+ "number": 111,
+ "title": "AI systems already placed on the market or put into service and general-purpose AI models already placed on the market",
+ "slug": "art111-transitional-provisions",
+ "consts": [
+  {
+   "let": "_CH3",
+   "value": {
+    "call": [
+     "core.application_dates.chapter_iii_dates",
+     [],
+     {}
+    ]
+   }
+  },
+  {
+   "let": "_CUT_OFF",
+   "value": {
+    "f": [
+     "the date Chapter III applies to them (",
+     {
+      "v": {
+       "call": [
+        "core.application_dates.long_date",
+        [
+         {
+          "sub": [
+           {
+            "var": "_CH3"
+           },
+           {
+            "c": "annex_iii"
+           }
+          ]
+         }
+        ],
+        {}
+       ]
+      },
+      "conv": null,
+      "spec": null
+     },
+     " for Annex III systems, ",
+     {
+      "v": {
+       "call": [
+        "core.application_dates.long_date",
+        [
+         {
+          "sub": [
+           {
+            "var": "_CH3"
+           },
+           {
+            "c": "annex_i"
+           }
+          ]
+         }
+        ],
+        {}
+       ]
+      },
+      "conv": null,
+      "spec": null
+     },
+     " for Annex I systems)"
+    ]
+   }
+  },
+  {
+   "let": "_ART111_4_DEADLINE",
+   "value": {
+    "call": [
+     "core.application_dates.long_date",
+     [
+      {
+       "call": [
+        "core.application_dates.milestone_date",
+        [
+         {
+          "c": "Art. 111(4)"
+         }
+        ],
+        {}
+       ]
+      }
+     ],
+     {}
+    ]
+   }
+  }
+ ],
+ "scan": {
+  "gates": [
+   "scope"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art111"
+     }
+    }
+   },
+   {
+    "let": "has_transition_plan",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_transition_plan"
+      }
+     ]
+    }
+   },
+   {
+    "let": "transition_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "transition_evidence"
+      },
+      {
+       "c": ""
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_significant_change_tracking",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_significant_change_tracking"
+      }
+     ]
+    }
+   },
+   {
+    "let": "change_tracking_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "change_tracking_evidence"
+      },
+      {
+       "c": ""
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_gpai_compliance_timeline",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_gpai_compliance_timeline"
+      }
+     ]
+    }
+   },
+   {
+    "let": "gpai_timeline_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "gpai_timeline_evidence"
+      },
+      {
+       "c": ""
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART111-OBL-1"
+       },
+       "answer": {
+        "var": "has_transition_plan"
+       },
+       "true_description": {
+        "f": [
+         "Transition plan for Annex X legacy system compliance found. Art. 111(1) requires AI systems that are components of Annex X large-scale IT systems placed on the market before 2 August 2027 to be brought into compliance by 31 December 2030.",
+         {
+          "v": {
+           "ifx": [
+            {
+             "var": "transition_evidence"
+            },
+            {
+             "bin": [
+              "+",
+              {
+               "c": " Evidence: "
+              },
+              {
+               "var": "transition_evidence"
+              }
+             ]
+            },
+            {
+             "c": ""
+            }
+           ]
+          },
+          "conv": null,
+          "spec": null
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No transition plan for Annex X legacy system compliance found. Art. 111(1) requires AI systems that are components of Annex X large-scale IT systems placed on the market before 2 August 2027 to be brought into compliance by 31 December 2030."
+       },
+       "none_description": {
+        "c": "AI could not determine whether a transition plan for Annex X legacy system compliance exists. Art. 111(1) requires compliance by 31 December 2030 for Annex X large-scale IT system components."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART111-OBL-2"
+       },
+       "answer": {
+        "var": "has_significant_change_tracking"
+       },
+       "true_description": {
+        "f": [
+         "Significant change tracking and/or public authority compliance planning found. Without prejudice to Art. 5 and excluding systems referred to in Art. 111(1), Art. 111(2) applies this Regulation to operators of high-risk AI systems placed on the market or put into service before ",
+         {
+          "v": {
+           "var": "_CUT_OFF"
+          },
+          "conv": null,
+          "spec": null
+         },
+         " only if, as from that date, those systems are subject to significant changes in their designs. In any case, providers and deployers of high-risk AI systems intended to be used by public authorities must comply with the applicable requirements and obligations by 2 August 2030.",
+         {
+          "v": {
+           "ifx": [
+            {
+             "var": "change_tracking_evidence"
+            },
+            {
+             "bin": [
+              "+",
+              {
+               "c": " Evidence: "
+              },
+              {
+               "var": "change_tracking_evidence"
+              }
+             ]
+            },
+            {
+             "c": ""
+            }
+           ]
+          },
+          "conv": null,
+          "spec": null
+         }
+        ]
+       },
+       "false_description": {
+        "f": [
+         "No significant change tracking or public authority compliance planning found. Without prejudice to Art. 5 and excluding systems referred to in Art. 111(1), Art. 111(2) applies this Regulation to operators of high-risk AI systems placed on the market or put into service before ",
+         {
+          "v": {
+           "var": "_CUT_OFF"
+          },
+          "conv": null,
+          "spec": null
+         },
+         " if, as from that date, those systems are subject to significant changes in their designs; in any case, providers and deployers of systems intended to be used by public authorities must comply with the applicable requirements and obligations by 2 August 2030."
+        ]
+       },
+       "none_description": {
+        "c": "AI could not determine whether significant change tracking or public authority compliance planning is in place. Without prejudice to Art. 5 and excluding systems referred to in Art. 111(1), Art. 111(2) concerns high-risk AI systems placed on the market or put into service before the date Chapter III applies to them that undergo significant design changes from that date, and separately requires providers and deployers of high-risk AI systems intended to be used by public authorities to comply by 2 August 2030."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART111-OBL-3"
+       },
+       "answer": {
+        "var": "has_gpai_compliance_timeline"
+       },
+       "true_description": {
+        "f": [
+         "GPAI model compliance timeline tracking found. Art. 111(3) requires providers of general-purpose AI models placed on the market before 2 August 2025 to comply by 2 August 2027.",
+         {
+          "v": {
+           "ifx": [
+            {
+             "var": "gpai_timeline_evidence"
+            },
+            {
+             "bin": [
+              "+",
+              {
+               "c": " Evidence: "
+              },
+              {
+               "var": "gpai_timeline_evidence"
+              }
+             ]
+            },
+            {
+             "c": ""
+            }
+           ]
+          },
+          "conv": null,
+          "spec": null
+         }
+        ]
+       },
+       "false_description": {
+        "c": "No GPAI model compliance timeline tracking found. Art. 111(3) requires providers of general-purpose AI models placed on the market before 2 August 2025 to take necessary steps to comply by 2 August 2027."
+       },
+       "none_description": {
+        "c": "AI could not determine whether GPAI model compliance timeline tracking is in place. Art. 111(3) requires GPAI model providers to comply by 2 August 2027 for models placed on market before 2 August 2025."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "call": [
+          "today",
+          []
+         ]
+        },
+        [
+         [
+          ">=",
+          {
+           "call": [
+            "date.fromisoformat",
+            [
+             {
+              "call": [
+               "core.application_dates.milestone_date",
+               [
+                {
+                 "c": "Art. 111(4)"
+                }
+               ],
+               {}
+              ]
+             }
+            ],
+            {}
+           ]
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "findings",
+         {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART111-OBL-4"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NOT_APPLICABLE"
+            },
+            "confidence": {
+             "enum": "Confidence.HIGH"
+            },
+            "description": {
+             "f": [
+              "The transitional period of Art. 111(4) ended on ",
+              {
+               "v": {
+                "var": "_ART111_4_DEADLINE"
+               },
+               "conv": null,
+               "spec": null
+              },
+              ": providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content that were placed on the market before 2 August 2026 had until that date to comply with Art. 50(2). From that date Art. 50(2) applies to these systems without a transitional period and is assessed under ART50-OBL-2."
+             ]
+            },
+            "gap_type": {
+             "enum": "GapType.PROCESS"
+            },
+            "is_informational": {
+             "c": true
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_transition_plan"
+       },
+       {
+        "var": "has_transition_plan"
+       }
+      ],
+      [
+       {
+        "c": "transition_evidence"
+       },
+       {
+        "var": "transition_evidence"
+       }
+      ],
+      [
+       {
+        "c": "has_significant_change_tracking"
+       },
+       {
+        "var": "has_significant_change_tracking"
+       }
+      ],
+      [
+       {
+        "c": "change_tracking_evidence"
+       },
+       {
+        "var": "change_tracking_evidence"
+       }
+      ],
+      [
+       {
+        "c": "has_gpai_compliance_timeline"
+       },
+       {
+        "var": "has_gpai_compliance_timeline"
+       }
+      ],
+      [
+       {
+        "c": "gpai_timeline_evidence"
+       },
+       {
+        "var": "gpai_timeline_evidence"
+       }
+      ],
+      [
+       {
+        "c": "note"
+       },
+       {
+        "f": [
+         "Art. 111 establishes transitional provisions for existing AI systems and GPAI models. Different rules apply: Annex X large-scale IT system components placed on the market or put into service before 2 Aug 2027 (compliance by 31 Dec 2030, without prejudice to Art. 5); high-risk systems other than Art. 111(1) systems placed on the market or put into service before ",
+         {
+          "v": {
+           "var": "_CUT_OFF"
+          },
+          "conv": null,
+          "spec": null
+         },
+         " (the Regulation applies on significant design changes from that date, without prejudice to Art. 5); high-risk systems intended to be used by public authorities (compliance by 2 Aug 2030); GPAI models placed on the market before 2 Aug 2025 (compliance by 2 Aug 2027); and AI systems generating synthetic audio, image, video or text content placed on the market before 2 Aug 2026 (Art. 50(2) compliance by ",
+         {
+          "v": {
+           "var": "_ART111_4_DEADLINE"
+          },
+          "conv": null,
+          "spec": null
+         },
+         ")."
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_transition_plan"
+          }
+         ]
+        },
+        [
+         [
+          "is not",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 111(1)"
+            },
+            "action": {
+             "c": "Create transition plan for Annex X legacy system compliance"
+            },
+            "details": {
+             "c": "Art. 111(1) requires AI systems that are components of Annex X large-scale IT systems (SIS, VIS, EES, ETIAS, etc.) placed on the market before 2 August 2027 to comply by 31 December 2030.\n\n  1. Determine if your system is a component of an Annex X IT system\n  2. Document the system's deployment date\n  3. Create a compliance roadmap with milestones leading to 31 Dec 2030\n  4. Identify gaps against Section 2 (Art. 8-15) requirements\n  5. Track remediation progress"
+            },
+            "effort": {
+             "c": "4-8 hours (initial assessment)"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_significant_change_tracking"
+          }
+         ]
+        },
+        [
+         [
+          "is not",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 111(2)"
+            },
+            "action": {
+             "c": "Establish significant change tracking for pre-existing high-risk AI systems"
+            },
+            "details": {
+             "f": [
+              "Without prejudice to Art. 5 and excluding systems referred to in Art. 111(1), Art. 111(2) applies this Regulation to operators of high-risk AI systems placed on the market or put into service before ",
+              {
+               "v": {
+                "var": "_CUT_OFF"
+               },
+               "conv": null,
+               "spec": null
+              },
+              " if they undergo significant design changes from that date. Providers and deployers of high-risk AI systems intended to be used by public authorities must comply with the applicable requirements and obligations by 2 Aug 2030 in any case.\n\n  1. Document when the first unit of the system's type and model was placed on the market or put into service (Reg. (EU) 2026/1744, Recital 39)\n  2. Record design changes made from the applicable cut-off date\n  3. Assess whether each design change is significant for Art. 111(2) purposes\n  4. If a significant design change occurs, trigger compliance with all relevant provisions applicable to the high-risk AI system, including applicable conformity-assessment requirements\n  5. If the system is intended to be used by public authorities, ensure compliance with the applicable requirements and obligations by 2 Aug 2030 regardless of design change."
+             ]
+            },
+            "effort": {
+             "c": "4-8 hours (initial setup), ongoing maintenance"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_gpai_compliance_timeline"
+          }
+         ]
+        },
+        [
+         [
+          "is not",
+          {
+           "c": true
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 111(3)"
+            },
+            "action": {
+             "c": "Create GPAI model compliance timeline"
+            },
+            "details": {
+             "c": "Art. 111(3) requires GPAI model providers to comply by 2 Aug 2027 for models placed on the market before 2 Aug 2025.\n\n  1. Determine if your GPAI model was placed on market before 2 Aug 2025\n  2. Map required obligations (Art. 53 documentation, Art. 55 if systemic risk)\n  3. Create a compliance roadmap with milestones leading to 2 Aug 2027\n  4. Begin preparing technical documentation per Annex XI\n  5. Track compliance progress"
+            },
+            "effort": {
+             "c": "4-8 hours (initial assessment)"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 111"
+        },
+        "action": {
+         "c": "Monitor transitional compliance deadlines and regulatory guidance"
+        },
+        "details": {
+         "c": "Art. 111 transitional provisions have multiple deadlines. Monitor for regulatory guidance on: (1) definition of 'significant changes' under Art. 111(2), (2) interpretation of Annex X scope, (3) any delegated acts or implementing acts affecting transitional periods."
+        },
+        "effort": {
+         "c": "Ongoing — periodic review"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 111
+       },
+       "article_title": {
+        "c": "AI systems already placed on the market or put into service and general-purpose AI models already placed on the market"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 111 transitional provisions are primarily legal/organizational matters. Automated scanning can only check for documentation and planning readiness. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 111
+       },
+       "article_title": {
+        "c": "AI systems already placed on the market or put into service and general-purpose AI models already placed on the market"
+       },
+       "one_sentence": {
+        "c": "Article 111 establishes transitional compliance deadlines for existing AI systems and GPAI models already on the market."
+       },
+       "official_summary": {
+        "f": [
+         "Art. 111 provides transitional provisions for existing AI systems and GPAI models. Annex X large-scale IT system components placed on the market or put into service before 2 Aug 2027 must be brought into compliance by 31 Dec 2030, without prejudice to Art. 5. For high-risk AI systems other than those in Art. 111(1) placed on the market or put into service before ",
+         {
+          "v": {
+           "var": "_CUT_OFF"
+          },
+          "conv": null,
+          "spec": null
+         },
+         ", the Regulation applies, without prejudice to Art. 5, if they undergo significant design changes from that date; providers and deployers of high-risk systems intended to be used by public authorities must comply with the applicable requirements and obligations by 2 Aug 2030 in any case. GPAI models placed on the market before 2 Aug 2025 must comply by 2 Aug 2027. Under Art. 111(4), AI systems generating synthetic audio, image, video or text content placed on the market before 2 Aug 2026 must comply with Art. 50(2) by ",
+         {
+          "v": {
+           "var": "_ART111_4_DEADLINE"
+          },
+          "conv": null,
+          "spec": null
+         },
+         "."
+        ]
+       },
+       "related_articles": {
+        "c": {
+         "Art. 5": "Prohibited practices (Art. 111(1) and (2) apply without prejudice to Art. 5)",
+         "Art. 50": "Art. 111(4) sets the Art. 50(2) deadline for AI systems generating synthetic audio, image, video or text content placed on the market before 2 Aug 2026",
+         "Art. 113": "Entry into force and application dates",
+         "Annex X": "List of large-scale IT systems (SIS, VIS, EES, ETIAS, etc.)"
+        }
+       },
+       "recital": {
+        "c": "Recital 178: It is appropriate to provide for a reasonable period of time during which AI systems already placed on the market can be brought into compliance with the requirements of this Regulation."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Detection of compliance transition planning documentation",
+          "Detection of significant change tracking procedures",
+          "Detection of GPAI compliance timeline tracking"
+         ],
+         "requires_human_judgment": [
+          "Whether the system is a component of an Annex X large-scale IT system",
+          "Whether design changes qualify as 'significant' under Art. 111(2)",
+          "Whether the system is intended for use by public authorities",
+          "Whether the GPAI model was placed on market before 2 Aug 2025",
+          "Whether a generative AI system was placed on the market before 2 Aug 2026 (Art. 111(4))"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 checks: (1) transition plan for Annex X legacy systems, (2) significant change tracking for pre-existing high-risk systems, (3) GPAI compliance timeline tracking. Note: actual compliance requires human judgment on system classification and deployment dates."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 111
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 111
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

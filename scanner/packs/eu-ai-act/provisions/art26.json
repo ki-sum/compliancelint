@@ -1,0 +1,1493 @@
+{
+ "key": "art26",
+ "number": 26,
+ "title": "Obligations of Deployers of High-Risk AI Systems",
+ "slug": "art26-deployer-obligations",
+ "functions": {
+  "_make_retention_finding": {
+   "params": [
+    "has_log_retention",
+    "retention_days",
+    "retention_evidence"
+   ],
+   "method": true,
+   "steps": [
+    {
+     "choose": [
+      {
+       "when": {
+        "cmp": [
+         {
+          "var": "has_log_retention"
+         },
+         [
+          [
+           "is",
+           {
+            "c": null
+           }
+          ]
+         ]
+        ]
+       },
+       "steps": [
+        {
+         "return": {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART26-OBL-6"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.UNABLE_TO_DETERMINE"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "f": [
+              "AI could not determine whether log retention is configured. ",
+              {
+               "v": {
+                "call": [
+                 "core.retention.six_months",
+                 [
+                  {
+                   "c": "Art. 26(6)"
+                  }
+                 ],
+                 {}
+                ]
+               },
+               "conv": null,
+               "spec": null
+              },
+              " ",
+              {
+               "v": {
+                "ifx": [
+                 {
+                  "var": "retention_evidence"
+                 },
+                 {
+                  "bin": [
+                   "+",
+                   {
+                    "c": "Evidence: "
+                   },
+                   {
+                    "var": "retention_evidence"
+                   }
+                  ]
+                 },
+                 {
+                  "c": ""
+                 }
+                ]
+               },
+               "conv": null,
+               "spec": null
+              }
+             ]
+            },
+            "gap_type": {
+             "enum": "GapType.CODE"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choose": [
+      {
+       "when": {
+        "cmp": [
+         {
+          "var": "has_log_retention"
+         },
+         [
+          [
+           "is",
+           {
+            "c": false
+           }
+          ]
+         ]
+        ]
+       },
+       "steps": [
+        {
+         "return": {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART26-OBL-6"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NON_COMPLIANT"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "f": [
+              "No log retention policy configured. ",
+              {
+               "v": {
+                "call": [
+                 "core.retention.six_months",
+                 [
+                  {
+                   "c": "Art. 26(6)"
+                  }
+                 ],
+                 {}
+                ]
+               },
+               "conv": null,
+               "spec": null
+              }
+             ]
+            },
+            "remediation": {
+             "f": [
+              "Configure log retention for ",
+              {
+               "v": {
+                "core": "core.retention.MINIMUM_IN_DAYS"
+               },
+               "conv": null,
+               "spec": null
+              },
+              ". Options: logrotate, cloud log retention settings, or database archival policy."
+             ]
+            },
+            "gap_type": {
+             "enum": "GapType.CODE"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choose": [
+      {
+       "when": {
+        "cmp": [
+         {
+          "var": "retention_days"
+         },
+         [
+          [
+           "is",
+           {
+            "c": null
+           }
+          ]
+         ]
+        ]
+       },
+       "steps": [
+        {
+         "return": {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART26-OBL-6"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.PARTIAL"
+            },
+            "confidence": {
+             "enum": "Confidence.LOW"
+            },
+            "description": {
+             "f": [
+              "Log retention configuration found but period could not be determined. ",
+              {
+               "v": {
+                "call": [
+                 "core.retention.six_months",
+                 [
+                  {
+                   "c": "Art. 26(6)"
+                  }
+                 ],
+                 {}
+                ]
+               },
+               "conv": null,
+               "spec": null
+              },
+              " ",
+              {
+               "v": {
+                "ifx": [
+                 {
+                  "var": "retention_evidence"
+                 },
+                 {
+                  "bin": [
+                   "+",
+                   {
+                    "c": "Evidence: "
+                   },
+                   {
+                    "var": "retention_evidence"
+                   }
+                  ]
+                 },
+                 {
+                  "c": ""
+                 }
+                ]
+               },
+               "conv": null,
+               "spec": null
+              }
+             ]
+            },
+            "remediation": {
+             "f": [
+              "Verify that the configured period reaches ",
+              {
+               "v": {
+                "core": "core.retention.MINIMUM_IN_DAYS"
+               },
+               "conv": null,
+               "spec": null
+              },
+              "."
+             ]
+            },
+            "gap_type": {
+             "enum": "GapType.CODE"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choose": [
+      {
+       "when": {
+        "cmp": [
+         {
+          "var": "retention_days"
+         },
+         [
+          [
+           ">=",
+           {
+            "core": "core.retention.RETENTION_MINIMUM_DAYS"
+           }
+          ]
+         ]
+        ]
+       },
+       "steps": [
+        {
+         "return": {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART26-OBL-6"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.PARTIAL"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "f": [
+              "Log retention configured: ",
+              {
+               "v": {
+                "var": "retention_days"
+               },
+               "conv": null,
+               "spec": null
+              },
+              " days (at least six months, as Art. 26(6) requires; a person still needs to confirm that the period is appropriate to the intended purpose of the high-risk AI system and that no applicable Union or national law, in particular on the protection of personal data, provides otherwise). ",
+              {
+               "v": {
+                "ifx": [
+                 {
+                  "var": "retention_evidence"
+                 },
+                 {
+                  "bin": [
+                   "+",
+                   {
+                    "c": "Evidence: "
+                   },
+                   {
+                    "var": "retention_evidence"
+                   }
+                  ]
+                 },
+                 {
+                  "c": ""
+                 }
+                ]
+               },
+               "conv": null,
+               "spec": null
+              }
+             ]
+            },
+            "gap_type": {
+             "enum": "GapType.CODE"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "else": [
+        {
+         "return": {
+          "new": [
+           "Finding",
+           {
+            "obligation_id": {
+             "c": "ART26-OBL-6"
+            },
+            "file_path": {
+             "c": "project-wide"
+            },
+            "line_number": {
+             "c": null
+            },
+            "level": {
+             "enum": "ComplianceLevel.NON_COMPLIANT"
+            },
+            "confidence": {
+             "enum": "Confidence.MEDIUM"
+            },
+            "description": {
+             "f": [
+              {
+               "v": {
+                "call": [
+                 "core.retention.short_of_six_months",
+                 [
+                  {
+                   "c": "Log retention"
+                  },
+                  {
+                   "var": "retention_days"
+                  }
+                 ],
+                 {}
+                ]
+               },
+               "conv": null,
+               "spec": null
+              },
+              " ",
+              {
+               "v": {
+                "call": [
+                 "core.retention.six_months",
+                 [
+                  {
+                   "c": "Art. 26(6)"
+                  }
+                 ],
+                 {}
+                ]
+               },
+               "conv": null,
+               "spec": null
+              },
+              " ",
+              {
+               "v": {
+                "ifx": [
+                 {
+                  "var": "retention_evidence"
+                 },
+                 {
+                  "bin": [
+                   "+",
+                   {
+                    "c": "Evidence: "
+                   },
+                   {
+                    "var": "retention_evidence"
+                   }
+                  ]
+                 },
+                 {
+                  "c": ""
+                 }
+                ]
+               },
+               "conv": null,
+               "spec": null
+              }
+             ]
+            },
+            "remediation": {
+             "f": [
+              "Increase log retention to ",
+              {
+               "v": {
+                "core": "core.retention.MINIMUM_IN_DAYS"
+               },
+               "conv": null,
+               "spec": null
+              },
+              "; currently ",
+              {
+               "v": {
+                "var": "retention_days"
+               },
+               "conv": null,
+               "spec": null
+              },
+              " days."
+             ]
+            },
+            "gap_type": {
+             "enum": "GapType.CODE"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "scan": {
+  "gates": [
+   "scope",
+   "high_risk_only"
+  ],
+  "confidence": "LOW",
+  "steps": [
+   {
+    "let": "answers",
+    "value": {
+     "answers": {
+      "c": "art26"
+     }
+    }
+   },
+   {
+    "let": "has_deployment_documentation",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_deployment_documentation"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_human_oversight_assignment",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_human_oversight_assignment"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_operational_monitoring",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_operational_monitoring"
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_log_retention",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_log_retention"
+      }
+     ]
+    }
+   },
+   {
+    "let": "retention_days",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "retention_days"
+      }
+     ]
+    }
+   },
+   {
+    "let": "retention_evidence",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "retention_evidence"
+      },
+      {
+       "c": ""
+      }
+     ]
+    }
+   },
+   {
+    "let": "has_affected_persons_notification",
+    "value": {
+     "get": [
+      {
+       "var": "answers"
+      },
+      {
+       "c": "has_affected_persons_notification"
+      }
+     ]
+    }
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART26-OBL-1"
+       },
+       "answer": {
+        "var": "has_deployment_documentation"
+       },
+       "true_description": {
+        "c": "Deployment documentation found referencing provider instructions for use. Verify it covers all provider-specified operational parameters."
+       },
+       "false_description": {
+        "c": "No deployment documentation referencing provider instructions found. Art. 26(1) requires deployers to take measures ensuring use in accordance with the instructions for use."
+       },
+       "none_description": {
+        "c": "AI could not determine whether deployment documentation exists. Art. 26(1) requires use in accordance with provider instructions."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART26-OBL-2"
+       },
+       "answer": {
+        "var": "has_human_oversight_assignment"
+       },
+       "true_description": {
+        "c": "Human oversight assignment documentation found. Verify assigned persons have necessary competence, training, and authority."
+       },
+       "false_description": {
+        "c": "No human oversight assignment found. Art. 26(2) requires deployers to assign human oversight to natural persons with necessary competence, training and authority."
+       },
+       "none_description": {
+        "c": "AI could not determine whether human oversight has been assigned. Art. 26(2) requires assignment to competent natural persons."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART26-OBL-5"
+       },
+       "answer": {
+        "var": "has_operational_monitoring"
+       },
+       "true_description": {
+        "c": "Operational monitoring detected. Verify monitoring follows provider instructions for use and covers risk identification per Art. 79(1)."
+       },
+       "false_description": {
+        "c": "No operational monitoring detected. Art. 26(5) requires deployers to monitor the operation of the high-risk AI system on the basis of the instructions for use."
+       },
+       "none_description": {
+        "c": "AI could not determine whether operational monitoring is in place. Art. 26(5) requires monitoring per instructions for use."
+       },
+       "gap_type": {
+        "enum": "GapType.CODE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "fn": [
+       "_make_retention_finding",
+       [],
+       {
+        "has_log_retention": {
+         "var": "has_log_retention"
+        },
+        "retention_days": {
+         "var": "retention_days"
+        },
+        "retention_evidence": {
+         "var": "retention_evidence"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "findings",
+     {
+      "from_answer": {
+       "obligation_id": {
+        "c": "ART26-OBL-11"
+       },
+       "answer": {
+        "var": "has_affected_persons_notification"
+       },
+       "true_description": {
+        "c": "Affected persons notification mechanism detected. Verify natural persons are informed they are subject to the high-risk AI system."
+       },
+       "false_description": {
+        "c": "No affected persons notification found. Art. 26(11) requires deployers to inform natural persons that they are subject to the use of the high-risk AI system."
+       },
+       "none_description": {
+        "c": "AI could not determine whether affected persons are notified. Art. 26(11) requires notification to natural persons."
+       },
+       "gap_type": {
+        "enum": "GapType.PROCESS"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "let": "details",
+    "value": {
+     "dict": [
+      [
+       {
+        "c": "has_deployment_documentation"
+       },
+       {
+        "var": "has_deployment_documentation"
+       }
+      ],
+      [
+       {
+        "c": "has_human_oversight_assignment"
+       },
+       {
+        "var": "has_human_oversight_assignment"
+       }
+      ],
+      [
+       {
+        "c": "has_operational_monitoring"
+       },
+       {
+        "var": "has_operational_monitoring"
+       }
+      ],
+      [
+       {
+        "c": "has_log_retention"
+       },
+       {
+        "var": "has_log_retention"
+       }
+      ],
+      [
+       {
+        "c": "retention_days"
+       },
+       {
+        "var": "retention_days"
+       }
+      ],
+      [
+       {
+        "c": "retention_minimum_days"
+       },
+       {
+        "core": "core.retention.RETENTION_MINIMUM_DAYS"
+       }
+      ],
+      [
+       {
+        "c": "has_affected_persons_notification"
+       },
+       {
+        "var": "has_affected_persons_notification"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "engine": true
+   }
+  ]
+ },
+ "action_plan": {
+  "steps": [
+   {
+    "let": "actions",
+    "value": {
+     "c": []
+    }
+   },
+   {
+    "let": "details",
+    "value": {
+     "attr": [
+      {
+       "var": "scan_result"
+      },
+      "details"
+     ]
+    }
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_deployment_documentation"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 26(1)"
+            },
+            "action": {
+             "c": "Create deployment documentation referencing provider instructions"
+            },
+            "details": {
+             "c": "Art. 26(1) requires deployers to take measures ensuring use in accordance with the instructions for use. Create a deployment guide that references the provider's instructions and documents how your deployment complies."
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_human_oversight_assignment"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "CRITICAL"
+            },
+            "article": {
+             "c": "Art. 26(2)"
+            },
+            "action": {
+             "c": "Assign human oversight to competent persons"
+            },
+            "details": {
+             "c": "Art. 26(2) requires deployers to assign human oversight to natural persons with necessary competence, training, and authority. Document the assignment and competency requirements."
+            },
+            "effort": {
+             "c": "4-8 hours"
+            },
+            "action_type": {
+             "c": "human_judgment_required"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_operational_monitoring"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 26(5)"
+            },
+            "action": {
+             "c": "Set up operational monitoring for the AI system"
+            },
+            "details": {
+             "c": "Art. 26(5) requires monitoring the operation on the basis of the instructions for use. Implement health checks, alerting, and monitoring dashboards."
+            },
+            "effort": {
+             "c": "4-16 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_log_retention"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 26(6)"
+            },
+            "action": {
+             "f": [
+              "Configure log retention of ",
+              {
+               "v": {
+                "core": "core.retention.MINIMUM_IN_DAYS"
+               },
+               "conv": null,
+               "spec": null
+              }
+             ]
+            },
+            "details": {
+             "f": [
+              {
+               "v": {
+                "call": [
+                 "core.retention.six_months",
+                 [
+                  {
+                   "c": "Art. 26(6)"
+                  }
+                 ],
+                 {}
+                ]
+               },
+               "conv": null,
+               "spec": null
+              },
+              " Configure retention via logrotate, cloud log settings, or database archival."
+             ]
+            },
+            "effort": {
+             "c": "1-2 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "when": {
+       "and": [
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "has_log_retention"
+            }
+           ]
+          },
+          [
+           [
+            "is",
+            {
+             "c": true
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "get": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "retention_days"
+            }
+           ]
+          },
+          [
+           [
+            "is not",
+            {
+             "c": null
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "cmp": [
+          {
+           "sub": [
+            {
+             "var": "details"
+            },
+            {
+             "c": "retention_days"
+            }
+           ]
+          },
+          [
+           [
+            "<",
+            {
+             "core": "core.retention.RETENTION_MINIMUM_DAYS"
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      "steps": [
+       {
+        "let": "current_days",
+        "value": {
+         "sub": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "retention_days"
+          }
+         ]
+        }
+       },
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 26(6)"
+            },
+            "action": {
+             "f": [
+              "Increase log retention from ",
+              {
+               "v": {
+                "var": "current_days"
+               },
+               "conv": null,
+               "spec": null
+              },
+              " days to ",
+              {
+               "v": {
+                "core": "core.retention.MINIMUM_IN_DAYS"
+               },
+               "conv": null,
+               "spec": null
+              }
+             ]
+            },
+            "details": {
+             "f": [
+              {
+               "v": {
+                "call": [
+                 "core.retention.short_of_six_months",
+                 [
+                  {
+                   "c": "Current retention"
+                  },
+                  {
+                   "var": "current_days"
+                  }
+                 ],
+                 {}
+                ]
+               },
+               "conv": null,
+               "spec": null
+              },
+              " ",
+              {
+               "v": {
+                "call": [
+                 "core.retention.six_months",
+                 [
+                  {
+                   "c": "Art. 26(6)"
+                  }
+                 ],
+                 {}
+                ]
+               },
+               "conv": null,
+               "spec": null
+              }
+             ]
+            },
+            "effort": {
+             "c": "30 minutes"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "choose": [
+     {
+      "when": {
+       "cmp": [
+        {
+         "get": [
+          {
+           "var": "details"
+          },
+          {
+           "c": "has_affected_persons_notification"
+          }
+         ]
+        },
+        [
+         [
+          "is",
+          {
+           "c": false
+          }
+         ]
+        ]
+       ]
+      },
+      "steps": [
+       {
+        "append": [
+         "actions",
+         {
+          "new": [
+           "ActionItem",
+           {
+            "priority": {
+             "c": "HIGH"
+            },
+            "article": {
+             "c": "Art. 26(11)"
+            },
+            "action": {
+             "c": "Implement affected persons notification"
+            },
+            "details": {
+             "c": "Art. 26(11) requires informing natural persons that they are subject to the use of a high-risk AI system. Add disclosure notices, consent forms, or notification mechanisms."
+            },
+            "effort": {
+             "c": "2-4 hours"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "MEDIUM"
+        },
+        "article": {
+         "c": "Art. 26(7)"
+        },
+        "action": {
+         "c": "Assess worker notification requirements"
+        },
+        "details": {
+         "c": "If deploying in a workplace, Art. 26(7) requires informing workers' representatives and affected workers before deployment."
+        },
+        "effort": {
+         "c": "2-4 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "append": [
+     "actions",
+     {
+      "new": [
+       "ActionItem",
+       {
+        "priority": {
+         "c": "LOW"
+        },
+        "article": {
+         "c": "Art. 26(12)"
+        },
+        "action": {
+         "c": "Establish authority cooperation procedures"
+        },
+        "details": {
+         "c": "Art. 26(12) requires cooperation with competent authorities. Document a point of contact and cooperation procedures."
+        },
+        "effort": {
+         "c": "1-2 hours"
+        },
+        "action_type": {
+         "c": "human_judgment_required"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "return": {
+     "new": [
+      "ActionPlan",
+      {
+       "article_number": {
+        "c": 26
+       },
+       "article_title": {
+        "c": "Obligations of Deployers of High-Risk AI Systems"
+       },
+       "project_path": {
+        "attr": [
+         {
+          "var": "scan_result"
+         },
+         "project_path"
+        ]
+       },
+       "actions": {
+        "var": "actions"
+       },
+       "disclaimer": {
+        "c": "Art. 26 is a deployer-addressed article. Many obligations are organizational processes that cannot be fully verified from code. Human expert review is essential. Based on ComplianceLint compliance checklist."
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "explain": {
+  "steps": [
+   {
+    "return": {
+     "new": [
+      "Explanation",
+      {
+       "article_number": {
+        "c": 26
+       },
+       "article_title": {
+        "c": "Obligations of Deployers of High-Risk AI Systems"
+       },
+       "one_sentence": {
+        "c": "Deployers of high-risk AI systems must use them per instructions, assign human oversight, monitor operations, retain logs, and inform affected persons."
+       },
+       "official_summary": {
+        "c": "Art. 26 sets out obligations for deployers (users) of high-risk AI systems. Deployers must: (1) use systems per provider instructions, (2) assign human oversight to competent persons, (4) ensure input data quality where they control it, (5) monitor system operation, (6) retain auto-generated logs for at least 6 months, (7) inform workers if used in the workplace, (8) register in EU database if public authority, (9) conduct DPIA where required, (10) obtain judicial authorisation for post-remote biometric ID, (11) inform affected natural persons, and (12) cooperate with competent authorities."
+       },
+       "related_articles": {
+        "c": {
+         "Art. 13": "Transparency information that deployers must use",
+         "Art. 14": "Human oversight requirements (provider side)",
+         "Art. 49": "EU database registration (public authority deployers)",
+         "Art. 50": "Transparency obligations (affected persons)",
+         "Art. 72": "Post-market monitoring (provider informs deployer)",
+         "Art. 79(1)": "Definition of when a system 'presents a risk'"
+        }
+       },
+       "recital": {
+        "c": "Recital 93: Deployers play a critical role in the chain of compliance. They must ensure the system is used as intended and monitor its operation."
+       },
+       "automation_summary": {
+        "c": {
+         "fully_automatable": [],
+         "partially_automatable": [
+          "Deployment documentation detection",
+          "Human oversight assignment documentation",
+          "Operational monitoring infrastructure",
+          "Log retention configuration",
+          "Affected persons notification mechanism"
+         ],
+         "requires_human_judgment": [
+          "Whether system is actually used per instructions",
+          "Whether oversight persons have necessary competence",
+          "Input data representativeness assessment",
+          "Worker notification compliance (labor law)",
+          "EU database registration completion",
+          "DPIA adequacy",
+          "Judicial authorisation for biometric ID",
+          "Authority cooperation procedures"
+         ]
+        }
+       },
+       "compliance_checklist_summary": {
+        "c": "ComplianceLint Compliance Checklist v0.1 requires: (1) deployment documentation referencing provider instructions, (2) documented human oversight assignment with competency records, (3) operational monitoring infrastructure, (4) log retention of 184 days (at least six months), (5) notification mechanism for affected persons. Based on: ISO/IEC 42001:2023, ISO/IEC 23894:2023."
+       },
+       "enforcement_date": {
+        "call": [
+         "applicable_from",
+         [
+          {
+           "c": 26
+          }
+         ]
+        ]
+       },
+       "waiting_for": {
+        "call": [
+         "standard_status",
+         [
+          {
+           "c": 26
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
