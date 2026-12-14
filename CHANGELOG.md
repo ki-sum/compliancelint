@@ -68,6 +68,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
   skipped without a word and `cl_get_ai_observation` always answered "run cl_sync first". Both now use the id
   `cl_sync` sends: `project_id` of `.compliancelintrc` (written by `npx compliancelint init`), else
   `.compliancelint/local/project.json`. Without one, `cl_get_ai_observation` says to run `npx compliancelint init`.
+- `cl_connect` no longer ends with "Connect token expired." when the dashboard answers the sign-in slowly. The
+  dashboard hands out the key once; the scanner gave up waiting after 5 seconds and asked again, too late. It now
+  waits up to 15 seconds per check, as the dashboard-settings fetch already does.
 - The same answers give the same result whatever the order of the sections in `compliance_answers`. Answers read
   across sections were merged with the last section winning, and an unanswered (null) field could replace a definite
   answer: with `_scope.is_distributor` false and `art24.is_distributor` true, Art. 24(2) to (4) came out not applicable

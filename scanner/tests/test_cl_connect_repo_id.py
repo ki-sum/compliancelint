@@ -120,3 +120,38 @@ def test_cl_connect_without_a_register_answer_still_connects(_sleep, _browser, p
         result = json.loads(asyncio.run(_server.cl_connect(project)))
     assert result["status"] == "connected"
     assert "repo_id" not in _metadata(project)
+
+
+def _slow_server(seconds: float):
+    """subprocess.run stand-in for a server that answers the completed poll only after `seconds` and deletes the token
+    when it answers (api/v1/auth/connect/poll). A curl whose --max-time is shorter gives up (exit 28) without the key,
+    and the next poll finds no token: "expired"."""
+    state = {"delivered": False}
+
+    def run(args, **_kw):
+        url = next((a for a in args if isinstance(a, str) and a.startswith("http")), "")
+        if "/auth/connect/poll" in url:
+            if state["delivered"]:
+                return _resp({"status": "expired"})
+            state["delivered"] = True   # the server answers (and deletes the token) whether or not curl still waits
+            max_time = float(args[args.index("--max-time") + 1])
+            if max_time < seconds:
+                m = _resp(None)
+                m.returncode = 28
+                return m
+            return _resp({"status": "complete", "api_key": "cl_key_1", "email": "user@example.com"})
+        if "/repos/register" in url:
+            return _resp({"repo_id": "r-1"})
+        return _resp(None)
+    return run
+
+
+@patch("webbrowser.open")
+@patch("asyncio.sleep", return_value=None)
+def test_cl_connect_waits_for_a_slow_poll_answer(_sleep, _browser, project):
+    """Release check 2026-12-14 (real MCP flow on the dev server): the completed poll took 7 s, curl gave up after 5 s,
+    the server had already deleted the token, and the next poll said "Connect token expired". A cold server answers
+    that slowly (the scan-settings fetch was raised to 15 s for the same reason, 2026-10-09)."""
+    with patch("subprocess.run", side_effect=_slow_server(7.0)):
+        out = json.loads(asyncio.run(_server.cl_connect(project)))
+    assert out.get("status") == "connected", out

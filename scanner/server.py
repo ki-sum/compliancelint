@@ -4650,6 +4650,8 @@ async def cl_connect(
 
     # Poll dashboard every 2 seconds for up to 90 seconds.
     # Uses asyncio.sleep so the MCP event loop stays responsive.
+    # 15 s per poll: the server deletes the token when it answers "complete"; a curl that gave up earlier (a cold
+    # server answered after 7 s in the 2026-12-14 release check) lost the key and the next poll said "expired".
     poll_url = f"{saas_url}/api/v1/auth/connect/poll?token={connect_token}"
     logger.info("Polling %s (token=%s...)", poll_url[:60], connect_token[:8])
 
@@ -4659,7 +4661,7 @@ async def cl_connect(
         await asyncio.sleep(2)
         try:
             poll_result = await asyncio.to_thread(
-                _run_curl, ["curl", "-s", "--max-time", "5", poll_url],
+                _run_curl, ["curl", "-s", "--max-time", "15", poll_url],
             )
             slog.debug("cl_connect poll %d/45: rc=%d", attempt + 1, poll_result.returncode)
             if poll_result.returncode == 0 and poll_result.stdout.strip():
