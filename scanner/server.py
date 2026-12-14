@@ -38,6 +38,7 @@ from core.config import ProjectConfig
 from core.evidence import load_evidence, apply_evidence_to_findings
 from core.error_response import dump_error
 from core.obligation_lookup import unique_obligation_count
+from core.packs import parse_obligation_id, parse_provision_key
 from core import harmonised_standards as hs_texts
 from core.upgrade_hint import (
     append_upgrade_hint,
@@ -839,11 +840,11 @@ def _one_finding_per_obligation(findings_by_article: dict) -> list:
     for article, findings in findings_by_article.items():
         for f in findings:
             oid = f.get("obligation_id") or ""
-            m = re.match(r"^ART(\d{1,3})[a-z]?-", oid)
-            if not m:
+            parsed = parse_obligation_id(oid)
+            if not parsed:
                 others.append(f)
                 continue
-            own = int(m.group(1)) == int(article)
+            own = parsed["number"] == int(article)
             if oid not in chosen or (own and not chosen[oid][0]):
                 chosen[oid] = (own, f)
     return [f for _, f in chosen.values()] + others
@@ -2512,7 +2513,6 @@ def cl_action_guide(obligation_id: str) -> str:
     Args:
         obligation_id: The obligation ID (e.g., "ART26-OBL-2").
     """
-    import re
 
     # Validate obligation ID format. Accept the full atom taxonomy currently
     # in the obligation JSONs: OBL, CLS (classification), EXC (exception),
@@ -2530,7 +2530,7 @@ def cl_action_guide(obligation_id: str) -> str:
     # [a-z]?, which rejected all 83 letter-suffixed IDs (e.g. every
     # ART05-PRO-1x) — tests/test_cl_action_guide_oid_format.py.
     # Lettered articles (ART04a-PERM-1, Art 4a inserted by Reg (EU) 2026/1744): [A-Z]? after the number.
-    if not re.match(r"^ART\d+[A-Z]?-[A-Z]{2,5}-\d+[A-Z]{0,2}$", obligation_id.upper()):
+    if not parse_obligation_id(obligation_id, ignore_case=True):
         return append_upgrade_hint(
             json.dumps({
                 "error": f"Invalid obligation ID format: {obligation_id}",
@@ -2553,8 +2553,9 @@ def cl_action_guide(obligation_id: str) -> str:
     # §AD.5b — derive article number from the OID for Recital lookup.
     # OID validation above already enforced ^ART\d+-<TAG>-\d+ so this match
     # cannot fail; we still guard defensively against future format drift.
-    _art_match = re.match(r"^ART(\d+)-", obl_id)
-    _article_num = int(_art_match.group(1)) if _art_match else 0
+    # A lettered article (Art. 4a) has no Recital index entry of its own: 0 as before.
+    _parsed = parse_obligation_id(obl_id, ignore_case=True)
+    _article_num = _parsed["number"] if _parsed and not _parsed["letter"] else 0
 
     # Known Human Gate obligations (curated list — these have
     # structured-form support on the SaaS dashboard)
@@ -2629,11 +2630,11 @@ def _obligation_index() -> tuple[dict[str, list[str]], dict[str, list[str]]]:
             with open(path, "r", encoding="utf-8") as f:
                 for obl in json.load(f).get("obligations", []):
                     oid = obl.get("id", "")
-                    m = _re.match(r"^ART0*(\d+)([a-z]?)-", oid)
-                    if not m:
+                    parsed = parse_obligation_id(oid)
+                    if not parsed:
                         continue
                     by_source.setdefault(obl.get("source", ""), []).append(oid)
-                    by_article.setdefault(f"{int(m.group(1))}{m.group(2)}", []).append(oid)
+                    by_article.setdefault(parsed["article"], []).append(oid)
         _OBLIGATION_INDEX = (by_source, by_article)
     return _OBLIGATION_INDEX
 
@@ -3052,10 +3053,10 @@ def cl_action_plan(project_path: str, regulation: str = "eu-ai-act", article: in
         questionnaire = plan_settings.get("questionnaire")
         human_gate_obligations = set(questionnaire) if isinstance(questionnaire, dict) else set()
         if isinstance(plan_settings.get("applicable_articles"), list):
-            import re as _re_plan
+            # Article modules are keyed by number: a lettered article (art4a) has none.
             applicable_article_numbers = {
-                int(m.group(1)) for a in plan_settings["applicable_articles"]
-                if isinstance(a, str) and (m := _re_plan.match(r"^art(\d+)$", a))
+                k["number"] for a in plan_settings["applicable_articles"]
+                if (k := parse_provision_key(a)) and not k["letter"]
             }
 
     target_articles = [article] if article > 0 else sorted(_modules.keys())
@@ -3574,10 +3575,9 @@ def cl_update_finding(
             URL, or inline text per evidence_type).
         justification: Reason for rebuttal (for rebut action).
     """
-    import re as _re
 
-    # Validate obligation_id format: ART{N}-OBL-{N}, ART{N}-EXC-{N}, ART{N}-CLS-{N}, etc.
-    if not obligation_id or not _re.match(r"^ART\d+-[A-Z]+-\w+", obligation_id):
+    # Validate obligation_id format: ART{N}-OBL-{N}, ART{N}-EXC-{N}, ART{N}-CLS-{N}, ART04a-PERM-1, etc. (the pack's)
+    if not obligation_id or not parse_obligation_id(obligation_id):
         return json.dumps({
             "error": f"Invalid finding ID format: '{obligation_id}'.",
             "fix": "Check your findings on the ComplianceLint dashboard, or run cl_scan to see obligation IDs.",
@@ -3763,11 +3763,10 @@ def cl_get_ai_observation(
     "no prior to read back" and proceed to form a fresh judgment
     without prior context.
     """
-    import re as _re
     import urllib.request
     import urllib.error
 
-    if obligation_id and not _re.match(r"^ART\d+-[A-Z]+-\w+", obligation_id):
+    if obligation_id and not parse_obligation_id(obligation_id):
         return json.dumps({
             "error": f"Invalid obligation_id format: '{obligation_id}'.",
             "details": "Expected format: ART{N}-OBL-{N} (e.g. ART12-OBL-1).",
@@ -3927,7 +3926,6 @@ def cl_update_finding_batch(
 
     Returns: JSON with updated count, errors, and per-item details.
     """
-    import re as _re
 
     # Parse updates JSON
     try:
@@ -3969,7 +3967,7 @@ def cl_update_finding_batch(
             continue
         obl_id = upd.get("obligation_id", "")
         action = upd.get("action", "")
-        if not obl_id or not _re.match(r"^ART\d+-[A-Z]+-\w+", obl_id):
+        if not obl_id or not parse_obligation_id(obl_id):
             errors.append({"index": i, "obligation_id": obl_id, "error": "Invalid finding ID format"})
             continue
         if action not in _VALID_ACTIONS:
@@ -4153,7 +4151,6 @@ def cl_verify_evidence(project_path: str) -> str:
     # extract the article number and surface its Recitals so the AI
     # consumer can ground evidence-adequacy judgement in the official
     # text instead of guessing what the regulation actually requires.
-    import re as _re
     from core.obligation_lookup import recitals_for_article as _recitals_for_article
     related_recitals_by_article: dict[str, list[dict]] = {}
     items = summary.get("items") or []
@@ -4163,12 +4160,9 @@ def cl_verify_evidence(project_path: str) -> str:
             if not isinstance(item, dict):
                 continue
             oid = str(item.get("obligation_id") or item.get("id") or "")
-            m = _re.match(r"^ART(\d+)", oid, _re.IGNORECASE)
-            if m:
-                try:
-                    article_nums.add(int(m.group(1)))
-                except ValueError:
-                    pass
+            parsed = parse_obligation_id(oid, ignore_case=True)
+            if parsed:
+                article_nums.add(parsed["number"])
         for art_num in sorted(article_nums):
             recs = _recitals_for_article(art_num)
             if recs:
@@ -4436,11 +4430,11 @@ def _load_obligation_criteria(obligation_id: str) -> list[str]:
     Returns [] if obligation not found (graceful degradation).
     """
     import re
-    match = re.match(r'ART(\d+)', obligation_id, re.IGNORECASE)
-    if not match:
+    parsed = parse_obligation_id(obligation_id, ignore_case=True)
+    if not parsed:
         return []
 
-    art_num = int(match.group(1))
+    art_num = parsed["number"]
     obligations_dir = os.path.join(PROJECT_ROOT, "obligations")
     if not os.path.isdir(obligations_dir):
         return []

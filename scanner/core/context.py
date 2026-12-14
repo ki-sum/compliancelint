@@ -830,12 +830,14 @@ def _build_scanning_strategy() -> dict:
 
     per_article: dict = {}
     for row in obligation_lookup.iter_obligation_rows():
-        m = re.match(r"ART0*(\d+)-", row.get("id", ""))
+        from core.packs import parse_obligation_id
+        parsed = parse_obligation_id(row.get("id", ""))
         auto = row.get("automation_assessment") or {}
         method = auto.get("detection_method", "")
-        if not m or not method or method == "N/A" or "permission" in method.lower():
+        # Lettered articles (Art. 4a: permissions only) have no scanning strategy, as before.
+        if not parsed or parsed["letter"] or not method or method == "N/A" or "permission" in method.lower():
             continue
-        entry = per_article.setdefault(f"art{m.group(1)}", {"what_to_scan": set(), "detection_hints": []})
+        entry = per_article.setdefault(f"art{parsed['number']}", {"what_to_scan": set(), "detection_hints": []})
         entry["detection_hints"].append(method)
         entry["what_to_scan"].update(auto.get("what_to_scan", []))
 

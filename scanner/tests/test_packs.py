@@ -46,7 +46,9 @@ def _test_pack(root):
     (d / "checklists").mkdir()
     (d / "pack.json").write_text(json.dumps({
         "schema": packs.SCHEMA, "id": "test-pack", "title": "Test pack", "provisions": "provisions",
-        "obligations": "obligations/{slug}.json", "checklist": "checklists/{slug}.json"}), encoding="utf-8")
+        "obligations": "obligations/{slug}.json", "checklist": "checklists/{slug}.json",
+        "obligation_id": r"^T-(?P<number>\d+)(?P<letter>)-(?P<tag>X)-(?P<seq>\d+)$",
+        "provision_key": r"^art(?P<number>\d+)(?P<letter>)$"}), encoding="utf-8")
     prov = {"key": "art1", "number": 1, "title": "One", "slug": "art01-one",
             "scan": {"gates": ["scope"], "confidence": "LOW", "steps": []},
             "action_plan": {"steps": [{"return": {"c": None}}]},
@@ -69,3 +71,34 @@ def test_a_self_contained_pack_loads_its_own_files(tmp_path, monkeypatch):
     assert mod.explain() == "explained"
     with pytest.raises(KeyError):
         load_article_module("art04-ai-literacy", "test-pack")
+
+
+def test_every_ai_act_obligation_id_parses_and_malformed_ids_do_not():
+    from core.obligation_lookup import _unique_ids
+    ids = list(_unique_ids())
+    assert len(ids) >= 255 and all(packs.parse_obligation_id(i) for i in ids)
+    assert packs.parse_obligation_id("ART04a-PERM-1") == {"number": 4, "letter": "a", "tag": "PERM", "seq": "1",
+                                                         "article": "4a"}
+    assert packs.parse_obligation_id("art05-pro-1ba", ignore_case=True)["article"] == "5"
+    for bad in ("META-WARN-1", "ART05-PRO-1abc", "ART12-OBL-1 extra", "ART12-O-1", "", None):
+        assert packs.parse_obligation_id(bad) is None, bad
+    assert packs.parse_provision_key("art4a") == {"number": 4, "letter": "a"}
+    assert packs.parse_provision_key("art12x") == {"number": 12, "letter": "x"}
+    for bad in ("article12", "art12-x", "ART12", "art"):
+        assert packs.parse_provision_key(bad) is None, bad
+
+
+def test_tools_accept_lettered_article_ids(tmp_path):
+    """ART04a-PERM-1 / -2 (Art. 4a, Regulation (EU) 2026/1744) are ids of the pack; the id checks of cl_update_finding,
+    cl_update_finding_batch and cl_get_ai_observation rejected them as malformed before the pack's format was used."""
+    import server
+    single = json.loads(server.cl_update_finding(str(tmp_path), "ART04a-PERM-1", "acknowledge"))
+    assert "Invalid finding ID format" not in single.get("error", "")
+    batch = json.loads(server.cl_update_finding_batch(
+        str(tmp_path), json.dumps([{"obligation_id": "ART04a-PERM-2", "action": "acknowledge"}])))
+    assert all(e.get("error") != "Invalid finding ID format" for e in batch.get("validation_errors", []))
+    observation = json.loads(server.cl_get_ai_observation(str(tmp_path), "ART04a-PERM-1"))
+    assert "Invalid obligation_id format" not in observation.get("error", "")
+    for tool_out in (server.cl_update_finding(str(tmp_path), "ART05-PRO-1abc", "acknowledge"),
+                     server.cl_get_ai_observation(str(tmp_path), "ART05-PRO-1abc")):
+        assert "Invalid" in json.loads(tool_out)["error"]
