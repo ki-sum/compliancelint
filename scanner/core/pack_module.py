@@ -26,6 +26,7 @@ from core.protocol import (
     ActionItem, ActionPlan, BaseArticleModule, ComplianceLevel, Confidence, Explanation, Finding, GapType, ScanResult,
 )
 
+from core.packs import DEFAULT_PACK, PACKS_DIR, pack_file, provisions_dir  # noqa: F401  (PACKS_DIR re-exported)
 from core.pack_format import CORE_HELPER_MODULES as _CORE_HELPER_MODULES
 from core.pack_format import METHODS as _METHODS
 from core.pack_format import SELF_CONSTS as _SELF_CONSTS
@@ -76,9 +77,10 @@ class _Return(Exception):
 class PackModule(BaseArticleModule):
     """A provision of a pack, run from its scanner behaviour data."""
 
-    def __init__(self, provision: dict, module_dir: str):
+    def __init__(self, provision: dict, module_dir: str, pack: str = DEFAULT_PACK):
         super().__init__(module_dir=module_dir, article_number=provision["number"],
                          article_title=provision["title"])
+        self.pack = pack
         self.provision = provision
         self.functions = provision.get("functions", {})
         self.consts: dict = {}
@@ -294,6 +296,22 @@ class PackModule(BaseArticleModule):
                 "gap_obligation_ids": [f.obligation_id for f in gap_findings],
             }
 
+    # ── the pack's files (core/packs.py manifest) ──
+
+    def _pack_json(self, kind: str) -> dict:
+        path = pack_file(self.pack, kind, self.provision["slug"])
+        if path.is_file():
+            return json.loads(path.read_text(encoding="utf-8"))
+        return {}
+
+    def _load_obligations(self) -> dict:
+        """The provision's obligations file, where the pack manifest puts it."""
+        return self._pack_json("obligations")
+
+    def compliance_checklist(self) -> dict:
+        """The provision's interim checklist, where the pack manifest puts it."""
+        return self._pack_json("checklist")
+
     def _method(self, name: str, env: dict):
         try:
             self.run(self.provision[name]["steps"], env)
@@ -366,7 +384,8 @@ def _core(qualified: str):
     return getattr(importlib.import_module(module), name)
 
 
-PACKS_DIR = Path(__file__).resolve().parent.parent / "packs"
+# The AI Act's module directories (its interim checklists; the pack manifest points there).
+MODULES_DIR = Path(__file__).resolve().parent.parent / "modules"
 
 
 def load_provision(path: Path) -> dict:
@@ -374,24 +393,21 @@ def load_provision(path: Path) -> dict:
 
 
 def provision_path(pack: str, key: str) -> Path:
-    return PACKS_DIR / pack / "provisions" / f"{key}.json"
+    return provisions_dir(pack) / f"{key}.json"
 
 
-MODULES_DIR = Path(__file__).resolve().parent.parent / "modules"
-
-
-def article_entries(pack: str = "eu-ai-act") -> dict[str, Path]:
+def article_entries(pack: str = DEFAULT_PACK) -> dict[str, Path]:
     """{module directory name (the provision's slug, e.g. "art04-ai-literacy"): provision file} of a pack."""
     out = {}
-    for path in sorted((PACKS_DIR / pack / "provisions").glob("*.json")):
+    for path in sorted(provisions_dir(pack).glob("*.json")):
         out[load_provision(path)["slug"]] = path
     return out
 
 
-def load_article_module(entry: str, pack: str = "eu-ai-act") -> PackModule:
-    """The article module of a module directory name: its provision data run by PackModule. The directory keeps the
-    article's interim checklist and names its obligations file."""
+def load_article_module(entry: str, pack: str = DEFAULT_PACK) -> PackModule:
+    """The article module of a module directory name: its provision data run by PackModule, with the obligations and
+    checklist where the pack manifest puts them."""
     path = article_entries(pack).get(entry)
     if path is None:
         raise KeyError(f"no provision of {pack} for {entry}")
-    return PackModule(load_provision(path), str(MODULES_DIR / entry))
+    return PackModule(load_provision(path), str(pack_file(pack, "checklist", entry).parent), pack)

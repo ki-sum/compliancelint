@@ -104,8 +104,8 @@ def _load_module(entry: str) -> None:
     core/pack_module.PackModule."""
     if entry in _module_paths and entry not in _loaded_entries:
         try:
-            from core.pack_module import PackModule, load_provision
-            instance = PackModule(load_provision(_module_paths[entry]), os.path.join(PROJECT_ROOT, "modules", entry))
+            from core.pack_module import load_article_module
+            instance = load_article_module(entry)
             _modules[instance.article_number] = instance
             _loaded_entries.add(entry)
             logger.info("Loaded Art. %d (%s)", instance.article_number, instance.article_title)

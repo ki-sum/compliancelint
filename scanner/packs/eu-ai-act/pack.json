@@ -1,0 +1,9 @@
+{
+  "schema": "compliancelint-scanner-pack-v1",
+  "id": "eu-ai-act",
+  "title": "EU AI Act (Regulation (EU) 2024/1689)",
+  "provisions": "provisions",
+  "obligations": "../../obligations/{slug}.json",
+  "checklist": "../../modules/{slug}/interim-standard.json",
+  "note": "The AI Act's obligation files and interim checklists stay where the dashboard tools and tests read them (scanner/obligations, scanner/modules/<slug>); the paths are relative to this file, {slug} is the provision's module directory name. A new pack keeps its files under its own directory."
+}

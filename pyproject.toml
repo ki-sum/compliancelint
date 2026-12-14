@@ -64,6 +64,7 @@ include = ["scanner*"]
 scanner = [
     "modules/*/interim-standard.json",
     # Article behaviour as pack data (scanner/core/pack_module.py)
+    "packs/*/pack.json",
     "packs/*/provisions/*.json",
     "obligations/*.json",
     "sources/**/*.json",
