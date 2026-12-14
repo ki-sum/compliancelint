@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import copy
 import dataclasses
+from functools import lru_cache
 import importlib
 import json
 import operator
@@ -202,34 +203,38 @@ class PackModule(BaseArticleModule):
             env[k] = v
         for p in params:
             if p not in env:
-                env[p] = self.evaluate(spec.get("defaults", {})[p], {})
+                if p not in spec.get("defaults", {}):
+                    raise TypeError(f"{name}() missing required argument: {p!r}")
+                env[p] = self.evaluate(spec["defaults"][p], {})
         try:
             self.run(spec["steps"], env)
         except _Return as r:
             return r.value
+        except (_Continue, _Break):
+            raise SyntaxError(f"{name}(): continue / break outside a loop") from None
         return None
 
     def _comp(self, a: dict, env: dict):
-        out: list = []
-
-        def walk(i: int, scope: dict):
+        """List, dict and generator comprehensions; a generator is lazy as in Python (next() stops at the first item).
+        As in Python, the first iterable is evaluated when the comprehension is built."""
+        def walk(i: int, scope: dict, first=None):
             if i == len(a["gens"]):
                 if a["kind"] == "dict":
-                    out.append((self.evaluate(a["key"], scope), self.evaluate(a["value"], scope)))
+                    yield self.evaluate(a["key"], scope), self.evaluate(a["value"], scope)
                 else:
-                    out.append(self.evaluate(a["elt"], scope))
+                    yield self.evaluate(a["elt"], scope)
                 return
             g = a["gens"][i]
-            for item in self.evaluate(g["iter"], scope):
+            for item in (first if first is not None else self.evaluate(g["iter"], scope)):
                 inner = dict(scope)
                 _bind(inner, g["target"], item)
                 if all(self.evaluate(c, inner) for c in g["ifs"]):
-                    walk(i + 1, inner)
+                    yield from walk(i + 1, inner)
 
-        walk(0, env)
+        items = walk(0, env, iter(self.evaluate(a["gens"][0]["iter"], env)))
         if a["kind"] == "dict":
-            return dict(out)
-        return iter(out) if a["kind"] == "gen" else out
+            return dict(items)
+        return items if a["kind"] == "gen" else list(items)
 
     # ── statements ──
 
@@ -240,10 +245,12 @@ class PackModule(BaseArticleModule):
             elif "setattr" in s:
                 if s["setattr"][1].startswith("_"):
                     raise ValueError(f"private attribute {s['setattr'][1]}")
-                setattr(self.evaluate(s["setattr"][0], env), s["setattr"][1], self.evaluate(s["value"], env))
+                value = self.evaluate(s["value"], env)          # Python: the value first, then the target
+                setattr(self.evaluate(s["setattr"][0], env), s["setattr"][1], value)
             elif "setitem" in s:
-                self.evaluate(s["setitem"][0], env)[self.evaluate(s["setitem"][1], env)] = self.evaluate(s["value"],
-                                                                                                         env)
+                value = self.evaluate(s["value"], env)
+                target = self.evaluate(s["setitem"][0], env)
+                target[self.evaluate(s["setitem"][1], env)] = value
             elif "append" in s:
                 env[s["append"][0]].append(self.evaluate(s["append"][1], env))
             elif "do" in s:
@@ -398,10 +405,12 @@ def provision_path(pack: str, key: str) -> Path:
 
 def article_entries(pack: str = DEFAULT_PACK) -> dict[str, Path]:
     """{module directory name (the provision's slug, e.g. "art04-ai-literacy"): provision file} of a pack."""
-    out = {}
-    for path in sorted(provisions_dir(pack).glob("*.json")):
-        out[load_provision(path)["slug"]] = path
-    return out
+    return dict(_article_entries(provisions_dir(pack)))
+
+
+@lru_cache(maxsize=None)
+def _article_entries(directory: Path) -> tuple:
+    return tuple((load_provision(path)["slug"], path) for path in sorted(directory.glob("*.json")))
 
 
 def load_article_module(entry: str, pack: str = DEFAULT_PACK) -> PackModule:

@@ -120,7 +120,8 @@ def test_docs_state_no_tool_count_other_than_the_registered_tools(rel):
 # ── Scan progress in the user guide ──
 
 def test_user_guide_counts_scanned_articles_as_the_scan_modules():
-    modules = len([d for d in os.listdir(os.path.join(SCANNER_ROOT, "modules")) if re.match(r"art\d+[a-z]?-", d)])
+    from core.pack_module import article_entries
+    modules = len(article_entries())  # the scanned articles (pack provisions; modules/ only keeps checklists)
     guide = _read("docs/user-guide.md")
     stated = {int(n) for n in re.findall(r"\b(\d{2}) scanned articles\b", guide)} | {
         int(n) for n in re.findall(r"\(\d+/(\d{2})\)", guide)}

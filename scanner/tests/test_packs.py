@@ -48,7 +48,8 @@ def _test_pack(root):
         "schema": packs.SCHEMA, "id": "test-pack", "title": "Test pack", "provisions": "provisions",
         "obligations": "obligations/{slug}.json", "checklist": "checklists/{slug}.json",
         "obligation_id": r"^T-(?P<number>\d+)(?P<letter>)-(?P<tag>X)-(?P<seq>\d+)$",
-        "provision_key": r"^art(?P<number>\d+)(?P<letter>)$"}), encoding="utf-8")
+        "provision_key": r"^art(?P<number>\d+)(?P<letter>)$",
+        "finding_marker": r"^T-(?P<number>\d+)(?P<letter>)-NA$"}), encoding="utf-8")
     prov = {"key": "art1", "number": 1, "title": "One", "slug": "art01-one",
             "scan": {"gates": ["scope"], "confidence": "LOW", "steps": []},
             "action_plan": {"steps": [{"return": {"c": None}}]},
@@ -102,3 +103,25 @@ def test_tools_accept_lettered_article_ids(tmp_path):
     for tool_out in (server.cl_update_finding(str(tmp_path), "ART05-PRO-1abc", "acknowledge"),
                      server.cl_get_ai_observation(str(tmp_path), "ART05-PRO-1abc")):
         assert "Invalid" in json.loads(tool_out)["error"]
+
+
+def test_finding_ids_include_the_whole_article_marker_and_odd_values_are_not_ids(tmp_path):
+    """Review of engine/r3 (2026-12-14), F3 / F4: the scan's own marker ART16-NOT-APPLICABLE stays accepted where
+    finding ids were before; values that are not text are not ids (no exception)."""
+    import server
+    assert packs.parse_finding_id("ART16-NOT-APPLICABLE") == {"number": 16, "letter": "", "tag": None, "seq": None,
+                                                             "article": "16"}
+    assert packs.parse_obligation_id("ART16-NOT-APPLICABLE") is None
+    assert packs.parse_finding_id("ART12-OBL-1")["tag"] == "OBL"
+    for odd in (5, {"a": 1}, ["art4"], None):
+        assert packs.parse_obligation_id(odd) is None and packs.parse_finding_id(odd) is None
+        assert packs.parse_provision_key(odd) is None
+    out = json.loads(server.cl_update_finding(str(tmp_path), "ART16-NOT-APPLICABLE", "acknowledge"))
+    assert "Invalid finding ID format" not in out.get("error", "")
+    out = json.loads(server.cl_get_ai_observation(str(tmp_path), "ART111-NOT-APPLICABLE"))
+    assert "Invalid obligation_id format" not in out.get("error", "")
+
+
+def test_article_keys_of_the_gate_come_from_the_pack():
+    from core.validation_gate import _ALL_ARTICLE_KEYS
+    assert packs.provision_keys() <= _ALL_ARTICLE_KEYS and len(packs.provision_keys()) == 45

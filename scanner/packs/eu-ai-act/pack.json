@@ -7,5 +7,6 @@
   "checklist": "../../modules/{slug}/interim-standard.json",
   "obligation_id": "^ART0*(?P<number>\\d+)(?P<letter>[a-z]?)-(?P<tag>[A-Z]{2,5})-(?P<seq>\\d+[a-z]{0,2})$",
   "provision_key": "^art(?P<number>\\d+)(?P<letter>[a-z]?)$",
-  "note": "The AI Act's obligation files and interim checklists stay where the dashboard tools and tests read them (scanner/obligations, scanner/modules/<slug>); the paths are relative to this file, {slug} is the provision's module directory name. A new pack keeps its files under its own directory."
+  "finding_marker": "^ART0*(?P<number>\\d+)(?P<letter>[a-z]?)-NOT-APPLICABLE$",
+  "note": "The AI Act's obligation files and interim checklists stay where the dashboard tools and tests read them (scanner/obligations, scanner/modules/<slug>); the paths are relative to this file, {slug} is the provision's module directory name. A new pack keeps its files under its own directory. finding_marker: the id of the finding a gate returns for a whole article (core/protocol.py _not_applicable_result), accepted where finding ids are."
 }

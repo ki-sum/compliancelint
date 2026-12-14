@@ -20,12 +20,16 @@ from core.pack_module import (  # noqa: E402
     MODULES_DIR, PACKS_DIR, PackModule, article_entries, load_article_module, load_provision,
 )
 
-MODULE_DIRS = sorted(d.name for d in MODULES_DIR.iterdir() if d.is_dir() and d.name.startswith("art"))
+# The articles are the provisions; modules/ keeps a directory only for an article with an interim checklist (git does
+# not keep empty directories), so it is not a list of the articles.
+ENTRIES = sorted(article_entries())
 
 
-def test_one_provision_per_module_directory():
+def test_one_provision_per_article():
     entries = article_entries()
-    assert sorted(entries) == MODULE_DIRS
+    assert len(entries) == 45
+    tracked_dirs = {p.parent.name for p in MODULES_DIR.glob("art*/interim-standard.json")}
+    assert tracked_dirs <= set(entries)
     for entry, path in entries.items():
         prov = load_provision(path)
         assert path.stem == prov["key"] == f"art{int(entry[3:].split('-')[0])}"
@@ -84,14 +88,36 @@ def test_loader_builds_every_article():
 
 def test_server_registers_and_loads_the_pack_articles(monkeypatch):
     import server
-    assert sorted(server._module_paths) == MODULE_DIRS
+    assert sorted(server._module_paths) == ENTRIES
     monkeypatch.setattr(server, "_modules", {})
     monkeypatch.setattr(server, "_loaded_entries", set())
     server._ensure_all_modules_loaded()
-    assert len(server._modules) == len(MODULE_DIRS)
+    assert len(server._modules) == len(ENTRIES)
     assert all(isinstance(m, PackModule) for m in server._modules.values())
 
 
 def test_provision_files_are_valid_json_in_utf8():
     for path in sorted((PACKS_DIR / "eu-ai-act" / "provisions").glob("*.json")):
         json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_interpreter_follows_python_where_the_review_found_differences(tmp_path):
+    """Review of engine/r3 (2026-12-14), F6 / F7: generators are lazy, the assigned value is evaluated before the
+    target, a missing argument is a TypeError, continue / break cannot leave a function."""
+    mod = PackModule({"key": "art0", "number": 0, "title": "T", "slug": "art00-t",
+                      "functions": {"f": {"params": ["a"], "method": False, "steps": [{"return": {"var": "a"}}]},
+                                    "g": {"params": [], "method": False, "steps": [{"continue": True}]}}},
+                     str(tmp_path))
+    gen = {"comp": {"kind": "gen", "elt": {"sub": [{"var": "x"}, {"c": "k"}]},
+                    "gens": [{"target": "x", "iter": {"var": "xs"}, "ifs": []}]}}
+    # next() stops at the first item: the second item has no "k" and is never evaluated (Python: no KeyError)
+    assert mod.evaluate({"call": ["next", [gen]]}, {"xs": [{"k": 1}, {}]}) == 1
+    order = []
+    env = {"d": {}, "log": order}
+    logged = lambda tag, then: {"ifx": [{"method": [{"var": "log"}, "extend", [{"c": [tag]}]]}, then, then]}  # noqa: E731
+    mod.run([{"setitem": [logged("target", {"var": "d"}), {"c": "k"}], "value": logged("value", {"c": 1})}], env)
+    assert order == ["value", "target"] and env["d"] == {"k": 1}
+    with pytest.raises(TypeError):
+        mod.evaluate({"fn": ["f", [], {}]}, {})
+    with pytest.raises(SyntaxError):
+        mod.evaluate({"fn": ["g", [], {}]}, {})

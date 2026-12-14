@@ -38,7 +38,7 @@ from core.config import ProjectConfig
 from core.evidence import load_evidence, apply_evidence_to_findings
 from core.error_response import dump_error
 from core.obligation_lookup import unique_obligation_count
-from core.packs import parse_obligation_id, parse_provision_key
+from core.packs import parse_finding_id, parse_obligation_id, parse_provision_key
 from core import harmonised_standards as hs_texts
 from core.upgrade_hint import (
     append_upgrade_hint,
@@ -840,7 +840,7 @@ def _one_finding_per_obligation(findings_by_article: dict) -> list:
     for article, findings in findings_by_article.items():
         for f in findings:
             oid = f.get("obligation_id") or ""
-            parsed = parse_obligation_id(oid)
+            parsed = parse_finding_id(oid)
             if not parsed:
                 others.append(f)
                 continue
@@ -3576,8 +3576,9 @@ def cl_update_finding(
         justification: Reason for rebuttal (for rebut action).
     """
 
-    # Validate obligation_id format: ART{N}-OBL-{N}, ART{N}-EXC-{N}, ART{N}-CLS-{N}, ART04a-PERM-1, etc. (the pack's)
-    if not obligation_id or not parse_obligation_id(obligation_id):
+    # Validate obligation_id format: ART{N}-OBL-{N}, ART{N}-EXC-{N}, ART{N}-CLS-{N}, ART04a-PERM-1, etc. (the pack's),
+    # or the whole-article marker ART{N}-NOT-APPLICABLE of a scan
+    if not obligation_id or not parse_finding_id(obligation_id):
         return json.dumps({
             "error": f"Invalid finding ID format: '{obligation_id}'.",
             "fix": "Check your findings on the ComplianceLint dashboard, or run cl_scan to see obligation IDs.",
@@ -3766,7 +3767,7 @@ def cl_get_ai_observation(
     import urllib.request
     import urllib.error
 
-    if obligation_id and not parse_obligation_id(obligation_id):
+    if obligation_id and not parse_finding_id(obligation_id):
         return json.dumps({
             "error": f"Invalid obligation_id format: '{obligation_id}'.",
             "details": "Expected format: ART{N}-OBL-{N} (e.g. ART12-OBL-1).",
@@ -3967,7 +3968,7 @@ def cl_update_finding_batch(
             continue
         obl_id = upd.get("obligation_id", "")
         action = upd.get("action", "")
-        if not obl_id or not parse_obligation_id(obl_id):
+        if not obl_id or not parse_finding_id(obl_id):
             errors.append({"index": i, "obligation_id": obl_id, "error": "Invalid finding ID format"})
             continue
         if action not in _VALID_ACTIONS:
@@ -4160,7 +4161,7 @@ def cl_verify_evidence(project_path: str) -> str:
             if not isinstance(item, dict):
                 continue
             oid = str(item.get("obligation_id") or item.get("id") or "")
-            parsed = parse_obligation_id(oid, ignore_case=True)
+            parsed = parse_finding_id(oid, ignore_case=True)
             if parsed:
                 article_nums.add(parsed["number"])
         for art_num in sorted(article_nums):
@@ -4430,7 +4431,7 @@ def _load_obligation_criteria(obligation_id: str) -> list[str]:
     Returns [] if obligation not found (graceful degradation).
     """
     import re
-    parsed = parse_obligation_id(obligation_id, ignore_case=True)
+    parsed = parse_finding_id(obligation_id, ignore_case=True)
     if not parsed:
         return []
 
