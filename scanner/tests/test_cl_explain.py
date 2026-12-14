@@ -119,10 +119,10 @@ def test_explain_unsupported_regulation_returns_error():
     raw = server.cl_explain(regulation="gdpr", article=12)
     parsed = json.loads(raw)
 
-    assert "error" in parsed
-    assert "is not installed" in parsed["error"].lower()
-    assert "fix" in parsed
-    assert "eu-ai-act" in parsed["fix"]
+    assert parsed["error"] == "The 'gdpr' assessment pack is not installed in this scanner."
+    assert parsed["status"] == "PACK_NOT_INSTALLED"
+    # The installed packs are named (o3 review of M-Core R3, 3a), not offered as a substitute in a "fix".
+    assert "regulation='eu-ai-act'" in parsed["details"]
 
 
 def test_explain_unknown_article_lists_available():

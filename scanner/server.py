@@ -470,10 +470,12 @@ def _pack_refusal(regulation: str) -> dict | None:
     from core.packs import DEFAULT_PACK, installed_packs
     installed = installed_packs()
     if regulation not in installed:
+        # o3 review of M-Core R3, 3a (engine adjudication 2026-12-14): a pack is an assessment, not the law; the
+        # installed packs are named, not offered as a substitute.
         return {
-            "error": f"Regulation '{regulation}' is not installed.",
-            "fix": f"Use one of the installed regulations: {', '.join(installed)}.",
-            "details": f"Installed regulation packs: {installed}.",
+            "error": f"The '{regulation}' assessment pack is not installed in this scanner.",
+            "status": "PACK_NOT_INSTALLED",
+            "details": f"Installed assessment packs: {'; '.join(_pack_label(p, installed) for p in installed)}.",
         }
     if regulation != DEFAULT_PACK:
         return {
@@ -484,13 +486,27 @@ def _pack_refusal(regulation: str) -> dict | None:
     return None
 
 
+def _pack_label(pack: str, installed: list) -> str:
+    """'EU AI Act (Regulation (EU) 2024/1689), regulation='eu-ai-act'' for an installed pack; its id otherwise."""
+    from core.packs import manifest
+    return f"{manifest(pack)['title']}, regulation='{pack}'" if pack in installed else pack
+
+
 def _not_entitled(regulation: str, entitled: list) -> dict:
     """The answer for a regulation outside the account's plan (scan settings `entitled_packs`, engine D-033). The
-    dashboard enforces it too; this check only tells the user early."""
+    dashboard enforces it too; this check only tells the user early. o3 review of M-Core R3, 3b: the plan concerns the
+    assessment and does not decide whether the law applies."""
+    from core.packs import installed_packs, manifest
+    installed = installed_packs()
+    title = manifest(regulation)["title"] if regulation in installed else regulation
+    names = [manifest(p)["title"] if p in installed else p for p in sorted(entitled)]
     return {
-        "error": f"Regulation '{regulation}' is not in your plan.",
-        "fix": "Choose a plan that includes this regulation on the dashboard, or scan a regulation your plan covers.",
-        "details": f"Your plan covers: {sorted(entitled)}.",
+        "error": (
+            f"The assessment of the {title} is not included in your plan. This does not determine whether that "
+            "regulation applies to your organisation."
+        ),
+        "status": "PACK_NOT_ENTITLED",
+        "details": f"Assessments included in your plan: {'; '.join(names) or 'none'}.",
         "not_in_plan": regulation,
     }
 

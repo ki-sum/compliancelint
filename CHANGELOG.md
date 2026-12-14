@@ -76,6 +76,17 @@ This project adheres to [Semantic Versioning](https://semver.org/).
   disagree count as unanswered. Concerns `is_importer`, `is_distributor`, `is_annex_i_product` and
   `is_open_source_gpai`. A disagreement is reported in the scan (META-WARN-3) instead of being settled silently.
 
+### Changed
+- The articles run from data: each article of the AI Act is an assessment-pack file (`scanner/packs/eu-ai-act`) run by
+  one general module, instead of 45 hand-written article modules. Results are unchanged: the full output of the MCP
+  tools (scans, saved results, action plans, article explanations) was compared over 436 answer sets with no
+  difference.
+- The `regulation` parameter of `cl_scan`, `cl_scan_all`, `cl_action_plan` and `cl_explain` names an installed
+  assessment pack; the EU AI Act (`eu-ai-act`) is the only one. Another value is answered "The '<id>' assessment pack
+  is not installed in this scanner." with the installed packs (status `PACK_NOT_INSTALLED`). When the dashboard lists
+  the assessments of a plan and the requested one is not among them, the answer says so and that this does not
+  determine whether the regulation applies (status `PACK_NOT_ENTITLED`); the dashboard does not send such a list yet.
+
 ### Added
 - Every scan result and action plan starts with `results_basis`: "These results map the answers given by your own AI
   assistant and by you to pre-written rules. No person at ComplianceLint has reviewed your case; classification

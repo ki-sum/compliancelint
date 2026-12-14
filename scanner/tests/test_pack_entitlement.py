@@ -52,8 +52,12 @@ TOOLS = ["cl_scan", "cl_scan_all", "cl_action_plan", "cl_explain"]
 @pytest.mark.parametrize("tool", TOOLS)
 def test_a_regulation_that_is_not_installed_is_refused(tool, tmp_path):
     out = _call(tool, str(tmp_path), "eu-gdpr")
-    assert out["error"] == "Regulation 'eu-gdpr' is not installed."
-    assert "eu-ai-act" in out["fix"]
+    # o3 review of M-Core R3, 3a (engine adjudication 2026-12-14): a pack is an assessment, not the law, and the
+    # installed packs are listed by name - not offered as a substitute.
+    assert out["error"] == "The 'eu-gdpr' assessment pack is not installed in this scanner."
+    assert out["status"] == "PACK_NOT_INSTALLED"
+    assert out["details"] == "Installed assessment packs: EU AI Act (Regulation (EU) 2024/1689), regulation='eu-ai-act'."
+    assert "fix" not in out
 
 
 @pytest.mark.parametrize("tool", TOOLS)
@@ -67,9 +71,15 @@ def test_an_installed_pack_other_than_the_ai_act_is_not_served_yet(tool, tmp_pat
 def test_ai_act_outside_the_plan_is_not_in_your_plan(tool, tmp_path, settings):
     settings["value"] = {"entitled_packs": ["eu-nis2"], "roles": ["provider"]}
     out = _call(tool, str(tmp_path), "eu-ai-act")
-    assert out["error"] == "Regulation 'eu-ai-act' is not in your plan."
+    # o3 review of M-Core R3, 3b: the plan concerns the assessment; it does not decide whether the law applies.
+    assert out["error"] == (
+        "The assessment of the EU AI Act (Regulation (EU) 2024/1689) is not included in your plan. This does not "
+        "determine whether that regulation applies to your organisation."
+    )
+    assert out["status"] == "PACK_NOT_ENTITLED"
     assert out["not_in_plan"] == "eu-ai-act"
-    assert out["details"] == "Your plan covers: ['eu-nis2']."
+    # Names, not a Python list; a pack this scanner does not have is named by its id.
+    assert out["details"] == "Assessments included in your plan: eu-nis2."
 
 
 @pytest.mark.parametrize("tool", ["cl_scan", "cl_scan_all", "cl_action_plan"])
