@@ -6,7 +6,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [1.3.14] — 2026-12-08
+## [1.3.14] — 2026-12-16
 
 ### Fixed
 - A general-purpose AI model keeps its own scope track. The obligations of Articles 51 to 55 apply to the model
