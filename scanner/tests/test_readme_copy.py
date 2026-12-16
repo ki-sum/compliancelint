@@ -243,3 +243,38 @@ def test_readme_adds_the_high_risk_recruiting_walkthrough():
     # it comes after the chatbot walkthrough, before the live demo
     assert readme.index("Walkthrough: fixing an AI chatbot") < readme.index(
         "Walkthrough: preparing a high-risk recruiting AI") < readme.index("Try the live demo")
+
+
+# 2026-12-16 (after release 1.3.14, founder): the README follows the scanner as it is.
+def test_readme_limitations_state_the_results_basis():
+    """The first limitation repeats the results-basis notice of every result (core/results_basis.py, o3 output AG) and
+    the Terms 8(a) sentence on legal advice, instead of "AI-assisted compliance assessments", which read as if
+    ComplianceLint assessed the user's case."""
+    from core.results_basis import RESULTS_BASIS_NOTICE
+    readme = _read("README.md")
+    assert RESULTS_BASIS_NOTICE in readme
+    assert "ComplianceLint does not provide individual legal advice; the results do not replace a review by qualified " \
+           "legal professionals." in readme
+    assert "AI-assisted compliance assessments" not in readme
+
+
+def test_user_guide_note_states_the_results_basis():
+    from core.results_basis import RESULTS_BASIS_NOTICE
+    guide = " ".join(line.lstrip("> ").strip() for line in _read("docs/user-guide.md").splitlines())
+    assert RESULTS_BASIS_NOTICE in guide
+    assert "AI-assisted compliance assessments" not in guide
+
+
+def test_readme_project_structure_shows_the_assessment_pack():
+    """Since M-Core R3 (1.3.14) the articles run from scanner/packs/eu-ai-act; there are no per-article modules."""
+    readme = _read("README.md")
+    assert "Per-article scanning modules" not in readme
+    assert "packs/eu-ai-act/" in readme and "pack_module.py" in readme
+    assert os.path.isdir(os.path.join(SCANNER_ROOT, "packs", "eu-ai-act", "provisions"))
+    assert os.path.isfile(os.path.join(SCANNER_ROOT, "core", "pack_module.py"))
+
+
+def test_readme_regulation_parameter_names_installed_packs():
+    readme = _read("README.md")
+    assert "designed to support multiple regulations as they are added" not in readme
+    assert "assessment pack" in readme and "PACK_NOT_INSTALLED" in readme

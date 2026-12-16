@@ -372,7 +372,7 @@ Not all 46 articles apply to every project. The applicable obligations depend on
 | `cl_version` | Show ComplianceLint version |
 | `cl_report_bug` | Generate privacy-scrubbed bug-report bundle for GitHub issues |
 
-All scanning tools accept a `regulation` parameter (default: `"eu-ai-act"`), designed to support multiple regulations as they are added.
+All scanning tools accept a `regulation` parameter (default: `"eu-ai-act"`). It names an installed assessment pack; the EU AI Act (`eu-ai-act`) is the only one so far. Another value is answered "The '<id>' assessment pack is not installed in this scanner." with the installed packs (status `PACK_NOT_INSTALLED`).
 
 ### Auto-discoverable — zero-config setup
 
@@ -399,10 +399,13 @@ scanner/
 ├── server.py                 MCP Server entry point
 ├── core/
 │   ├── obligation_engine.py  Obligation-driven analysis
+│   ├── pack_module.py        Runs an article from its assessment-pack data
+│   ├── packs.py              Installed assessment packs
 │   ├── context.py            AI-to-scanner bridge
 │   ├── config.py             Project configuration
 │   └── state.py              Scan persistence + project identity
-├── modules/                  Per-article scanning modules
+├── packs/eu-ai-act/          EU AI Act assessment pack (pack.json + one provision file per article)
+├── modules/                  Interim checklists per article
 ├── obligations/              Obligation JSONs (structured legal requirements)
 └── tests/                    Unit + integration tests
 ```
@@ -535,7 +538,7 @@ All obligation logic is tested against 12 synthetic project archetypes — simul
 
 ## Limitations
 
-- **Not a legal opinion.** ComplianceLint provides AI-assisted compliance assessments, not legal advice. All findings require review by qualified legal counsel.
+- **Rule-based mapping, not a review of your case.** These results map the answers given by your own AI assistant and by you to pre-written rules. No person at ComplianceLint has reviewed your case; classification answers (for example the risk class) are your answers. ComplianceLint does not provide individual legal advice; the results do not replace a review by qualified legal professionals.
 - **AI-dependent scanning.** Scan quality depends on the AI model used (Claude, GPT, etc.). The scanner's obligation engine is deterministic, but the AI's code understanding may vary.
 - **EU AI Act only (currently).** Additional regulations are on the roadmap.
 - **High-risk focus.** Many obligations (Art. 9–27) apply primarily to high-risk AI systems. Non-high-risk systems may show NOT_APPLICABLE for those obligations.

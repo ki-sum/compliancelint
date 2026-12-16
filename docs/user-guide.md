@@ -105,8 +105,9 @@ After scanning and syncing, export professional PDF reports from your Compliance
 - **Remediation Tasks** — prioritized fix list with legal references
 - **Technical Documentation** — Annex IV structured document
 
-> **Note:** ComplianceLint produces AI-assisted compliance assessments, not legal opinions.
-> All findings require human review and legal counsel before use in regulatory submissions.
+> **Note:** These results map the answers given by your own AI assistant and by you to pre-written rules. No person at ComplianceLint has reviewed your case; classification answers (for example the risk class) are your answers.
+> ComplianceLint does not provide individual legal advice; the results do not replace a review by qualified legal
+> professionals.
 
 ---
 
